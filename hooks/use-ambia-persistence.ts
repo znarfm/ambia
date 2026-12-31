@@ -14,8 +14,6 @@ interface PersistenceProps {
   isMounted: boolean;
   setIsMounted: Dispatch<SetStateAction<boolean>>;
   sectionsRef: RefObject<Array<HTMLElement | null>>;
-  isEmotionEnabled?: boolean;
-  setIsEmotionEnabled?: Dispatch<SetStateAction<boolean>>;
 }
 
 export function useAmbiaPersistence({
@@ -27,14 +25,11 @@ export function useAmbiaPersistence({
   isMounted,
   setIsMounted,
   sectionsRef,
-  isEmotionEnabled,
-  setIsEmotionEnabled,
 }: PersistenceProps) {
   // Load persistence
   useEffect(() => {
     const savedVolume = localStorage.getItem("ambia_volume");
     const savedNoise = localStorage.getItem("ambia_noise");
-    const savedEmotion = localStorage.getItem("ambia_emotion_enabled");
     let scrollTimer: ReturnType<typeof setTimeout> | undefined;
 
     setIsMounted(true);
@@ -56,16 +51,13 @@ export function useAmbiaPersistence({
         }
       }, 0);
     }
-    if (savedEmotion && setIsEmotionEnabled) {
-      setIsEmotionEnabled(savedEmotion === "true");
-    }
 
     return () => {
       if (scrollTimer !== undefined) {
         clearTimeout(scrollTimer);
       }
     };
-  }, [setVolume, setActiveNoise, setIsMounted, sectionsRef, setIsEmotionEnabled]);
+  }, [setVolume, setActiveNoise, setIsMounted, sectionsRef]);
 
   // Save persistence
   useEffect(() => {
@@ -74,9 +66,6 @@ export function useAmbiaPersistence({
     }
     localStorage.setItem("ambia_volume", volume.toString());
     localStorage.setItem("ambia_noise", activeNoise);
-    if (isEmotionEnabled !== undefined) {
-      localStorage.setItem("ambia_emotion_enabled", isEmotionEnabled.toString());
-    }
     setAudioVolume(volume);
-  }, [volume, activeNoise, isMounted, setAudioVolume, isEmotionEnabled]);
+  }, [volume, activeNoise, isMounted, setAudioVolume]);
 }

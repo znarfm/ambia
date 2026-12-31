@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { Waves, Info, Sun, Moon, Smile } from "lucide-react";
+import { Waves, Info, Sun, Moon, X } from "lucide-react";
 import { useWebHaptics } from "web-haptics/react";
 import { ShortcutTooltip } from "./shortcut-tooltip";
 import type { Emotion } from "../hooks/use-emotion";
@@ -12,7 +12,11 @@ interface HeaderProps {
   setIsAboutModalOpen: (open: boolean) => void;
   isMounted: boolean;
   isEmotionEnabled: boolean;
-  setIsEmotionEnabled: (enabled: boolean) => void;
+  isLoadingModels?: boolean;
+  emotionError?: string | null;
+  onDismissEmotionError?: () => void;
+  playbackError?: string | null;
+  onDismissPlaybackError?: () => void;
   stream?: MediaStream | null;
   dominantEmotion?: Emotion;
 }
@@ -23,7 +27,11 @@ export function Header({
   setIsAboutModalOpen,
   isMounted,
   isEmotionEnabled,
-  setIsEmotionEnabled,
+  isLoadingModels = false,
+  emotionError = null,
+  onDismissEmotionError,
+  playbackError = null,
+  onDismissPlaybackError,
   stream,
   dominantEmotion,
 }: HeaderProps) {
@@ -45,7 +53,7 @@ export function Header({
           setIsAboutModalOpen(true);
         }}
         className="group flex items-center gap-3 transition-all"
-        aria-label="Ambia - About and Settings"
+        aria-label="Ambia - About"
       >
         <Waves
           className="h-7 w-7 text-primary transition-all duration-500"
@@ -55,7 +63,54 @@ export function Header({
           AMBIA
         </h1>
       </button>
-      <div className="flex items-center gap-2 md:gap-6">
+      <div className="flex items-center gap-1 md:gap-4">
+        {emotionError && (
+          <div
+            role="alert"
+            className="flex max-w-[14rem] items-center gap-2 rounded-full border border-error/25 bg-error/10 px-3 py-1.5 text-xs text-error"
+          >
+            <span className="truncate">{emotionError}</span>
+            {onDismissEmotionError && (
+              <button
+                type="button"
+                onClick={onDismissEmotionError}
+                className="shrink-0 rounded-full p-0.5 hover:bg-error/15"
+                aria-label="Dismiss Mood Sync error"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        )}
+
+        {playbackError && (
+          <div
+            role="alert"
+            className="flex max-w-[14rem] items-center gap-2 rounded-full border border-error/25 bg-error/10 px-3 py-1.5 text-xs text-error"
+          >
+            <span className="truncate">{playbackError}</span>
+            {onDismissPlaybackError && (
+              <button
+                type="button"
+                onClick={onDismissPlaybackError}
+                className="shrink-0 rounded-full p-0.5 hover:bg-error/15"
+                aria-label="Dismiss playback error"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        )}
+
+        {isEmotionEnabled && !stream && !emotionError && (
+          <div
+            role="status"
+            className="flex items-center gap-2 rounded-full border border-outline-variant/15 bg-surface-container-high/80 px-3 py-1.5 text-xs text-on-surface-variant backdrop-blur-xl"
+          >
+            <span>{isLoadingModels ? "Loading Mood Sync…" : "Allow camera (on-device)…"}</span>
+          </div>
+        )}
+
         {isEmotionEnabled && stream && (
           <div className="flex items-center gap-2 rounded-full border border-outline-variant/15 bg-surface-container-high/80 p-1 pr-3 shadow-lg backdrop-blur-xl md:gap-3">
             <div className="relative h-8 w-8 overflow-hidden rounded-full bg-surface-container-highest">
@@ -88,33 +143,10 @@ export function Header({
               void haptic.trigger("light");
               setIsAboutModalOpen(true);
             }}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
             aria-label="About"
           >
             <Info className="h-5 w-5" />
-          </button>
-        </ShortcutTooltip>
-        <ShortcutTooltip shortcut="E" position="bottom">
-          <button
-            type="button"
-            onClick={() => {
-              void haptic.trigger("light");
-              setIsEmotionEnabled(!isEmotionEnabled);
-            }}
-            className={`flex h-10 w-10 items-center justify-center rounded-full transition-all active:scale-90 ${
-              isEmotionEnabled
-                ? ""
-                : "text-on-surface-variant hover:bg-on-surface/5 hover:text-on-surface"
-            }`}
-            style={
-              isEmotionEnabled
-                ? { color: "var(--dynamic-primary)", backgroundColor: "var(--dynamic-container)" }
-                : {}
-            }
-            aria-label="Toggle Emotion Tracking"
-            aria-pressed={isEmotionEnabled}
-          >
-            <Smile className="h-5 w-5" />
           </button>
         </ShortcutTooltip>
         <ShortcutTooltip shortcut="M" position="bottom">
@@ -124,10 +156,18 @@ export function Header({
               void haptic.trigger("light");
               setTheme(resolvedTheme === "dark" ? "light" : "dark");
             }}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
-            aria-label="Toggle theme"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
+            aria-label={
+              !isMounted
+                ? "Toggle theme"
+                : resolvedTheme === "dark"
+                  ? "Switch to light mode"
+                  : "Switch to dark mode"
+            }
           >
-            {!isMounted ? null : resolvedTheme === "dark" ? (
+            {!isMounted ? (
+              <Sun className="h-5 w-5 opacity-0" aria-hidden="true" />
+            ) : resolvedTheme === "dark" ? (
               <Sun className="h-5 w-5" />
             ) : (
               <Moon className="h-5 w-5" />

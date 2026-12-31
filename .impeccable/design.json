@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T07:15:00.000Z",
+  "generatedAt": "2026-12-31T07:28:00.000Z",
   "title": "Design System: Ambia (The Sensory Sanctuary)",
   "extensions": {
     "colorMeta": {
@@ -207,17 +207,17 @@
       "name": "Icon Utility Button",
       "kind": "button",
       "refersTo": "icon-button",
-      "description": "40px ghost circular button used for About, Mood Sync, and Theme toggles in the header.",
+      "description": "44px ghost circular button used for About and Theme toggles in the header.",
       "html": "<button type=\"button\" class=\"ds-icon-btn\" aria-label=\"About\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/></svg></button>",
-      "css": ".ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9999px; border: none; background: transparent; color: var(--on-surface-variant, #acabaa); cursor: pointer; transition: background 200ms ease, color 200ms ease, transform 150ms ease; } .ds-icon-btn:hover { background: color-mix(in srgb, var(--on-surface, #e7e5e5) 5%, transparent); color: var(--on-surface, #e7e5e5); } .ds-icon-btn:active { transform: scale(0.9); } .ds-icon-btn:focus-visible { outline: 2px solid var(--dynamic-primary, #e3c28e); outline-offset: 2px; }"
+      "css": ".ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 9999px; border: none; background: transparent; color: var(--on-surface-variant, #acabaa); cursor: pointer; transition: background 200ms ease, color 200ms ease, transform 150ms ease; } .ds-icon-btn:hover { background: color-mix(in srgb, var(--on-surface, #e7e5e5) 5%, transparent); color: var(--on-surface, #e7e5e5); } .ds-icon-btn:active { transform: scale(0.9); } .ds-icon-btn:focus-visible { outline: 2px solid var(--dynamic-primary, #e3c28e); outline-offset: 2px; }"
     },
     {
       "name": "Sleep Timer Chip",
       "kind": "chip",
       "refersTo": "timer-chip",
-      "description": "44px preset duration chip in the sleep timer group (inactive and active states).",
-      "html": "<div style=\"display:flex;gap:8px\"><button type=\"button\" class=\"ds-timer-chip\">15</button><button type=\"button\" class=\"ds-timer-chip ds-timer-chip-active\">30</button><button type=\"button\" class=\"ds-timer-chip ds-timer-chip-off\">OFF</button></div>",
-      "css": ".ds-timer-chip { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--outline-variant, #484848) 20%, transparent); background: var(--surface-variant, #252626); color: var(--on-surface, #e7e5e5); font-size: 10px; font-weight: 700; cursor: pointer; transition: transform 150ms ease, background 200ms ease; } .ds-timer-chip:active { transform: scale(0.95); } .ds-timer-chip-active { border-color: transparent; background: var(--dynamic-container, rgba(255,255,255,0.15)); color: var(--dynamic-primary, #e3c28e); } .ds-timer-chip-off { border-color: color-mix(in srgb, var(--error, #ed7f64) 20%, transparent); background: color-mix(in srgb, var(--error, #ed7f64) 10%, transparent); color: var(--error, #ed7f64); }"
+      "description": "44px preset duration chip in the expanded sleep timer group (inactive, active, and off states).",
+      "html": "<div style=\"display:flex;gap:8px\"><button type=\"button\" class=\"ds-timer-chip\">15m</button><button type=\"button\" class=\"ds-timer-chip ds-timer-chip-active\">30m</button><button type=\"button\" class=\"ds-timer-chip ds-timer-chip-off\">OFF</button></div>",
+      "css": ".ds-timer-chip { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--outline-variant, #484848) 20%, transparent); background: var(--surface-variant, #252626); color: var(--on-surface, #e7e5e5); font-size: 12px; font-weight: 700; cursor: pointer; transition: transform 150ms ease, background 200ms ease; } .ds-timer-chip:active { transform: scale(0.95); } .ds-timer-chip-active { border-color: transparent; background: var(--dynamic-container, rgba(255,255,255,0.15)); color: var(--dynamic-primary, #e3c28e); } .ds-timer-chip-off { border-color: color-mix(in srgb, var(--error, #ed7f64) 20%, transparent); background: color-mix(in srgb, var(--error, #ed7f64) 10%, transparent); color: var(--error, #ed7f64); }"
     },
     {
       "name": "Keycap Shortcut Tooltip",
@@ -230,9 +230,9 @@
     {
       "name": "Volume Slider",
       "kind": "input",
-      "description": "Minimal 6px rounded volume track inside a 44px touch-none hit area with dynamic accent fill.",
-      "html": "<div class=\"ds-volume-track\"><div class=\"ds-volume-fill\"></div></div>",
-      "css": ".ds-volume-track { position: relative; width: 160px; height: 6px; overflow: hidden; border-radius: 9999px; background: color-mix(in srgb, var(--on-surface, #e7e5e5) 15%, transparent); } .ds-volume-fill { position: absolute; top: 0; left: 0; width: 65%; height: 100%; background: var(--dynamic-primary, #e3c28e); transition: width 75ms ease; }"
+      "description": "Minimal 6px rounded volume track with circular thumb inside a 44px touch-none hit area.",
+      "html": "<div class=\"ds-volume-track\"><div class=\"ds-volume-fill\"></div><div class=\"ds-volume-thumb\"></div></div>",
+      "css": ".ds-volume-track { position: relative; width: 160px; height: 6px; border-radius: 9999px; background: color-mix(in srgb, var(--on-surface, #e7e5e5) 15%, transparent); } .ds-volume-fill { position: absolute; top: 0; left: 0; width: 65%; height: 100%; border-radius: 9999px; background: var(--dynamic-primary, #e3c28e); transition: width 75ms ease; } .ds-volume-thumb { position: absolute; top: 50%; left: 65%; width: 14px; height: 14px; transform: translate(-50%, -50%); border-radius: 9999px; background: var(--dynamic-primary, #e3c28e); }"
     }
   ],
   "narrative": {
@@ -281,6 +281,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "50060c8c1fd48ed0fda6fb8c88ab1b0c792e5064fca97ac0237b1863a01f7ed8"
+    "digest": "76a87d6f23ae0a3cac152b7d222175ab5dada2419ea65830e8842be68eb80845"
   }
 }

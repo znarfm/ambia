@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { Timer, Plus } from "lucide-react";
 import { ShortcutTooltip } from "./shortcut-tooltip";
 
@@ -20,77 +22,115 @@ export function SleepTimer({
   handleTimerSelect,
   setIsTimerModalOpen,
 }: SleepTimerProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
   const isCustomTimerActive = activeTimer !== null && !PRESET_TIMERS.has(activeTimer);
 
-  return (
-    <div className="order-3 flex items-center justify-center gap-3 md:order-1 md:justify-start">
-      <div className="flex items-center gap-2 rounded-xl border border-outline-variant/10 bg-surface-variant/30 px-3 py-2.5">
-        <Timer
-          className="h-4 w-4 transition-colors duration-500"
-          style={{
-            color: timeLeft ? "var(--dynamic-primary)" : "var(--color-on-surface-variant)",
-          }}
-        />
-        {timeLeft !== null && (
-          <span
-            className="min-w-[45px] font-mono text-sm font-bold tabular-nums transition-colors duration-500"
-            style={{ color: "var(--dynamic-primary)" }}
-            aria-label={`Sleep timer remaining: ${formatTime(timeLeft)}`}
-          >
-            {formatTime(timeLeft)}
-          </span>
-        )}
-      </div>
-      <div className="flex gap-2">
-        {BASE_TIMERS.map((mins) => (
-          <button
-            key={mins}
-            type="button"
-            onClick={() => handleTimerSelect(mins === activeTimer?.replace("M", "") ? null : mins)}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border text-[10px] font-bold tracking-tight transition-all active:scale-95"
-            style={{
-              backgroundColor:
-                activeTimer === `${mins}M`
-                  ? "var(--dynamic-container)"
-                  : "var(--color-surface-variant)",
-              borderColor:
-                activeTimer === `${mins}M`
-                  ? "transparent"
-                  : "color-mix(in srgb, var(--color-outline-variant) 20%, transparent)",
-              color:
-                activeTimer === `${mins}M` ? "var(--dynamic-primary)" : "var(--color-on-surface)",
-            }}
-            aria-label={`${mins} minute sleep timer`}
-            aria-pressed={activeTimer === `${mins}M`}
-          >
-            {mins}
-          </button>
-        ))}
+  if (timeLeft === null && !isExpanded) {
+    return (
+      <div className="order-3 flex items-center justify-center md:order-1 md:justify-start">
         <ShortcutTooltip shortcut="T">
           <button
             type="button"
-            onClick={() => setIsTimerModalOpen(true)}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-outline-variant/20 bg-surface-variant text-on-surface transition-all hover:bg-surface-variant/80 hover:text-primary active:scale-95"
-            style={{
-              backgroundColor: isCustomTimerActive ? "var(--dynamic-container)" : undefined,
-              color: isCustomTimerActive ? "var(--dynamic-primary)" : undefined,
-            }}
-            aria-label="Set custom timer"
+            onClick={() => setIsExpanded(true)}
+            className="flex h-11 items-center gap-2 rounded-full border border-outline-variant/20 bg-surface-variant/40 px-4 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-variant/70 hover:text-on-surface active:scale-95"
+            aria-expanded={false}
+            aria-label="Open sleep timer options"
           >
-            <Plus className="h-5 w-5" />
+            <Timer className="h-4 w-4" />
+            <span>Timer</span>
           </button>
         </ShortcutTooltip>
-        {timeLeft !== null && (
-          <button
-            type="button"
-            onClick={() => handleTimerSelect(null)}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-error/20 bg-error/10 text-[10px] font-bold text-error transition-all hover:bg-error/20 active:scale-95"
-            aria-label="Turn off timer"
-          >
-            OFF
-          </button>
-        )}
       </div>
+    );
+  }
+
+  return (
+    <div className="order-3 flex items-center justify-center gap-2 md:order-1 md:justify-start">
+      {timeLeft !== null && (
+        <button
+          type="button"
+          onClick={() => setIsExpanded((prev) => !prev)}
+          className="flex h-11 items-center gap-2 rounded-xl border border-outline-variant/20 bg-surface-variant/30 px-3 transition-colors hover:bg-surface-variant/60"
+          aria-expanded={isExpanded}
+          aria-label={`Sleep timer remaining: ${formatTime(timeLeft)}. Toggle options.`}
+        >
+          <Timer className="h-4 w-4" style={{ color: "var(--dynamic-primary)" }} />
+          <span
+            role="timer"
+            className="min-w-[45px] font-mono text-sm font-bold tabular-nums"
+            style={{ color: "var(--dynamic-primary)" }}
+          >
+            {formatTime(timeLeft)}
+          </span>
+        </button>
+      )}
+      {(isExpanded || timeLeft === null) && (
+        <div className="flex gap-2">
+          {BASE_TIMERS.map((mins) => (
+            <button
+              key={mins}
+              type="button"
+              onClick={() => {
+                handleTimerSelect(mins === activeTimer?.replace("M", "") ? null : mins);
+                setIsExpanded(false);
+              }}
+              className="flex h-11 w-11 items-center justify-center rounded-xl border text-xs font-bold tracking-tight transition-all active:scale-95"
+              style={{
+                backgroundColor:
+                  activeTimer === `${mins}M`
+                    ? "var(--dynamic-container)"
+                    : "var(--color-surface-variant)",
+                borderColor:
+                  activeTimer === `${mins}M`
+                    ? "transparent"
+                    : "color-mix(in srgb, var(--color-outline-variant) 20%, transparent)",
+                color:
+                  activeTimer === `${mins}M` ? "var(--dynamic-primary)" : "var(--color-on-surface)",
+              }}
+              aria-label={`${mins} minute sleep timer`}
+              aria-pressed={activeTimer === `${mins}M`}
+            >
+              {mins}m
+            </button>
+          ))}
+          <ShortcutTooltip shortcut="T">
+            <button
+              type="button"
+              onClick={() => {
+                setIsTimerModalOpen(true);
+                setIsExpanded(false);
+              }}
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-outline-variant/20 bg-surface-variant text-xs font-bold text-on-surface transition-all hover:bg-surface-variant/80 hover:text-primary active:scale-95"
+              style={{
+                backgroundColor: isCustomTimerActive ? "var(--dynamic-container)" : undefined,
+                color: isCustomTimerActive ? "var(--dynamic-primary)" : undefined,
+                borderColor: isCustomTimerActive ? "transparent" : undefined,
+              }}
+              aria-label="Set custom timer"
+              aria-pressed={isCustomTimerActive}
+            >
+              {isCustomTimerActive && activeTimer ? (
+                `${activeTimer.replace("M", "")}m`
+              ) : (
+                <Plus className="h-5 w-5" />
+              )}
+            </button>
+          </ShortcutTooltip>
+        </div>
+      )}
+      {timeLeft !== null && (
+        <button
+          type="button"
+          onClick={() => {
+            handleTimerSelect(null);
+            setIsExpanded(false);
+          }}
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-error/20 bg-error/10 text-xs font-bold text-error transition-all hover:bg-error/20 active:scale-95"
+          aria-label="Turn off timer"
+        >
+          OFF
+        </button>
+      )}
     </div>
   );
 }

@@ -142,22 +142,46 @@ export function useNoise() {
     return buffer;
   }, []);
 
-  const stop = useCallback(() => {
-    if (sourceNode.current) {
+  const stop = useCallback((fadeSeconds = 0.025) => {
+    const source = sourceNode.current;
+    const gain = gainNode.current;
+    const ctx = audioCtx.current;
+    if (!source) {
+      return;
+    }
+
+    sourceNode.current = null;
+    source.onended = null;
+
+    if (gain && ctx && ctx.state === "running" && fadeSeconds > 0) {
+      const now = ctx.currentTime;
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(gain.gain.value, now);
+      gain.gain.linearRampToValueAtTime(0, now + fadeSeconds);
       try {
-        sourceNode.current.onended = null;
-        sourceNode.current.stop();
+        source.stop(now + fadeSeconds + 0.01);
       } catch {
         // Ignore errors from stopping source
       }
-      sourceNode.current = null;
+      return;
+    }
+
+    try {
+      source.stop();
+    } catch {
+      // Ignore errors from stopping source
     }
   }, []);
 
   const start = useCallback(
-    async (type: NoiseType, volume: number, durationSeconds?: number, onEnded?: () => void) => {
+    async (
+      type: NoiseType,
+      volume: number,
+      durationSeconds?: number,
+      onEnded?: () => void,
+    ): Promise<boolean> => {
       if (typeof window === "undefined" || isInitializing.current) {
-        return;
+        return false;
       }
 
       try {
@@ -170,7 +194,7 @@ export function useNoise() {
               ? (window as Window & { webkitAudioContext: typeof AudioContext }).webkitAudioContext
               : undefined);
           if (!AudioContextClass) {
-            return;
+            return false;
           }
           audioCtx.current = new AudioContextClass();
           gainNode.current = audioCtx.current.createGain();
@@ -183,12 +207,12 @@ export function useNoise() {
 
         const currentGain = gainNode.current;
         if (!currentGain) {
-          return;
+          return false;
         }
         const gainValue = Math.pow(volume / 100, 2) * NOISE_CONFIG.masterGain;
-        currentGain.gain.setValueAtTime(gainValue, audioCtx.current.currentTime);
+        const now = audioCtx.current.currentTime;
 
-        stop();
+        stop(0);
 
         const buffer = createNoiseBuffer(type);
         if (buffer && audioCtx.current) {
@@ -202,15 +226,26 @@ export function useNoise() {
             source.onended = onEnded;
           }
 
+          currentGain.gain.cancelScheduledValues(now);
+          currentGain.gain.setValueAtTime(0, now);
+          currentGain.gain.linearRampToValueAtTime(gainValue, now + 0.03);
+
           source.connect(currentGain);
           source.start();
 
           if (durationSeconds && durationSeconds > 0) {
-            source.stop(audioCtx.current.currentTime + durationSeconds);
+            const endAt = now + durationSeconds;
+            const fadeStart = Math.max(now + 0.05, endAt - Math.min(3, durationSeconds));
+            currentGain.gain.setValueAtTime(gainValue, fadeStart);
+            currentGain.gain.linearRampToValueAtTime(0, endAt);
+            source.stop(endAt);
           }
+          return true;
         }
+        return false;
       } catch (error) {
         console.error("Failed to start noise:", error);
+        return false;
       } finally {
         isInitializing.current = false;
       }

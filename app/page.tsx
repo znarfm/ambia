@@ -46,6 +46,8 @@ export default function Home() {
   const [volume, setVolume] = useState(65);
   const [activeNoise, setActiveNoise] = useState<NoiseType>("white");
   const [isEmotionEnabled, setIsEmotionEnabled] = useState(false);
+  const [emotionError, setEmotionError] = useState<string | null>(null);
+  const [playbackError, setPlaybackError] = useState<string | null>(null);
 
   const [isTimerModalOpen, setIsTimerModalOpen] = useState(false);
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
@@ -54,6 +56,7 @@ export default function Home() {
   const dummyAudioRef = useRef<HTMLAudioElement | null>(null);
   const volumeRef = useRef(volume);
   const timeLeftRef = useRef<number | null>(null);
+  const programmaticScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { start, stop, setVolume: setAudioVolume } = useNoise();
 
@@ -98,23 +101,48 @@ export default function Home() {
     isMounted,
     setIsMounted,
     sectionsRef,
-    isEmotionEnabled,
-    setIsEmotionEnabled,
   });
 
   const scrollToSection = useCallback(
     (index: number) => {
       void haptic.trigger("selection");
+      const targetNoise = NOISE_TYPES[index];
+      if (targetNoise) {
+        setActiveNoise(targetNoise);
+      }
+      if (programmaticScrollTimerRef.current !== null) {
+        clearTimeout(programmaticScrollTimerRef.current);
+      }
+      programmaticScrollTimerRef.current = setTimeout(() => {
+        programmaticScrollTimerRef.current = null;
+      }, 700);
       sectionsRef.current[index]?.scrollIntoView({ behavior: "smooth" });
     },
     [haptic],
   );
 
-  const handleEmotionError = useCallback(() => {
+  useEffect(() => {
+    return () => {
+      if (programmaticScrollTimerRef.current !== null) {
+        clearTimeout(programmaticScrollTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleEmotionError = useCallback((msg: string) => {
+    setEmotionError(msg);
     setIsEmotionEnabled(false);
   }, []);
 
-  const { dominantEmotion, stream } = useEmotion(isEmotionEnabled, handleEmotionError);
+  const { dominantEmotion, isLoadingModels, stream } = useEmotion(
+    isEmotionEnabled,
+    handleEmotionError,
+  );
+
+  const toggleEmotion = useCallback(() => {
+    setEmotionError(null);
+    setIsEmotionEnabled((prev) => !prev);
+  }, []);
 
   useEmotionNoise({
     dominantEmotion,
@@ -125,13 +153,21 @@ export default function Home() {
 
   const handlePlayPause = useCallback(() => {
     const nextState = !isPlaying;
-    setIsPlaying(nextState);
     if (nextState) {
+      setPlaybackError(null);
       void haptic.trigger("medium");
-      void start(activeNoise, volume, timeLeft || undefined, handleStopAudio);
-      void dummyAudioRef.current?.play().catch(() => {});
+      setIsPlaying(true);
+      void start(activeNoise, volume, timeLeft || undefined, handleStopAudio).then((ok) => {
+        if (!ok) {
+          setIsPlaying(false);
+          setPlaybackError("Could not start audio playback.");
+          return;
+        }
+        void dummyAudioRef.current?.play().catch(() => {});
+      });
     } else {
       void haptic.trigger("light");
+      setIsPlaying(false);
       stop();
       dummyAudioRef.current?.pause();
     }
@@ -183,7 +219,8 @@ export default function Home() {
     onToggleTheme: () => setTheme(resolvedTheme === "dark" ? "light" : "dark"),
     onOpenTimer: openTimer,
     onOpenAbout: openAbout,
-    onToggleEmotion: () => setIsEmotionEnabled(!isEmotionEnabled),
+    onToggleEmotion: toggleEmotion,
+    isDisabled: isTimerModalOpen || isAboutModalOpen,
   });
 
   const throttledVolumeWheel = useMemo(
@@ -202,6 +239,9 @@ export default function Home() {
     }
     const observer = new IntersectionObserver(
       (entries) => {
+        if (programmaticScrollTimerRef.current !== null) {
+          return;
+        }
         entries.forEach((entry) => {
           if (entry.isIntersecting && isNoiseType(entry.target.id)) {
             setActiveNoise(entry.target.id);
@@ -223,7 +263,11 @@ export default function Home() {
         setTheme={setTheme}
         setIsAboutModalOpen={openAbout}
         isEmotionEnabled={isEmotionEnabled}
-        setIsEmotionEnabled={setIsEmotionEnabled}
+        isLoadingModels={isLoadingModels}
+        emotionError={emotionError}
+        onDismissEmotionError={() => setEmotionError(null)}
+        playbackError={playbackError}
+        onDismissPlaybackError={() => setPlaybackError(null)}
         stream={stream}
         dominantEmotion={dominantEmotion}
       />
@@ -292,7 +336,14 @@ export default function Home() {
         onSetCustomTimer={(mins) => setTimer(mins, `${mins}M`)}
       />
 
-      <AboutModal isOpen={isAboutModalOpen} onClose={() => setIsAboutModalOpen(false)} />
+      <AboutModal
+        isOpen={isAboutModalOpen}
+        onClose={() => setIsAboutModalOpen(false)}
+        isEmotionEnabled={isEmotionEnabled}
+        onToggleEmotion={toggleEmotion}
+        isLoadingModels={isLoadingModels}
+        emotionError={emotionError}
+      />
 
       <audio
         ref={dummyAudioRef}

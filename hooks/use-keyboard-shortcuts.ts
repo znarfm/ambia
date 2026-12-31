@@ -12,6 +12,7 @@ interface ShortcutOptions {
   onOpenTimer: () => void;
   onOpenAbout: () => void;
   onToggleEmotion?: () => void;
+  isDisabled?: boolean;
 }
 
 export function useKeyboardShortcuts({
@@ -24,21 +25,39 @@ export function useKeyboardShortcuts({
   onOpenTimer,
   onOpenAbout,
   onToggleEmotion,
+  isDisabled = false,
 }: ShortcutOptions) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const target = e.target;
-      if (
-        target !== null &&
-        typeof target === "object" &&
-        "tagName" in target &&
-        (target.tagName === "INPUT" || target.tagName === "TEXTAREA")
-      ) {
+      if (isDisabled || e.metaKey || e.ctrlKey || e.altKey) {
         return;
       }
 
+      const target = e.target;
+      const isEditable =
+        target !== null &&
+        typeof target === "object" &&
+        (("tagName" in target &&
+          (target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.tagName === "SELECT")) ||
+          ("isContentEditable" in target && target.isContentEditable === true));
+
+      if (isEditable) {
+        return;
+      }
+
+      const isInteractiveControl =
+        target !== null &&
+        typeof target === "object" &&
+        "tagName" in target &&
+        (target.tagName === "BUTTON" || target.tagName === "A");
+
       switch (e.key.toLowerCase()) {
         case " ":
+          if (isInteractiveControl) {
+            return;
+          }
           e.preventDefault();
           onPlayPause();
           break;
@@ -87,5 +106,6 @@ export function useKeyboardShortcuts({
     onOpenTimer,
     onOpenAbout,
     onToggleEmotion,
+    isDisabled,
   ]);
 }

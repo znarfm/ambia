@@ -1,15 +1,26 @@
 "use client";
 
 import React from "react";
-import { X, ExternalLink, Info, BookOpen, MonitorPlay } from "lucide-react";
+import { X, ExternalLink, Info, BookOpen, MonitorPlay, Smile } from "lucide-react";
 import { useModal } from "@/hooks/use-modal";
 
 interface AboutModalProps {
   isOpen: boolean;
   onClose: () => void;
+  isEmotionEnabled: boolean;
+  onToggleEmotion: () => void;
+  isLoadingModels?: boolean;
+  emotionError?: string | null;
 }
 
-export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
+export const AboutModal: React.FC<AboutModalProps> = ({
+  isOpen,
+  onClose,
+  isEmotionEnabled,
+  onToggleEmotion,
+  isLoadingModels = false,
+  emotionError = null,
+}) => {
   const { dialogRef, isAnimate, handleClose } = useModal({ isOpen, onClose });
 
   return (
@@ -70,7 +81,8 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
               Science & Research
             </h3>
             <p className="text-sm leading-relaxed text-on-surface-variant">
-              Research shows that red (<span className="font-bold text-primary">Brown</span>ian) and{" "}
+              Research shows that red (
+              <span className="font-bold text-[#745b30] dark:text-[#e3c28e]">Brown</span>ian) and{" "}
               <span className="font-bold" style={{ color: "var(--noise-pink-text)" }}>
                 pink
               </span>{" "}
@@ -117,9 +129,72 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
               </a>
             </div>
           </div>
+          <div className="space-y-3 rounded-2xl border border-outline-variant/20 bg-surface-container-highest/30 p-4">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5">
+                <Smile className="h-4 w-4 shrink-0" style={{ color: "var(--dynamic-primary)" }} />
+                <div>
+                  <h3 className="text-xs font-bold tracking-[0.2em] text-on-surface uppercase">
+                    Mood Sync (Experimental)
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">
+                    All processing stays on your device — camera frames never leave your browser and
+                    Mood Sync resets off on reload.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={onToggleEmotion}
+                aria-pressed={isEmotionEnabled}
+                aria-label="Toggle Mood Sync"
+                className="shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-all active:scale-95"
+                style={{
+                  backgroundColor: isEmotionEnabled
+                    ? "var(--dynamic-container)"
+                    : "var(--color-surface-variant)",
+                  borderColor: isEmotionEnabled
+                    ? "transparent"
+                    : "color-mix(in srgb, var(--color-outline-variant) 20%, transparent)",
+                  color: isEmotionEnabled ? "var(--dynamic-primary)" : "var(--color-on-surface)",
+                }}
+              >
+                {isEmotionEnabled ? (isLoadingModels ? "Loading…" : "On") : "Enable"}
+              </button>
+            </div>
+            {emotionError && (
+              <p role="alert" className="text-xs font-medium text-error">
+                {emotionError}
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase">
+              Keyboard Shortcuts
+            </h3>
+            <div className="grid grid-cols-2 gap-2 text-xs text-on-surface-variant">
+              {[
+                ["SPACE", "Play / pause"],
+                ["↑ / ↓", "Switch noise"],
+                ["← / →", "Volume ±5%"],
+                ["T", "Custom timer"],
+                ["M", "Light / dark"],
+                ["E", "Mood Sync"],
+                ["A", "About"],
+              ].map(([key, action]) => (
+                <div key={key} className="flex items-center justify-between gap-2">
+                  <span>{action}</span>
+                  <kbd className="rounded-md border border-outline-variant/20 bg-surface-container-highest/80 px-1.5 py-0.5 font-mono text-xs font-semibold text-on-surface">
+                    {key}
+                  </kbd>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-10 text-center">
           <p
             className="text-xs font-bold tracking-[0.3em] uppercase transition-all duration-500"
             style={{

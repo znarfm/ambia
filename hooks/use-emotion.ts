@@ -45,17 +45,28 @@ export type Emotion =
 export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) {
   const [dominantEmotion, setDominantEmotion] = useState<Emotion>(null);
   const [isModelLoaded, setIsModelLoaded] = useState(false);
+  const [isLoadingModels, setIsLoadingModels] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const intervalRef = useRef<number | null>(null);
   const faceApiRef = useRef<FaceApiModule | null>(null);
+  const prevEnabledRef = useRef(isEnabled);
+
+  useEffect(() => {
+    const wasEnabled = prevEnabledRef.current;
+    prevEnabledRef.current = isEnabled;
+    if (isEnabled && !wasEnabled) {
+      setError(null);
+    }
+  }, [isEnabled]);
 
   useEffect(() => {
     let isMounted = true;
 
     const loadModels = async () => {
       try {
+        setIsLoadingModels(true);
         const faceApi = faceApiRef.current ?? (await import("face-api.js"));
         faceApiRef.current = faceApi;
         await faceApi.nets.tinyFaceDetector.loadFromUri("/models");
@@ -66,9 +77,13 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
       } catch (error_) {
         console.error("Failed to load face-api models", error_);
         if (isMounted) {
-          const msg = "Failed to load models";
+          const msg = "Could not load Mood Sync models. Check connection and try again.";
           setError(msg);
           onError?.(msg);
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoadingModels(false);
         }
       }
     };
@@ -186,5 +201,5 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
     };
   }, [isEnabled, isModelLoaded, onError]);
 
-  return { dominantEmotion, error, stream };
+  return { dominantEmotion, error, isLoadingModels, stream };
 }
