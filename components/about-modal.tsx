@@ -52,7 +52,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
         <button
           type="button"
           onClick={handleClose}
-          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
+          className="absolute top-6 right-6 flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
           aria-label="Close modal"
         >
           <X className="h-5 w-5" />
@@ -82,7 +82,10 @@ export const AboutModal: React.FC<AboutModalProps> = ({
             </h3>
             <p className="text-sm leading-relaxed text-on-surface-variant">
               Research shows that red (
-              <span className="font-bold text-[#745b30] dark:text-[#e3c28e]">Brown</span>ian) and{" "}
+              <span className="font-bold" style={{ color: "var(--noise-brown-text)" }}>
+                Brown
+              </span>
+              ian) and{" "}
               <span className="font-bold" style={{ color: "var(--noise-pink-text)" }}>
                 pink
               </span>{" "}
@@ -148,7 +151,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                 onClick={onToggleEmotion}
                 aria-pressed={isEmotionEnabled}
                 aria-label="Toggle Mood Sync"
-                className="shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-[color,background-color,border-color,transform] duration-150 active:scale-95"
+                className="min-h-11 shrink-0 rounded-full border px-5 py-2 text-xs font-bold transition-[color,background-color,border-color,transform] duration-150 active:scale-95"
                 style={{
                   backgroundColor: isEmotionEnabled
                     ? "var(--dynamic-container)"

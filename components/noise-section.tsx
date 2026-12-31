@@ -18,13 +18,13 @@ const BackgroundAura = React.memo<{ colors: Array<string>; isActive: boolean }>(
     const playState = isActive ? "running" : "paused";
     return (
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-20 saturate-150 select-none dark:opacity-40">
-        <div className="absolute inset-0 scale-[2] transform-gpu [backface-visibility:hidden]">
+        <div className="absolute inset-0 transform-gpu [backface-visibility:hidden]">
           <div
-            className={`absolute -top-[10%] -left-[10%] h-[80%] w-[80%] scale-[0.5] transform-gpu animate-float-slow rounded-full blur-[30px] md:blur-[50px] ${colors[0]}`}
+            className={`absolute -top-[10%] -left-[10%] h-[80%] w-[80%] transform-gpu animate-float-slow rounded-full blur-[30px] md:blur-[50px] ${colors[0]}`}
             style={{ animationDelay: "0s", animationPlayState: playState }}
           ></div>
           <div
-            className={`absolute -right-[10%] -bottom-[10%] h-[70%] w-[70%] scale-[0.5] transform-gpu animate-float-slow rounded-full blur-[25px] md:blur-[45px] ${colors[1] || colors[0]}`}
+            className={`absolute -right-[10%] -bottom-[10%] h-[70%] w-[70%] transform-gpu animate-float-slow rounded-full blur-[25px] md:blur-[45px] ${colors[1] || colors[0]}`}
             style={{ animationDelay: "-5s", animationPlayState: playState }}
           ></div>
         </div>

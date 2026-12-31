@@ -54,6 +54,7 @@ export default function Home() {
 
   const sectionsRef = useRef<Array<HTMLElement | null>>([]);
   const dummyAudioRef = useRef<HTMLAudioElement | null>(null);
+  const previewVideoRef = useRef<HTMLVideoElement | null>(null);
   const volumeRef = useRef(volume);
   const timeLeftRef = useRef<number | null>(null);
   const programmaticScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -116,7 +117,12 @@ export default function Home() {
       programmaticScrollTimerRef.current = setTimeout(() => {
         programmaticScrollTimerRef.current = null;
       }, 700);
-      sectionsRef.current[index]?.scrollIntoView({ behavior: "smooth" });
+      const prefersReducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      sectionsRef.current[index]?.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
     },
     [haptic],
   );
@@ -137,6 +143,7 @@ export default function Home() {
   const { dominantEmotion, isLoadingModels, stream } = useEmotion(
     isEmotionEnabled,
     handleEmotionError,
+    previewVideoRef,
   );
 
   const toggleEmotion = useCallback(() => {
@@ -270,7 +277,12 @@ export default function Home() {
         onDismissPlaybackError={() => setPlaybackError(null)}
         stream={stream}
         dominantEmotion={dominantEmotion}
+        previewVideoRef={previewVideoRef}
       />
+
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {isMounted ? `${activeNoise} noise active` : ""}
+      </div>
 
       <NavDots activeNoise={activeNoise} scrollToSection={scrollToSection} />
 

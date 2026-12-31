@@ -19,6 +19,7 @@ interface HeaderProps {
   onDismissPlaybackError?: () => void;
   stream?: MediaStream | null;
   dominantEmotion?: Emotion;
+  previewVideoRef?: React.RefObject<HTMLVideoElement | null>;
 }
 
 export function Header({
@@ -34,18 +35,22 @@ export function Header({
   onDismissPlaybackError,
   stream,
   dominantEmotion,
+  previewVideoRef,
 }: HeaderProps) {
   const haptic = useWebHaptics();
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const internalVideoRef = useRef<HTMLVideoElement>(null);
+  const videoRef = previewVideoRef ?? internalVideoRef;
 
   useEffect(() => {
-    if (videoRef.current && stream) {
+    if (videoRef.current && stream && videoRef.current.srcObject !== stream) {
       videoRef.current.srcObject = stream;
     }
-  }, [stream]);
+  }, [stream, videoRef]);
+
+  const hasStatusPills = Boolean(emotionError || playbackError || isEmotionEnabled);
 
   return (
-    <header className="sticky top-0 z-50 flex flex-shrink-0 items-center justify-between border-b border-outline-variant/10 bg-surface/80 px-8 py-5 backdrop-blur-md transition-colors duration-500">
+    <header className="sticky top-0 z-50 flex flex-shrink-0 flex-wrap items-center justify-between gap-y-2 border-b border-outline-variant/10 bg-surface/80 px-4 py-4 backdrop-blur-md transition-colors duration-500 sm:flex-nowrap sm:px-8 sm:py-5">
       <button
         type="button"
         onClick={() => {
@@ -63,79 +68,93 @@ export function Header({
           AMBIA
         </h1>
       </button>
+
+      {hasStatusPills && (
+        <div className="order-3 flex w-full flex-wrap items-center justify-end gap-2 sm:order-none sm:ml-auto sm:w-auto sm:flex-nowrap sm:pr-2 md:gap-3 md:pr-4">
+          {emotionError && (
+            <div
+              role="alert"
+              className="flex max-w-full items-center gap-1.5 rounded-full border border-error/25 bg-error/10 py-1 pr-1 pl-3 text-xs text-error sm:max-w-[16rem]"
+            >
+              <span className="truncate">{emotionError}</span>
+              {onDismissEmotionError && (
+                <button
+                  type="button"
+                  onClick={onDismissEmotionError}
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-error/15"
+                  aria-label="Dismiss Mood Sync error"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          )}
+
+          {playbackError && (
+            <div
+              role="alert"
+              className="flex max-w-full items-center gap-1.5 rounded-full border border-error/25 bg-error/10 py-1 pr-1 pl-3 text-xs text-error sm:max-w-[16rem]"
+            >
+              <span className="truncate">{playbackError}</span>
+              {onDismissPlaybackError && (
+                <button
+                  type="button"
+                  onClick={onDismissPlaybackError}
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-error/15"
+                  aria-label="Dismiss playback error"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          )}
+
+          {isEmotionEnabled && !stream && !emotionError && (
+            <div
+              role="status"
+              className="flex items-center gap-2 rounded-full border border-outline-variant/15 bg-surface-container-high/80 px-3 py-1.5 text-xs text-on-surface-variant backdrop-blur-xl"
+            >
+              <span>{isLoadingModels ? "Loading Mood Sync…" : "Allow camera (on-device)…"}</span>
+            </div>
+          )}
+
+          {isEmotionEnabled && (
+            <div
+              className={
+                stream
+                  ? "flex items-center gap-2 rounded-full border border-outline-variant/15 bg-surface-container-high/80 p-1 pr-3 shadow-lg backdrop-blur-xl md:gap-3"
+                  : "sr-only"
+              }
+            >
+              <div className="relative h-8 w-8 overflow-hidden rounded-full bg-surface-container-highest">
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  muted
+                  playsInline
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full scale-x-[-1] object-cover"
+                />
+              </div>
+              {stream && (
+                <div className="flex flex-col justify-center">
+                  <span className="hidden text-[10px] font-bold tracking-wider text-on-surface-variant uppercase sm:block">
+                    Mood Sync
+                  </span>
+                  <span
+                    className="text-xs leading-none font-medium capitalize transition-colors duration-500 sm:text-sm"
+                    style={{ color: "var(--dynamic-primary)" }}
+                  >
+                    {dominantEmotion || "Detecting..."}
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="flex items-center gap-1 md:gap-4">
-        {emotionError && (
-          <div
-            role="alert"
-            className="flex max-w-[14rem] items-center gap-2 rounded-full border border-error/25 bg-error/10 px-3 py-1.5 text-xs text-error"
-          >
-            <span className="truncate">{emotionError}</span>
-            {onDismissEmotionError && (
-              <button
-                type="button"
-                onClick={onDismissEmotionError}
-                className="shrink-0 rounded-full p-0.5 hover:bg-error/15"
-                aria-label="Dismiss Mood Sync error"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-        )}
-
-        {playbackError && (
-          <div
-            role="alert"
-            className="flex max-w-[14rem] items-center gap-2 rounded-full border border-error/25 bg-error/10 px-3 py-1.5 text-xs text-error"
-          >
-            <span className="truncate">{playbackError}</span>
-            {onDismissPlaybackError && (
-              <button
-                type="button"
-                onClick={onDismissPlaybackError}
-                className="shrink-0 rounded-full p-0.5 hover:bg-error/15"
-                aria-label="Dismiss playback error"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-        )}
-
-        {isEmotionEnabled && !stream && !emotionError && (
-          <div
-            role="status"
-            className="flex items-center gap-2 rounded-full border border-outline-variant/15 bg-surface-container-high/80 px-3 py-1.5 text-xs text-on-surface-variant backdrop-blur-xl"
-          >
-            <span>{isLoadingModels ? "Loading Mood Sync…" : "Allow camera (on-device)…"}</span>
-          </div>
-        )}
-
-        {isEmotionEnabled && stream && (
-          <div className="flex items-center gap-2 rounded-full border border-outline-variant/15 bg-surface-container-high/80 p-1 pr-3 shadow-lg backdrop-blur-xl md:gap-3">
-            <div className="relative h-8 w-8 overflow-hidden rounded-full bg-surface-container-highest">
-              <video
-                ref={videoRef}
-                autoPlay
-                muted
-                playsInline
-                className="absolute inset-0 h-full w-full scale-x-[-1] object-cover"
-              />
-            </div>
-            <div className="flex flex-col justify-center">
-              <span className="hidden text-[10px] font-bold tracking-wider text-on-surface-variant uppercase sm:block">
-                Mood Sync
-              </span>
-              <span
-                className="text-xs leading-none font-medium capitalize transition-colors duration-500 sm:text-sm"
-                style={{ color: "var(--dynamic-primary)" }}
-              >
-                {dominantEmotion || "Detecting..."}
-              </span>
-            </div>
-          </div>
-        )}
-
         <ShortcutTooltip shortcut="A" position="bottom">
           <button
             type="button"

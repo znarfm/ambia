@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Timer, Plus } from "lucide-react";
 import { ShortcutTooltip } from "./shortcut-tooltip";
 
@@ -23,13 +23,23 @@ export function SleepTimer({
   setIsTimerModalOpen,
 }: SleepTimerProps) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const isCustomTimerActive = activeTimer !== null && !PRESET_TIMERS.has(activeTimer);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape" && isExpanded) {
+      e.preventDefault();
+      setIsExpanded(false);
+      requestAnimationFrame(() => triggerRef.current?.focus());
+    }
+  };
 
   if (timeLeft === null && !isExpanded) {
     return (
       <div className="order-3 flex items-center justify-center md:order-1 md:justify-start">
         <ShortcutTooltip shortcut="T">
           <button
+            ref={triggerRef}
             type="button"
             onClick={() => setIsExpanded(true)}
             className="flex h-11 items-center gap-2 rounded-full border border-outline-variant/20 bg-surface-variant/40 px-4 text-xs font-semibold text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-surface-variant/70 hover:text-on-surface active:scale-95"
@@ -45,9 +55,13 @@ export function SleepTimer({
   }
 
   return (
-    <div className="order-3 flex items-center justify-center gap-2 md:order-1 md:justify-start">
+    <div
+      onKeyDown={handleKeyDown}
+      className="order-3 flex flex-wrap items-center justify-center gap-2 md:order-1 md:justify-start"
+    >
       {timeLeft !== null && (
         <button
+          ref={triggerRef}
           type="button"
           onClick={() => setIsExpanded((prev) => !prev)}
           className="flex h-11 items-center gap-2 rounded-xl border border-outline-variant/20 bg-surface-variant/30 px-3 transition-colors hover:bg-surface-variant/60"
@@ -65,7 +79,7 @@ export function SleepTimer({
         </button>
       )}
       {(isExpanded || timeLeft === null) && (
-        <div className="flex animate-chip-in gap-2">
+        <div className="flex animate-chip-in flex-wrap justify-center gap-2">
           {BASE_TIMERS.map((mins) => (
             <button
               key={mins}

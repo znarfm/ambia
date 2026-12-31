@@ -36,7 +36,7 @@ export function Footer({
 }: FooterProps) {
   return (
     <footer className="safe-area-bottom z-50 flex-shrink-0 border-t border-outline-variant/10 bg-surface/80 backdrop-blur-lg transition-colors duration-500">
-      <div className="mx-auto max-w-screen-2xl px-8 py-6 md:py-8">
+      <div className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-8 md:py-8">
         <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-3 md:gap-4">
           <SleepTimer
             timeLeft={timeLeft}

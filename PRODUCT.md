@@ -27,7 +27,7 @@ Used during deep-work sessions on desktop (keyboard shortcuts: `SPACE`, `â†‘`/`â
 - **Procedural Audio**: Real-time Web Audio API synthesis for White, Pink, and Brown noise (30s stereo-free mono buffer loops warmed up for seamless playback).
 - **Dynamic Noise & Theme Context**: Switching between White, Pink, and Brown shifts active theme accents and ambient aura; supports Light, Dark, and System color themes via `next-themes`.
 - **Sleep Timer**: 15, 30, and 60 minute presets plus custom minute duration, persisted across reloads and synced on visibility change.
-- **Persistence**: Saves volume, active noise, timer state, and Mood Sync toggle in `localStorage`.
+- **Persistence**: Saves volume, active noise, and timer state in `localStorage` (Mood Sync intentionally resets off on reload).
 - **Media Session & Haptics**: Integrates browser Media Session API controls and Web Haptics feedback on interactive controls.
 - **Optional Mood Sync**: Opt-in client-side webcam emotion detection using `face-api.js` models in `/public/models` (requires HTTPS or `localhost`). Maps detected emotions to noise types automatically.
 - **PWA & Offline**: Installable with offline fallback (`/~offline`) via Serwist service worker.
@@ -38,7 +38,7 @@ Used during deep-work sessions on desktop (keyboard shortcuts: `SPACE`, `â†‘`/`â
 - **Name**: Ambia (`ambia.meinard.dev`).
 - **Voice**: Calm, sparse, restorative, and editorialâ€”recedes so the audio stays primary.
 - **Attribution**: Created by `znarfm` (`https://github.com/znarfm/ambia`).
-- **Identity Assets**: `public/favicon.svg`, `app/icon.tsx`, `app/apple-icon.tsx`, `app/opengraph-image.tsx`, `public/manifest.json`.
+- **Identity Assets**: `public/favicon.svg`, `app/icon.tsx`, `app/apple-icon.tsx`, `app/opengraph-image.tsx`, `app/manifest.ts`.
 
 ## Evidence on Hand
 

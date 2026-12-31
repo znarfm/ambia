@@ -12,14 +12,14 @@ export function NavDots({ activeNoise, scrollToSection }: NavDotsProps) {
   return (
     <nav
       aria-label="Soundscapes"
-      className="fixed top-[5.5rem] left-1/2 z-40 flex -translate-x-1/2 flex-row gap-3 md:top-1/2 md:right-10 md:left-auto md:translate-x-0 md:-translate-y-1/2 md:flex-col md:gap-6"
+      className="fixed top-[5.5rem] left-1/2 z-40 flex -translate-x-1/2 flex-row gap-1 md:top-1/2 md:right-10 md:left-auto md:translate-x-0 md:-translate-y-1/2 md:flex-col md:gap-2"
     >
       {NOISE_TYPES.map((type, idx) => (
         <button
           key={type}
           type="button"
           onClick={() => scrollToSection(idx)}
-          className="group relative flex items-center justify-center p-2"
+          className="group relative flex h-11 w-11 items-center justify-center rounded-full"
           aria-label={`Scroll to ${type} noise`}
           aria-current={activeNoise === type ? "true" : undefined}
         >

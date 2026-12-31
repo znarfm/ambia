@@ -206,9 +206,9 @@ An atmospheric tonal system pairing warm neutral paper-like surfaces with dynami
 
 Ambia is locked to a full-height flex column (`h-dvh overflow-hidden`) containing three vertical regions:
 
-- **Sticky Header**: `px-8 py-5` (32px / 20px), housing brand button on the left and optional Mood Sync status/error pill + `Info` and `Theme` 44px icon buttons on the right.
+- **Sticky Header**: `px-4 py-4 sm:px-8 sm:py-5`, housing brand button on the left and `Info` and `Theme` 44px icon buttons on the right; optional Mood Sync status/error pills wrap into a clean sub-row on `< sm`.
 - **Snap Main Canvas**: Full-height vertical scroll-snap container (`snap-y snap-mandatory`) with hidden scrollbars; each `NoiseSection` centers its content with `px-6`.
-- **Sticky Footer Control Bar**: `max-w-screen-2xl`, `px-8 py-6 md:py-8`, with `safe-area-inset-bottom` padding. Uses a 3-column asymmetric desktop grid (sleep timer left, primary playback center, volume slider right) that reorders on mobile (playback first, volume second, timer third).
+- **Sticky Footer Control Bar**: `max-w-screen-2xl`, `px-4 py-6 sm:px-8 md:py-8`, with `safe-area-inset-bottom` padding. Uses a 3-column asymmetric desktop grid (sleep timer left, primary playback center, volume slider right) that reorders on mobile (playback first, volume second, timer third).
 - **Navigation Dots**: Centered horizontal 3-dot row below the header on mobile (`top-[5.5rem] left-1/2 -translate-x-1/2`), switching to a fixed right-edge vertical stack on desktop (`md:top-1/2 md:right-10 md:flex-col`).
 
 ## Elevation & Depth
@@ -216,7 +216,7 @@ Ambia is locked to a full-height flex column (`h-dvh overflow-hidden`) containin
 Ambia relies on tonal layering, translucent glass blur, and soft dynamic glows rather than heavy drop shadows.
 
 - **Chrome Layering**: Sticky header uses `bg-surface/80` with `backdrop-blur-md`; sticky footer uses `bg-surface/80` with `backdrop-blur-lg`; modals sit over `bg-black/60 backdrop-blur-md` with `bg-surface-container-high backdrop-blur-3xl`.
-- **Ambient Glows**: Background `BackgroundAura` uses large blurred circles (`blur-[30px]` mobile / `blur-[50px]` desktop) animated with `float-slow` (15s) and `pulse-slow` (12s) at 20% light / 40% dark opacity. Off-screen sections pause animation via `animation-play-state: paused`, and `@media (prefers-reduced-motion: reduce)` halts ambient motion and smooth scroll snapping while keeping state transitions.
+- **Ambient Glows**: Background `BackgroundAura` uses large blurred circles (`blur-[30px]` mobile / `blur-[50px]` desktop) animated with `float-slow` (15s) and `pulse-slow` (12s) at 20% light / 40% dark opacity (no redundant double-scale wrapper). Off-screen sections pause animation via `animation-play-state: paused`, and `@media (prefers-reduced-motion: reduce)` halts ambient motion, switches scroll snapping to `auto`, and makes programmatic `scrollIntoView` respect `auto`.
 - **Play Button Lift**: `0 20px 25px -5px var(--dynamic-glow)` gives the circular play control a colored diffused halo.
 - **Keycap Bevel**: Tooltip `<kbd>` elements use a tactile `border-b-2 border-outline-variant/20` with `0 2px 0 0 rgba(0,0,0,0.2)` and `ring-1 ring-outline-variant/20` to resemble physical keycaps.
 
@@ -226,7 +226,7 @@ Ambia relies on tonal layering, translucent glass blur, and soft dynamic glows r
 
 ## Shapes
 
-- **Full Pills & Circles** (`9999px`): Primary play button (64px), icon buttons (40px), nav dots (10px), Mood Sync pill, link chips, and Offline retry CTA.
+- **Full Pills & Circles** (`9999px`): Primary play button (64px), icon buttons (44px), nav dots (10px visual, 44px target), Mood Sync pill, link chips, and Offline retry CTA.
 - **Controls & Inputs** (`12px` / `rounded-xl`): Sleep timer preset chips (44px × 44px), custom timer button, and `OFF` button.
 - **Modal Surfaces** (`40px` top radius bottom sheet on mobile, `24px` / `rounded-3xl` centered card on `sm:+`).
 - **Keycap Badges** (`6px` / `rounded-md`): Tactile keyboard shortcut indicators with `min-w-[1.6rem]`.
@@ -235,13 +235,13 @@ Ambia relies on tonal layering, translucent glass blur, and soft dynamic glows r
 
 - **Primary Play Button (`PlaybackControls`)**: High-emphasis circular control (64px × 64px, `rounded-full`) filled with `--dynamic-primary` and `--dynamic-text` ink plus colored diffused shadow; scales gently (`hover:scale-105 active:scale-95`). Flanked by matching 44px-target (`p-3`) `SkipBack` and `SkipForward` buttons in `on-surface-variant`.
 - **Icon Utility Buttons (`Header`)**: Ghost 44px circular buttons (`rounded-full`) in `on-surface-variant`, lighting up with `hover:bg-on-surface/5 hover:text-on-surface` and `active:scale-90`. Theme button uses an invisible `<Sun>` placeholder before mount to prevent SSR flicker.
-- **Sleep Timer Pill & Chips (`SleepTimer`)**: Collapses to a single quiet 44px `Timer` pill (`rounded-full`, `aria-expanded`) when idle. Expanding reveals 44px square `rounded-xl` buttons (`15m`, `30m`, `60m`, custom `+`) at `12px` (`text-xs`). Selecting a preset collapses back to the live `role="timer"` countdown pill plus `OFF`; tapping the countdown re-opens options. Custom active state renders the chosen minutes with `aria-pressed`.
+- **Sleep Timer Pill & Chips (`SleepTimer`)**: Collapses to a single quiet 44px `Timer` pill (`rounded-full`, `aria-expanded`) when idle. Expanding reveals a `flex-wrap` row of 44px square `rounded-xl` buttons (`15m`, `30m`, `60m`, custom `+`) at `12px` (`text-xs`). Selecting a preset collapses back to the live `role="timer"` countdown pill plus `OFF`; tapping the countdown re-opens options, and `Escape` collapses and returns focus to the trigger pill. Custom active state renders the chosen minutes with `aria-pressed`.
 - **Volume Slider (`VolumeSlider`)**: Minimal 6px (`h-1.5`) rounded track filled with `on-surface/15`, dynamic `--dynamic-primary` progress bar, and circular 14px thumb inside a 44px-tall (`h-11`) `touch-none` hit area with `focus-within:ring-2` and `aria-valuetext`, flanked by 44px 5%-step buttons with haptics (`VolumeX` at `0%`) and mouse-wheel throttling.
 - **Keycap Tooltips (`ShortcutTooltip`)**: Desktop-only (`[@media(hover:hover)_and_(pointer:fine)]`) hover- and `focus-visible`-revealed (`group-has-[:focus-visible]:opacity-100`, `aria-hidden="true"`) floating badges using `surface-container-highest/90`, `backdrop-blur-sm`, tactile `border-b-2 border-outline-variant/20` bevel, and `--dynamic-primary` uppercase symbols (`↑`, `↓`, `←`, `→`, `SPACE`, `T`, `M`, `A`, `E`).
-- **Mood Sync Pill & Opt-In Card (`Header`, `AboutModal`)**: Experimental opt-in lives inside `AboutModal` with explicit on-device privacy reassurance and resets off on reload. While active, `Header` displays a rounded-full preview/loading/error pill (`surface-container-high/80`, `backdrop-blur-xl`, `border-outline-variant/15`) with a mirrored 32px circular `<video>` preview.
-- **Soundscape Canvas (`NoiseSection`)**: Full-viewport centered stack with `BackgroundAura` (paused when inactive), display title (`WHITE`/`PINK`/`BROWN`), relaxed description (`max-w-md`), and trailing muted `Frequency Level: {level}` line (`text-xs`, no kicker above heading).
-- **Navigation Dots (`NavDots`)**: Horizontal centered row below header on mobile, vertical right-edge stack on `md:+`, with `aria-current="true"` on the active section and desktop-only `pointer-events-none` labels revealed on hover and `focus-visible`.
-- **Modals (`AboutModal`, `TimerModal`)**: Bottom-sheet on mobile transitioning to centered card on desktop with 300ms ease-out scale/translate entrance, handle bar on mobile (`bg-on-surface/15`), `border-outline-variant/20` ghost borders, and Escape/backdrop dismissal. `AboutModal` includes a compact Keyboard Shortcuts legend and Mood Sync opt-in card; `TimerModal` validates whole integers `1–720` inline before haptic feedback.
+- **Mood Sync Pill & Opt-In Card (`Header`, `AboutModal`)**: Experimental opt-in lives inside `AboutModal` with explicit on-device privacy reassurance, a `min-h-11` toggle, and resets off on reload. While active, `Header` displays a rounded-full preview/loading/error pill (`surface-container-high/80`, `backdrop-blur-xl`, `border-outline-variant/15`) with a mirrored 32px circular `<video>` preview (`aria-hidden="true"`) shared with `useEmotion` to avoid duplicate decoding. Error dismiss buttons use 28×28px (`h-7 w-7`) targets.
+- **Soundscape Canvas (`NoiseSection`)**: Full-viewport centered stack with `BackgroundAura` (paused when inactive), display title (`WHITE`/`PINK`/`BROWN`), relaxed description (`max-w-md`), and trailing muted `Frequency Level: {level}` line (`text-xs`, no kicker above heading). Active noise switches are announced via a visually hidden `aria-live="polite"` region.
+- **Navigation Dots (`NavDots`)**: Horizontal centered row below header on mobile, vertical right-edge stack on `md:+`, with 44×44px (`h-11 w-11`) hit targets, `aria-current="true"` on the active section, and desktop-only `pointer-events-none` labels revealed on hover and `focus-visible`.
+- **Modals (`AboutModal`, `TimerModal`)**: Bottom-sheet on mobile transitioning to centered card on desktop with 300ms ease-out scale/translate entrance, handle bar on mobile (`bg-on-surface/15`), 44×44px (`h-11 w-11`) close button, `border-outline-variant/20` ghost borders, and Escape/backdrop dismissal. `AboutModal` uses `--noise-pink-text` and `--noise-brown-text` tokens and includes a compact Keyboard Shortcuts legend and Mood Sync opt-in card; `TimerModal` validates whole integers `1–720` inline before haptic feedback.
 
 ## Do's and Don'ts
 

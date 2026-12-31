@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import type { RefObject } from "react";
 import type { FaceExpressions, nets, detectSingleFace, TinyFaceDetectorOptions } from "face-api.js";
 
 interface FaceApiModule {
@@ -42,13 +43,18 @@ export type Emotion =
   | "neutral"
   | null;
 
-export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) {
+export function useEmotion(
+  isEnabled: boolean,
+  onError?: (err: string) => void,
+  externalVideoRef?: RefObject<HTMLVideoElement | null>,
+) {
   const [dominantEmotion, setDominantEmotion] = useState<Emotion>(null);
   const [isModelLoaded, setIsModelLoaded] = useState(false);
   const [isLoadingModels, setIsLoadingModels] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const createdVideoRef = useRef(false);
   const intervalRef = useRef<number | null>(null);
   const faceApiRef = useRef<FaceApiModule | null>(null);
   const prevEnabledRef = useRef(isEnabled);
@@ -119,16 +125,23 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
         activeStream = mediaStream;
         setStream(mediaStream);
 
-        if (!videoRef.current) {
+        const targetVideo = externalVideoRef?.current ?? null;
+        if (targetVideo) {
+          videoRef.current = targetVideo;
+          createdVideoRef.current = false;
+        } else if (!videoRef.current) {
           const video = document.createElement("video");
           video.style.display = "none";
           video.muted = true;
           video.playsInline = true;
           videoRef.current = video;
+          createdVideoRef.current = true;
           document.body.append(video);
         }
 
-        videoRef.current.srcObject = mediaStream;
+        if (videoRef.current.srcObject !== mediaStream) {
+          videoRef.current.srcObject = mediaStream;
+        }
         await videoRef.current.play();
         if (cancelled) {
           return;
@@ -193,13 +206,14 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
 
       if (videoRef.current) {
         videoRef.current.srcObject = null;
-        if (videoRef.current.parentNode) {
+        if (createdVideoRef.current && videoRef.current.parentNode) {
           videoRef.current.parentNode.removeChild(videoRef.current);
         }
         videoRef.current = null;
+        createdVideoRef.current = false;
       }
     };
-  }, [isEnabled, isModelLoaded, onError]);
+  }, [isEnabled, isModelLoaded, onError, externalVideoRef]);
 
   return { dominantEmotion, error, isLoadingModels, stream };
 }

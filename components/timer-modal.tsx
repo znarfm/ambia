@@ -93,7 +93,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
         <button
           type="button"
           onClick={handleClose}
-          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
+          className="absolute top-6 right-6 flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
           aria-label="Close modal"
         >
           <X className="h-5 w-5" />
