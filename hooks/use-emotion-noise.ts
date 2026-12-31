@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { type Emotion } from "./use-emotion";
-import { type NoiseType } from "./use-noise";
+import type { Emotion } from "./use-emotion";
+import type { NoiseType } from "./use-noise";
 import { useWebHaptics } from "web-haptics/react";
 
 interface EmotionNoiseProps {
@@ -22,8 +22,12 @@ export function useEmotionNoise({
   const prevEmotionRef = useRef<Emotion>(null);
 
   useEffect(() => {
-    if (!dominantEmotion) return;
-    if (dominantEmotion === prevEmotionRef.current) return;
+    if (!dominantEmotion) {
+      return;
+    }
+    if (dominantEmotion === prevEmotionRef.current) {
+      return;
+    }
 
     prevEmotionRef.current = dominantEmotion;
 
@@ -34,7 +38,7 @@ export function useEmotionNoise({
       case "fearful":
       case "disgusted":
         targetNoise = "brown";
-        haptic.trigger("heavy"); // single slow pulse
+        void haptic.trigger("heavy"); // single slow pulse
         break;
       case "neutral":
       case "surprised":
@@ -45,15 +49,17 @@ export function useEmotionNoise({
       case "sad":
         targetNoise = "white";
         // mock short double-pulse
-        haptic.trigger("selection");
-        setTimeout(() => haptic.trigger("selection"), 150);
+        void haptic.trigger("selection");
+        setTimeout(() => {
+          void haptic.trigger("selection");
+        }, 150);
         break;
     }
 
     if (targetNoise && targetNoise !== activeNoise) {
       setActiveNoise(targetNoise);
 
-      const NOISE_TYPES: NoiseType[] = ["white", "pink", "brown"];
+      const NOISE_TYPES: Array<NoiseType> = ["white", "pink", "brown"];
       const idx = NOISE_TYPES.indexOf(targetNoise);
       if (idx !== -1) {
         scrollToSection(idx);

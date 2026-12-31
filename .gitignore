@@ -47,3 +47,10 @@ public/swe-worker*
 # agent skills
 .agents/
 .claude/
+
+# impeccable (keep shared config/design artifacts tracked)
+.impeccable/config.local.json
+.impeccable/cache/
+.impeccable/tmp/
+.impeccable/live/runtime/
+.impeccable/shots/

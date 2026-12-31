@@ -25,9 +25,9 @@ export const TimerModal: React.FC<TimerModalProps> = ({
   const { shouldRender, isAnimate, handleClose } = useModal({ isOpen, onClose });
 
   const handleSubmit = React.useCallback(() => {
-    haptic.trigger("medium");
-    const mins = parseInt(customValue, 10);
-    if (!isNaN(mins) && mins > 0) {
+    void haptic.trigger("medium");
+    const mins = Number.parseInt(customValue, 10);
+    if (!Number.isNaN(mins) && mins > 0) {
       onSetCustomTimer(mins);
       setCustomValue("");
       handleClose();
@@ -44,7 +44,9 @@ export const TimerModal: React.FC<TimerModalProps> = ({
     }
   }, [isOpen]);
 
-  if (!isOpen && !shouldRender) return null;
+  if (!isOpen && !shouldRender) {
+    return null;
+  }
 
   return (
     <div
@@ -56,7 +58,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
       ></div>
 
       <div
-        className={`bg-surface-container-high relative mx-auto max-h-[90dvh] w-[92%] max-w-sm overflow-y-auto rounded-t-[2.5rem] border-t border-white/10 p-8 shadow-2xl backdrop-blur-3xl transition-all duration-500 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
+        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-sm overflow-y-auto rounded-t-[2.5rem] border-t border-white/10 bg-surface-container-high p-8 shadow-2xl backdrop-blur-3xl transition-all duration-500 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
           isAnimate
             ? "translate-y-0 scale-100 opacity-100"
             : "translate-y-full opacity-0 sm:translate-y-8 sm:scale-95"
@@ -66,8 +68,9 @@ export const TimerModal: React.FC<TimerModalProps> = ({
         <div className="mx-auto mb-8 h-1.5 w-12 rounded-full bg-white/10 sm:hidden" />
 
         <button
+          type="button"
           onClick={handleClose}
-          className="text-on-surface-variant hover:text-on-surface absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full transition-all hover:bg-white/5 active:scale-90"
+          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-white/5 hover:text-on-surface active:scale-90"
           aria-label="Close modal"
         >
           <X className="h-5 w-5" />
@@ -84,7 +87,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
             />
             <h3 className="text-2xl font-bold tracking-tight">Custom Timer</h3>
           </div>
-          <p className="text-on-surface-variant mb-10 text-sm leading-relaxed opacity-70">
+          <p className="mb-10 text-sm leading-relaxed text-on-surface-variant opacity-70">
             Set a duration for your {activeNoise} soundscape.
           </p>
         </div>
@@ -108,17 +111,16 @@ export const TimerModal: React.FC<TimerModalProps> = ({
               value={customValue}
               onChange={(e) => setCustomValue(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-              className="bg-surface-container-highest/50 rounded-2xl border border-white/5 px-6 py-4 text-lg font-medium transition-all outline-none focus:ring-2 focus:ring-inset"
-              style={
-                {
-                  ["--tw-ring-color" as string]: "var(--dynamic-primary)",
-                  borderColor: customValue ? "var(--dynamic-primary)" : undefined,
-                } as React.CSSProperties
-              }
+              className="rounded-2xl border border-white/5 bg-surface-container-highest/50 px-6 py-4 text-lg font-medium transition-all outline-none focus:ring-2 focus:ring-inset"
+              style={{
+                ["--tw-ring-color" as string]: "var(--dynamic-primary)",
+                borderColor: customValue ? "var(--dynamic-primary)" : undefined,
+              }}
             />
           </div>
 
           <button
+            type="button"
             onClick={handleSubmit}
             className="mb-6 w-full rounded-2xl py-5 font-bold transition-all active:scale-95 sm:mb-0"
             style={{

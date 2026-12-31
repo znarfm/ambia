@@ -14,6 +14,7 @@ export function NavDots({ activeNoise, scrollToSection }: NavDotsProps) {
       {NOISE_TYPES.map((type, idx) => (
         <button
           key={type}
+          type="button"
           onClick={() => scrollToSection(idx)}
           className="group relative flex items-center justify-center p-2"
           aria-label={`Scroll to ${type} noise`}
@@ -27,7 +28,7 @@ export function NavDots({ activeNoise, scrollToSection }: NavDotsProps) {
               boxShadow: activeNoise === type ? "0 0 15px var(--dynamic-glow)" : undefined,
             }}
           ></div>
-          <span className="bg-surface text-on-surface border-outline-variant/10 absolute right-full mr-4 scale-90 rounded-md border px-2 py-1 text-[10px] font-bold opacity-0 transition-all group-hover:scale-100 group-hover:opacity-100">
+          <span className="absolute right-full mr-4 scale-90 rounded-md border border-outline-variant/10 bg-surface px-2 py-1 text-[10px] font-bold text-on-surface opacity-0 transition-all group-hover:scale-100 group-hover:opacity-100">
             {type.toUpperCase()}
           </span>
         </button>

@@ -127,7 +127,7 @@
 
 @layer base {
   body {
-    @apply bg-surface text-on-surface font-manrope m-0 flex h-dvh flex-col overflow-hidden transition-colors duration-500;
+    @apply m-0 flex h-dvh flex-col overflow-hidden bg-surface font-manrope text-on-surface transition-colors duration-500;
   }
 }
 

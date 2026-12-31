@@ -1,7 +1,16 @@
 import React from "react";
 import { SkipBack, Play, Pause, SkipForward } from "lucide-react";
 import { ShortcutTooltip } from "./shortcut-tooltip";
-import { NOISE_TYPES, type NoiseType } from "../hooks/use-noise";
+import { NOISE_TYPES } from "../hooks/use-noise";
+
+function getNoiseIndex(noise: string): number {
+  for (let i = 0; i < NOISE_TYPES.length; i++) {
+    if (NOISE_TYPES[i] === noise) {
+      return i;
+    }
+  }
+  return -1;
+}
 
 interface PlaybackControlsProps {
   isPlaying: boolean;
@@ -20,11 +29,12 @@ export function PlaybackControls({
     <div className="order-1 flex items-center justify-center gap-8 md:order-2">
       <ShortcutTooltip shortcut="UP">
         <button
+          type="button"
           onClick={() => {
-            const idx = NOISE_TYPES.indexOf(activeNoise as NoiseType);
+            const idx = getNoiseIndex(activeNoise);
             scrollToSection((idx - 1 + 3) % 3);
           }}
-          className="text-on-surface-variant hover:text-on-surface p-2 transition-colors active:scale-90"
+          className="p-2 text-on-surface-variant transition-colors hover:text-on-surface active:scale-90"
           aria-label="Previous noise type"
         >
           <SkipBack className="h-5 w-5 fill-current" />
@@ -33,6 +43,7 @@ export function PlaybackControls({
 
       <ShortcutTooltip shortcut="SPACE">
         <button
+          type="button"
           onClick={handlePlayPause}
           className="group relative flex h-16 w-16 items-center justify-center rounded-full shadow-xl transition-all hover:scale-105 active:scale-95"
           style={{
@@ -52,11 +63,12 @@ export function PlaybackControls({
 
       <ShortcutTooltip shortcut="DOWN">
         <button
+          type="button"
           onClick={() => {
-            const idx = NOISE_TYPES.indexOf(activeNoise as NoiseType);
+            const idx = getNoiseIndex(activeNoise);
             scrollToSection((idx + 1) % 3);
           }}
-          className="text-on-surface p-2 transition-colors active:scale-90"
+          className="p-2 text-on-surface transition-colors active:scale-90"
           aria-label="Next noise type"
         >
           <SkipForward className="h-5 w-5 fill-current" />

@@ -28,7 +28,9 @@ describe("throttle", () => {
     throttled();
     expect(func).toHaveBeenCalledTimes(1);
 
-    await new Promise((resolve) => setTimeout(resolve, 150));
+    await new Promise<void>((resolve) => {
+      setTimeout(resolve, 150);
+    });
 
     throttled();
     expect(func).toHaveBeenCalledTimes(2);

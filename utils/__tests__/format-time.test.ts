@@ -21,10 +21,10 @@ describe("formatTime", () => {
     expect(formatTime(3601)).toBe("1:00:01");
     expect(formatTime(3661)).toBe("1:01:01");
     expect(formatTime(7200)).toBe("2:00:00");
-    expect(formatTime(36000)).toBe("10:00:00");
+    expect(formatTime(36_000)).toBe("10:00:00");
   });
 
   test("handles large values", () => {
-    expect(formatTime(359999)).toBe("99:59:59");
+    expect(formatTime(359_999)).toBe("99:59:59");
   });
 });

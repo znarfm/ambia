@@ -12,7 +12,7 @@ export function useModal({ isOpen, onClose }: UseModalProps) {
   const [isAnimate, setIsAnimate] = useState(false);
 
   const handleClose = useCallback(() => {
-    haptic.trigger("light");
+    void haptic.trigger("light");
     setIsAnimate(false);
     setTimeout(onClose, 500);
   }, [onClose, haptic]);
@@ -35,9 +35,13 @@ export function useModal({ isOpen, onClose }: UseModalProps) {
   }, [isOpen]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") handleClose();
+      if (e.key === "Escape") {
+        handleClose();
+      }
     };
     window.addEventListener("keydown", handleEsc);
     return () => window.removeEventListener("keydown", handleEsc);

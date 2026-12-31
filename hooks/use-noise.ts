@@ -46,17 +46,21 @@ export function useNoise() {
   useEffect(() => {
     return () => {
       if (audioCtx.current) {
-        audioCtx.current.close().catch((err) => {
-          console.error("Failed to close audio context:", err);
+        audioCtx.current.close().catch((error: unknown) => {
+          console.error("Failed to close audio context:", error);
         });
       }
     };
   }, []);
 
   const createNoiseBuffer = useCallback((type: NoiseType) => {
-    if (!audioCtx.current) return null;
+    if (!audioCtx.current) {
+      return null;
+    }
 
-    if (buffers.current[type]) return buffers.current[type];
+    if (buffers.current[type]) {
+      return buffers.current[type];
+    }
 
     const sampleRate = audioCtx.current.sampleRate;
     const bufferSize = sampleRate * 30;
@@ -152,7 +156,9 @@ export function useNoise() {
 
   const start = useCallback(
     async (type: NoiseType, volume: number, durationSeconds?: number, onEnded?: () => void) => {
-      if (typeof window === "undefined" || isInitializing.current) return;
+      if (typeof window === "undefined" || isInitializing.current) {
+        return;
+      }
 
       try {
         isInitializing.current = true;
@@ -160,7 +166,12 @@ export function useNoise() {
         if (!audioCtx.current) {
           const AudioContextClass =
             window.AudioContext ||
-            (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+            ("webkitAudioContext" in window
+              ? (window as Window & { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+              : undefined);
+          if (!AudioContextClass) {
+            return;
+          }
           audioCtx.current = new AudioContextClass();
           gainNode.current = audioCtx.current.createGain();
           gainNode.current.connect(audioCtx.current.destination);
@@ -170,8 +181,12 @@ export function useNoise() {
           await audioCtx.current.resume();
         }
 
+        const currentGain = gainNode.current;
+        if (!currentGain) {
+          return;
+        }
         const gainValue = Math.pow(volume / 100, 2) * NOISE_CONFIG.masterGain;
-        gainNode.current!.gain.setValueAtTime(gainValue, audioCtx.current.currentTime);
+        currentGain.gain.setValueAtTime(gainValue, audioCtx.current.currentTime);
 
         stop();
 
@@ -187,15 +202,15 @@ export function useNoise() {
             source.onended = onEnded;
           }
 
-          source.connect(gainNode.current!);
+          source.connect(currentGain);
           source.start();
 
           if (durationSeconds && durationSeconds > 0) {
             source.stop(audioCtx.current.currentTime + durationSeconds);
           }
         }
-      } catch (err) {
-        console.error("Failed to start noise:", err);
+      } catch (error) {
+        console.error("Failed to start noise:", error);
       } finally {
         isInitializing.current = false;
       }

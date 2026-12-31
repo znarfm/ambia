@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T06:45:00.000Z",
+  "title": "Design System: Ambia (The Sensory Sanctuary)",
+  "extensions": {
+    "colorMeta": {
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Obsidian Base (Dark Surface)",
+        "canonical": "#0e0e0e",
+        "tonalRamp": [
+          "#000000",
+          "#0e0e0e",
+          "#131313",
+          "#191a1a",
+          "#1f2020",
+          "#252626",
+          "#484848",
+          "#acabaa"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Warm Gold (Dark Primary)",
+        "canonical": "#e3c28e",
+        "tonalRamp": [
+          "#281900",
+          "#513c14",
+          "#5a431a",
+          "#745b30",
+          "#a68959",
+          "#d4b481",
+          "#e3c28e",
+          "#ffdeab"
+        ]
+      },
+      "primary-light": {
+        "role": "primary",
+        "displayName": "Deep Bronze (Light Primary)",
+        "canonical": "#745b30",
+        "tonalRamp": [
+          "#281900",
+          "#463516",
+          "#5c4826",
+          "#745b30",
+          "#967948",
+          "#be9f6c",
+          "#e3c28e",
+          "#ffdeab"
+        ]
+      },
+      "noise-pink-dark": {
+        "role": "accent",
+        "displayName": "Blush Noise (Pink Dark)",
+        "canonical": "#ffb2bb",
+        "tonalRamp": [
+          "#4a0d22",
+          "#751436",
+          "#a61c4c",
+          "#d81b60",
+          "#e65987",
+          "#f28aa9",
+          "#ffb2bb",
+          "#ffe0e4"
+        ]
+      },
+      "noise-pink-light": {
+        "role": "accent",
+        "displayName": "Rose Signal (Pink Light)",
+        "canonical": "#d81b60",
+        "tonalRamp": [
+          "#4a0d22",
+          "#751436",
+          "#a61c4c",
+          "#d81b60",
+          "#e65987",
+          "#f28aa9",
+          "#ffb2bb",
+          "#ffe0e4"
+        ]
+      },
+      "error": {
+        "role": "semantic",
+        "displayName": "Muted Coral (Error)",
+        "canonical": "#ed7f64",
+        "tonalRamp": [
+          "#450900",
+          "#7e2b17",
+          "#a1412b",
+          "#ba573f",
+          "#d66c52",
+          "#ed7f64",
+          "#ff9b82",
+          "#ffd5ca"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Hero",
+        "purpose": "Full-viewport soundscape titles (WHITE, PINK, BROWN) on desktop."
+      },
+      "display-mobile": {
+        "displayName": "Display Hero (Mobile)",
+        "purpose": "Full-viewport soundscape titles below the md breakpoint."
+      },
+      "title": {
+        "displayName": "Modal Title",
+        "purpose": "Headings inside AboutModal, TimerModal, and error states."
+      },
+      "body": {
+        "displayName": "Soundscape Description",
+        "purpose": "Sparse, relaxed copy describing each noise character."
+      },
+      "body-sm": {
+        "displayName": "Modal Body",
+        "purpose": "Research explanations and helper copy inside modals."
+      },
+      "label": {
+        "displayName": "Editorial Label",
+        "purpose": "All-caps overlines, brand wordmark, and shortcut keycaps."
+      },
+      "mono-timer": {
+        "displayName": "Timer Readout",
+        "purpose": "Tabular monospace countdown preventing layout jitter."
+      }
+    },
+    "shadows": [
+      {
+        "name": "play-glow",
+        "value": "0 20px 25px -5px var(--dynamic-glow)",
+        "purpose": "Diffused halo lifting the circular primary play button."
+      },
+      {
+        "name": "modal-elevation",
+        "value": "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+        "purpose": "Soft depth separation for AboutModal and TimerModal."
+      },
+      {
+        "name": "keycap-bevel",
+        "value": "0 2px 0 0 rgba(0, 0, 0, 0.2)",
+        "purpose": "Tactile bottom edge on hover keyboard shortcut keycaps."
+      }
+    ],
+    "motion": [
+      {
+        "name": "float-slow",
+        "value": "15s ease-in-out infinite",
+        "purpose": "Slow organic drift for BackgroundAura blurred circles."
+      },
+      {
+        "name": "pulse-slow",
+        "value": "12s ease-in-out infinite",
+        "purpose": "Gentle breathing opacity/scale cycle."
+      },
+      {
+        "name": "theme-transition",
+        "value": "500ms ease",
+        "purpose": "Smooth color/surface shifts across light/dark and noise sections."
+      },
+      {
+        "name": "modal-transition",
+        "value": "500ms ease-out",
+        "purpose": "Unhurried scale and vertical reveal for modals and tooltips."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Play Button",
+      "kind": "button",
+      "refersTo": "play-button",
+      "description": "64px circular hero playback control anchored in the footer center.",
+      "html": "<button type=\"button\" class=\"ds-play-btn\" aria-label=\"Play noise\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg></button>",
+      "css": ".ds-play-btn { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 9999px; border: none; background: var(--dynamic-primary, #e3c28e); color: var(--dynamic-text, #000000); box-shadow: 0 20px 25px -5px var(--dynamic-glow, rgba(255,255,255,0.4)); cursor: pointer; transition: transform 150ms ease; } .ds-play-btn:hover { transform: scale(1.05); } .ds-play-btn:active { transform: scale(0.95); } .ds-play-btn:focus-visible { outline: 2px solid var(--dynamic-primary, #e3c28e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Icon Utility Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "40px ghost circular button used for About, Mood Sync, and Theme toggles in the header.",
+      "html": "<button type=\"button\" class=\"ds-icon-btn\" aria-label=\"About\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/></svg></button>",
+      "css": ".ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9999px; border: none; background: transparent; color: var(--on-surface-variant, #acabaa); cursor: pointer; transition: background 200ms ease, color 200ms ease, transform 150ms ease; } .ds-icon-btn:hover { background: rgba(255,255,255,0.05); color: var(--on-surface, #e7e5e5); } .ds-icon-btn:active { transform: scale(0.9); } .ds-icon-btn:focus-visible { outline: 2px solid var(--dynamic-primary, #e3c28e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Sleep Timer Chip",
+      "kind": "chip",
+      "refersTo": "timer-chip",
+      "description": "44px preset duration chip in the sleep timer group (inactive and active states).",
+      "html": "<div style=\"display:flex;gap:8px\"><button type=\"button\" class=\"ds-timer-chip\">15</button><button type=\"button\" class=\"ds-timer-chip ds-timer-chip-active\">30</button><button type=\"button\" class=\"ds-timer-chip ds-timer-chip-off\">OFF</button></div>",
+      "css": ".ds-timer-chip { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--outline-variant, #484848); background: var(--surface-variant, #252626); color: var(--on-surface, #e7e5e5); font-size: 11px; font-weight: 700; cursor: pointer; transition: transform 150ms ease, background 200ms ease; } .ds-timer-chip:active { transform: scale(0.95); } .ds-timer-chip-active { border-color: transparent; background: var(--dynamic-container, rgba(255,255,255,0.15)); color: var(--dynamic-primary, #e3c28e); } .ds-timer-chip-off { border-color: rgba(237,127,100,0.2); background: rgba(237,127,100,0.1); color: #ed7f64; }"
+    },
+    {
+      "name": "Keycap Shortcut Tooltip",
+      "kind": "custom",
+      "refersTo": "keycap-tooltip",
+      "description": "Hover-revealed tactile keycap badge displaying keyboard shortcuts.",
+      "html": "<kbd class=\"ds-keycap\">SPACE</kbd>",
+      "css": ".ds-keycap { display: inline-flex; min-width: 26px; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); border-bottom-width: 2px; background: rgba(37,38,38,0.9); padding: 4px 8px; color: var(--dynamic-primary, #e3c28e); font-size: 10px; font-weight: 800; letter-spacing: -0.02em; box-shadow: 0 2px 0 0 rgba(0,0,0,0.2); backdrop-filter: blur(4px); }"
+    },
+    {
+      "name": "Volume Slider",
+      "kind": "input",
+      "description": "Minimal 6px rounded volume track with dynamic accent fill.",
+      "html": "<div class=\"ds-volume-track\"><div class=\"ds-volume-fill\"></div></div>",
+      "css": ".ds-volume-track { position: relative; width: 160px; height: 6px; overflow: hidden; border-radius: 9999px; background: rgba(255,255,255,0.1); } .ds-volume-fill { position: absolute; top: 0; left: 0; width: 65%; height: 100%; background: var(--dynamic-primary, #e3c28e); transition: width 75ms ease; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Digital Breath.",
+    "overview": "Ambia uses a \"Quiet UI\" editorial aesthetic designed to recede behind procedural audio. Each noise type occupies a full-viewport scroll-snap canvas anchored by generous negative space, a slow-drifting ambient aura, and a single dynamic accent color. Sticky header and footer chrome float delicately over the canvas with translucent blur rather than heavy opaque panels.\n\nInstead of card grids or divider lines, Ambia separates surfaces through subtle tonal stepping and frosted glass overlays. Typography stays strictly in Manrope (plus system monospace strictly for tabular countdown readouts), keeping visual hierarchy calm, warm, and legible across both light and dark modes.",
+    "keyCharacteristics": [
+      "Full-viewport vertical scroll-snap canvases for White, Pink, and Brown soundscapes.",
+      "Dynamic CSS custom properties (--dynamic-primary, --dynamic-container, --dynamic-glow, --dynamic-text) that re-theme controls and auras per active noise.",
+      "Translucent frosted chrome (80% surface + backdrop blur) with barely-there ghost borders.",
+      "Slow, atmospheric transitions (500ms–700ms) and infinite breathing aura animations (12s–20s).",
+      "Light and dark mode parity with warm charcoal dark surfaces and soft off-white light surfaces."
+    ],
+    "rules": [
+      {
+        "name": "The No-Line Rule",
+        "body": "Never divide major sections with 1px opaque borders; separate White, Pink, and Brown canvases purely through tonal background shifts (bg-surface, bg-surface-container-low, bg-surface-container-lowest).",
+        "section": "colors"
+      },
+      {
+        "name": "The Dynamic Atmosphere Rule",
+        "body": "Interactive highlights, focus rings, keycap text, and primary play controls must consume --dynamic-primary, --dynamic-container, and --dynamic-glow rather than hardcoded accent colors so every noise section feels cohesive.",
+        "section": "colors"
+      },
+      {
+        "name": "The Glass & Glow Rule",
+        "body": "Floating chrome and modals combine translucent surface fills with backdrop blur (12px–48px) and ghost borders (outline-variant at 10% opacity max) so the ambient aura breathes underneath without visual clutter.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve generous negative space around soundscape hero typography and keep chrome sparse.",
+      "Do drive interactive accents, focus rings, and halos through --dynamic-primary, --dynamic-container, and --dynamic-glow.",
+      "Do keep transitions unhurried (duration-500 to duration-700) for theme shifts, modal reveals, and tooltip fades.",
+      "Do maintain 44px minimum touch targets on sleep timer controls and explicit type=\"button\" / aria-label on buttons.",
+      "Do use tabular-nums monospace exclusively for live timer countdowns to prevent horizontal shifting."
+    ],
+    "donts": [
+      "Don't add 100% opaque 1px section dividers or card borders; keep ghost borders at 10–20% opacity.",
+      "Don't use pure #ffffff body text in dark mode; use on-surface (#e7e5e5) and on-surface-variant (#acabaa).",
+      "Don't introduce bouncy/pop spring animations that fight the calm acoustic atmosphere.",
+      "Don't remove the keyboard shortcut tooltip bevel (border-b-2)—it is an intentional tactile keycap cue."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "6fc9ba1d8ad6792dd38d6c8724cc769826ef9cae6628ab03a70dccf67a1b2088"
+  }
+}

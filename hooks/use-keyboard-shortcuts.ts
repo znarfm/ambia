@@ -27,7 +27,15 @@ export function useKeyboardShortcuts({
 }: ShortcutOptions) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      const target = e.target;
+      if (
+        target !== null &&
+        typeof target === "object" &&
+        "tagName" in target &&
+        (target.tagName === "INPUT" || target.tagName === "TEXTAREA")
+      ) {
+        return;
+      }
 
       switch (e.key.toLowerCase()) {
         case " ":
@@ -60,7 +68,9 @@ export function useKeyboardShortcuts({
           onOpenAbout();
           break;
         case "e":
-          if (onToggleEmotion) onToggleEmotion();
+          if (onToggleEmotion) {
+            onToggleEmotion();
+          }
           break;
       }
     };

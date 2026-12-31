@@ -11,7 +11,8 @@ import { Footer } from "../components/footer";
 import { NavDots } from "../components/nav-dots";
 import { AboutModal } from "../components/about-modal";
 
-import { useNoise, type NoiseType, NOISE_TYPES } from "../hooks/use-noise";
+import { useNoise, NOISE_TYPES } from "../hooks/use-noise";
+import type { NoiseType } from "../hooks/use-noise";
 import { useTimer } from "../hooks/use-timer";
 import { useMediaSession } from "../hooks/use-media-session";
 import { useKeyboardShortcuts } from "../hooks/use-keyboard-shortcuts";
@@ -20,6 +21,10 @@ import { useEmotion } from "../hooks/use-emotion";
 import { useEmotionNoise } from "../hooks/use-emotion-noise";
 import { formatTime } from "../utils/format-time";
 import { throttle } from "../utils/throttle";
+
+function isNoiseType(value: string): value is NoiseType {
+  return NOISE_TYPES.some((t: NoiseType) => t === value);
+}
 
 const TimerModal = dynamic(
   () => import("../components/timer-modal").then((mod) => mod.TimerModal),
@@ -45,7 +50,7 @@ export default function Home() {
   const [isTimerModalOpen, setIsTimerModalOpen] = useState(false);
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
 
-  const sectionsRef = useRef<(HTMLElement | null)[]>([]);
+  const sectionsRef = useRef<Array<HTMLElement | null>>([]);
   const dummyAudioRef = useRef<HTMLAudioElement | null>(null);
 
   const { start, stop, setVolume: setAudioVolume } = useNoise();
@@ -66,11 +71,15 @@ export default function Home() {
   );
 
   const openAbout = useCallback(() => {
-    if (!isTimerModalOpen) setIsAboutModalOpen(true);
+    if (!isTimerModalOpen) {
+      setIsAboutModalOpen(true);
+    }
   }, [isTimerModalOpen]);
 
   const openTimer = useCallback(() => {
-    if (!isAboutModalOpen) setIsTimerModalOpen(true);
+    if (!isAboutModalOpen) {
+      setIsTimerModalOpen(true);
+    }
   }, [isAboutModalOpen]);
 
   const stopAll = useCallback(() => {
@@ -93,7 +102,7 @@ export default function Home() {
 
   const scrollToSection = useCallback(
     (index: number) => {
-      haptic.trigger("selection");
+      void haptic.trigger("selection");
       sectionsRef.current[index]?.scrollIntoView({ behavior: "smooth" });
     },
     [haptic],
@@ -116,11 +125,11 @@ export default function Home() {
     const nextState = !isPlaying;
     setIsPlaying(nextState);
     if (nextState) {
-      haptic.trigger("medium");
-      start(activeNoise, volume, timeLeft || undefined, handleStopAudio);
-      dummyAudioRef.current?.play().catch(() => {});
+      void haptic.trigger("medium");
+      void start(activeNoise, volume, timeLeft || undefined, handleStopAudio);
+      void dummyAudioRef.current?.play().catch(() => {});
     } else {
-      haptic.trigger("light");
+      void haptic.trigger("light");
       stop();
       dummyAudioRef.current?.pause();
     }
@@ -129,7 +138,7 @@ export default function Home() {
   // Sync audio when noise type changes while playing
   useEffect(() => {
     if (isPlaying && isMounted) {
-      start(activeNoise, volume, timeLeft || undefined, handleStopAudio);
+      void start(activeNoise, volume, timeLeft || undefined, handleStopAudio);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeNoise, isPlaying, isMounted, start, handleStopAudio]);
@@ -171,7 +180,7 @@ export default function Home() {
   const throttledVolumeWheel = useMemo(
     () =>
       throttle((deltaY: number) => {
-        haptic.trigger("selection");
+        void haptic.trigger("selection");
         setVolume((v) => (deltaY > 0 ? Math.max(0, v - 2) : Math.min(100, v + 2)));
       }, 50),
     [haptic],
@@ -179,12 +188,14 @@ export default function Home() {
 
   // Intersection Observer for scroll sync
   useEffect(() => {
-    if (!isMounted) return;
+    if (!isMounted) {
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.target.id) {
-            setActiveNoise(entry.target.id as NoiseType);
+          if (entry.isIntersecting && isNoiseType(entry.target.id)) {
+            setActiveNoise(entry.target.id);
           }
         });
       },
@@ -274,7 +285,6 @@ export default function Home() {
       <audio
         ref={dummyAudioRef}
         loop
-        playsInline
         className="hidden"
         src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA=="
       />
