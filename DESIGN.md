@@ -29,11 +29,12 @@ colors:
   outline-variant-light: "#cec6b9"
   noise-white-light: "#4a4a4a"
   noise-white-dark: "#ffffff"
-  noise-pink-light: "#d81b60"
+  noise-pink-light: "#c91858"
   noise-pink-dark: "#ffb2bb"
   noise-brown-light: "#745b30"
   noise-brown-dark: "#e3c28e"
   error: "#ed7f64"
+  error-light: "#b83b21"
   error-dim: "#ba573f"
   error-container: "#7e2b17"
 typography:
@@ -145,7 +146,7 @@ Instead of card grids or divider lines, Ambia separates surfaces through subtle 
 - Full-viewport vertical scroll-snap canvases for White, Pink, and Brown soundscapes.
 - Dynamic CSS custom properties (`--dynamic-primary`, `--dynamic-container`, `--dynamic-glow`, `--dynamic-text`) that re-theme controls and auras per active noise.
 - Translucent frosted chrome (80% surface + backdrop blur) with barely-there ghost borders.
-- Slow, atmospheric transitions (500ms–700ms) and infinite breathing aura animations (12s–20s).
+- Slow, atmospheric transitions (500ms–700ms) and infinite breathing aura animations (12s–15s), paused automatically on off-screen canvases and under `prefers-reduced-motion: reduce`.
 - Light and dark mode parity with warm charcoal dark surfaces and soft off-white light surfaces.
 
 ## Colors
@@ -159,8 +160,9 @@ An atmospheric tonal system pairing warm neutral paper-like surfaces with dynami
 - **Pure Haze (White Noise Dark)** (#ffffff): Active accent on the White noise canvas in dark mode.
 - **Graphite Mist (White Noise Light)** (#4a4a4a): Active accent on the White noise canvas in light mode.
 - **Blush Noise (Pink Noise Dark)** (#ffb2bb): Active accent on the Pink noise canvas in dark mode.
-- **Rose Signal (Pink Noise Light)** (#d81b60): Active accent on the Pink noise canvas in light mode.
-- **Muted Coral (Error)** (#ed7f64): Destructive/off actions (timer `OFF`, muted volume icon, error state).
+- **Rose Signal (Pink Noise Light)** (#c91858): Active accent on the Pink noise canvas and `--noise-pink-text` in light mode (5.08:1 on `#f7f3f2`, 4.62:1 on `#ebe9e7`).
+- **Muted Coral (Error Dark)** (#ed7f64): Destructive/off actions in dark mode (timer `OFF`, muted volume icon, error state).
+- **Burnt Sienna (Error Light)** (#b83b21): Destructive/off actions in light mode (5.44:1 on `#fcf9f8`, 4.70:1 on `error/10`).
 
 ### Neutral Surfaces
 
@@ -188,7 +190,7 @@ An atmospheric tonal system pairing warm neutral paper-like surfaces with dynami
 ### Hierarchy
 
 - **Display (Desktop / Mobile)** (800 weight, 8rem / 5rem, line-height 1, tracking `-0.05em`): Soundscape hero titles (`WHITE`, `PINK`, `BROWN`).
-- **Title** (700 weight, 1.5rem–1.875rem, line-height 1.2, tracking `-0.025em`): Modal headings (`About Ambia`, `Custom Timer`) and error titles.
+- **Title** (700 weight, 1.5rem–1.875rem, line-height 1.2, tracking `-0.025em`): Modal headings (`About Ambia`, `Custom Timer`) and error titles (including `app/global-error.tsx` standalone no-Tailwind `1.5rem` fallback).
 - **Body** (300 weight, 1.125rem, line-height 1.625, max-width 28rem): Soundscape descriptions with generous reading measure.
 - **Body Small** (400 weight, 0.875rem, line-height 1.6): Modal research explanations and helper text.
 - **Label** (700 weight, 0.625rem, all-caps, tracking `0.3em`): Frequency metadata, brand wordmark (`AMBIA`), modal section headers, and shortcut keycaps.
@@ -208,9 +210,9 @@ Ambia is locked to a full-height flex column (`h-dvh overflow-hidden`) containin
 Ambia relies on tonal layering, translucent glass blur, and soft dynamic glows rather than heavy drop shadows.
 
 - **Chrome Layering**: Sticky header uses `bg-surface/80` with `backdrop-blur-md`; sticky footer uses `bg-surface/80` with `backdrop-blur-lg`; modals sit over `bg-black/60 backdrop-blur-md` with `bg-surface-container-high backdrop-blur-3xl`.
-- **Ambient Glows**: Background `BackgroundAura` uses large blurred circles (`blur-[30px]` mobile / `blur-[50px]` desktop) animated with `float-slow` (15s) and `pulse-slow` (12s) at 20% light / 40% dark opacity.
+- **Ambient Glows**: Background `BackgroundAura` uses large blurred circles (`blur-[30px]` mobile / `blur-[50px]` desktop) animated with `float-slow` (15s) and `pulse-slow` (12s) at 20% light / 40% dark opacity. Off-screen sections pause animation via `animation-play-state: paused`, and `@media (prefers-reduced-motion: reduce)` halts ambient motion and smooth scroll snapping while keeping state transitions.
 - **Play Button Lift**: `0 20px 25px -5px var(--dynamic-glow)` gives the circular play control a colored diffused halo.
-- **Keycap Bevel**: Tooltip `<kbd>` elements use a tactile `border-b-2 border-white/10` with `0 2px 0 0 rgba(0,0,0,0.2)` and `ring-1 ring-white/10` to resemble physical keycaps.
+- **Keycap Bevel**: Tooltip `<kbd>` elements use a tactile `border-b-2 border-outline-variant/20` with `0 2px 0 0 rgba(0,0,0,0.2)` and `ring-1 ring-outline-variant/20` to resemble physical keycaps.
 
 ### Named Rules
 
@@ -225,14 +227,15 @@ Ambia relies on tonal layering, translucent glass blur, and soft dynamic glows r
 
 ## Components
 
-- **Primary Play Button (`PlaybackControls`)**: High-emphasis circular control (64px × 64px, `rounded-full`) filled with `--dynamic-primary` and `--dynamic-text` ink plus colored diffused shadow; scales gently (`hover:scale-105 active:scale-95`). Flanked by `SkipBack` and `SkipForward` buttons.
-- **Icon Utility Buttons (`Header`)**: Ghost 40px circular buttons (`rounded-full`) in `on-surface-variant`, lighting up with `hover:bg-white/5 hover:text-on-surface` and `active:scale-90`. Active Mood Sync button switches to `--dynamic-container` background and `--dynamic-primary` ink.
-- **Sleep Timer Chips (`SleepTimer`)**: 44px square `rounded-xl` buttons (`15`, `30`, `60`, custom `+`, and conditional `OFF`). Inactive chips use `surface-variant` with `outline-variant` border; active preset shifts to `--dynamic-container` and `--dynamic-primary`. `OFF` uses `error/10` fill with `error/20` border and `error` text.
-- **Volume Slider (`VolumeSlider`)**: Minimal 6px (`h-1.5`) rounded track filled with `white/10` and dynamic `--dynamic-primary` progress bar, driven by an invisible full-hit-area `<input type="range">` flanked by 5%-step volume icon buttons and mouse-wheel throttling.
-- **Keycap Tooltips (`ShortcutTooltip`)**: Hover-revealed floating badges using `surface-container-highest/90`, `backdrop-blur-sm`, tactile `border-b-2` bevel, and `--dynamic-primary` uppercase symbols (`↑`, `↓`, `←`, `→`, `SPACE`, `T`, `M`, `A`, `E`).
-- **Mood Sync Pill (`Header`)**: Rounded-full container (`surface-container-high/80`, `backdrop-blur-xl`, `border-white/5`) pairing a mirrored 32px circular `<video>` preview with uppercase `Mood Sync` label and capitalized detected emotion.
-- **Soundscape Canvas (`NoiseSection`)**: Full-viewport centered stack with `BackgroundAura`, frequency level overline, display title (`WHITE`/`PINK`/`BROWN`), and relaxed description (`max-w-md`).
-- **Modals (`AboutModal`, `TimerModal`)**: Bottom-sheet on mobile transitioning to centered card on desktop with 500ms ease-out scale/translate entrance, handle bar on mobile, and Escape/backdrop dismissal.
+- **Primary Play Button (`PlaybackControls`)**: High-emphasis circular control (64px × 64px, `rounded-full`) filled with `--dynamic-primary` and `--dynamic-text` ink plus colored diffused shadow; scales gently (`hover:scale-105 active:scale-95`). Flanked by 44px-target (`p-3`) `SkipBack` and `SkipForward` buttons.
+- **Icon Utility Buttons (`Header`)**: Ghost 40px circular buttons (`rounded-full`) in `on-surface-variant`, lighting up with `hover:bg-on-surface/5 hover:text-on-surface` and `active:scale-90`. Active Mood Sync button switches to `--dynamic-container` background and `--dynamic-primary` ink.
+- **Sleep Timer Chips (`SleepTimer`)**: 44px square `rounded-xl` buttons (`15`, `30`, `60`, custom `+`, and conditional `OFF`) using `label` (`10px`) typography. Inactive chips use `surface-variant` with `outline-variant/20` ghost border; active preset shifts to `--dynamic-container` and `--dynamic-primary` with `aria-pressed`. `OFF` uses `error/10` fill with `error/20` border and `error` text.
+- **Volume Slider (`VolumeSlider`)**: Minimal 6px (`h-1.5`) rounded track filled with `on-surface/15` and dynamic `--dynamic-primary` progress bar inside a 44px-tall (`h-11`) `touch-none` hit area with `focus-within:ring-2` indicator, flanked by 40px 5%-step volume icon buttons and mouse-wheel throttling.
+- **Keycap Tooltips (`ShortcutTooltip`)**: Hover- and focus-revealed (`group-focus-within:opacity-100`, `aria-hidden="true"`) floating badges using `surface-container-highest/90`, `backdrop-blur-sm`, tactile `border-b-2 border-outline-variant/20` bevel, and `--dynamic-primary` uppercase symbols (`↑`, `↓`, `←`, `→`, `SPACE`, `T`, `M`, `A`, `E`).
+- **Mood Sync Pill (`Header`)**: Rounded-full container (`surface-container-high/80`, `backdrop-blur-xl`, `border-outline-variant/15`) pairing a mirrored 32px circular `<video>` preview with uppercase `Mood Sync` label and capitalized detected emotion.
+- **Soundscape Canvas (`NoiseSection`)**: Full-viewport centered stack with `BackgroundAura` (paused when inactive), full-contrast frequency level overline, display title (`WHITE`/`PINK`/`BROWN`), and relaxed description (`max-w-md`).
+- **Navigation Dots (`NavDots`)**: Right-edge vertical dots with `aria-current="true"` on the active section and `pointer-events-none` labels revealed on hover and `focus-visible`.
+- **Modals (`AboutModal`, `TimerModal`)**: Bottom-sheet on mobile transitioning to centered card on desktop with 300ms ease-out scale/translate entrance, handle bar on mobile (`bg-on-surface/15`), `border-outline-variant/20` ghost borders, and Escape/backdrop dismissal.
 
 ## Do's and Don'ts
 
@@ -246,6 +249,8 @@ Ambia relies on tonal layering, translucent glass blur, and soft dynamic glows r
 
 ### Don't:
 
+- **Do** use `on-surface`/`outline-variant` alpha utilities instead of `white/*` so controls remain legible in both light and dark modes.
+- **Do** respect `prefers-reduced-motion: reduce` by pausing ambient aura animations and switching scroll snapping to `auto`.
 - **Don't** add 100% opaque 1px section dividers or card borders; keep ghost borders at 10–20% opacity.
 - **Don't** use pure `#ffffff` body text in dark mode; use `on-surface` (`#e7e5e5`) and `on-surface-variant` (`#acabaa`).
 - **Don't** introduce bouncy/pop spring animations that fight the calm acoustic atmosphere.
