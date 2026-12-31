@@ -76,12 +76,12 @@ export const TimerModal: React.FC<TimerModalProps> = ({
           handleClose();
         }
       }}
-      className={`fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col justify-end overflow-hidden bg-transparent p-0 backdrop:bg-black/60 backdrop:backdrop-blur-md backdrop:transition-opacity backdrop:duration-300 open:flex sm:items-center sm:justify-center sm:overflow-y-auto sm:p-6 ${
+      className={`fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col justify-end overflow-hidden bg-transparent p-0 backdrop:bg-black/60 backdrop:backdrop-blur-md backdrop:transition-opacity backdrop:duration-[220ms] open:flex sm:items-center sm:justify-center sm:overflow-y-auto sm:p-6 ${
         isAnimate ? "backdrop:opacity-100" : "backdrop:opacity-0"
       }`}
     >
       <div
-        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-sm overflow-y-auto rounded-t-[2.5rem] border-t border-outline-variant/20 bg-surface-container-high p-8 text-on-surface shadow-2xl backdrop-blur-3xl transition-[transform,opacity] sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
+        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-sm overflow-y-auto rounded-t-[2.5rem] border-t border-outline-variant/20 bg-surface-container-high p-8 text-on-surface shadow-2xl backdrop-blur-3xl transition-[transform,opacity] motion-reduce:translate-y-0 motion-reduce:scale-100 sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
           isAnimate
             ? "translate-y-0 scale-100 opacity-100 duration-[380ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
             : "translate-y-full opacity-0 duration-[220ms] ease-in sm:translate-y-8 sm:scale-95"
@@ -93,7 +93,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
         <button
           type="button"
           onClick={handleClose}
-          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
+          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
           aria-label="Close modal"
         >
           <X className="h-5 w-5" />
@@ -146,7 +146,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
               onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
               aria-invalid={validationError !== null}
               aria-describedby={validationError ? "duration-error" : undefined}
-              className="rounded-2xl border border-outline-variant/20 bg-surface-container-highest/50 px-6 py-4 text-lg font-medium transition-all outline-none focus:ring-2 focus:ring-inset"
+              className="rounded-2xl border border-outline-variant/20 bg-surface-container-highest/50 px-6 py-4 text-lg font-medium transition-[border-color,box-shadow] duration-200 outline-none focus:ring-2 focus:ring-inset"
               style={{
                 ["--tw-ring-color" as string]: "var(--dynamic-primary)",
                 borderColor: validationError
@@ -167,7 +167,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
             type="button"
             onClick={handleSubmit}
             disabled={!isValid && customValue.trim() === ""}
-            className="mb-6 w-full rounded-2xl py-5 font-bold transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:mb-0"
+            className="mb-6 w-full rounded-2xl py-5 font-bold transition-[transform,opacity] duration-150 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:mb-0"
             style={{
               backgroundColor: "var(--dynamic-primary)",
               color: "var(--dynamic-text)",

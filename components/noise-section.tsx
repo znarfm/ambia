@@ -56,7 +56,7 @@ export const NoiseSection = React.memo(function NoiseSection({
 
       <div className="relative z-10 px-6 text-center">
         <h2
-          className="text-[5rem] leading-none font-extrabold tracking-tighter transition-transform duration-700 md:text-[8rem]"
+          className="text-[5rem] leading-none font-extrabold tracking-tighter md:text-[8rem]"
           style={{
             color: "var(--dynamic-primary)",
           }}

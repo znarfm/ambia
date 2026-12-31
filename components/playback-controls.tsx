@@ -34,7 +34,7 @@ export function PlaybackControls({
             const idx = getNoiseIndex(activeNoise);
             scrollToSection((idx - 1 + 3) % 3);
           }}
-          className="p-3 text-on-surface-variant transition-colors hover:text-on-surface active:scale-90"
+          className="p-3 text-on-surface-variant transition-[color,transform] duration-150 hover:text-on-surface active:scale-90"
           aria-label="Previous noise type"
         >
           <SkipBack className="h-5 w-5 fill-current" />
@@ -77,7 +77,7 @@ export function PlaybackControls({
             const idx = getNoiseIndex(activeNoise);
             scrollToSection((idx + 1) % 3);
           }}
-          className="p-3 text-on-surface-variant transition-colors hover:text-on-surface active:scale-90"
+          className="p-3 text-on-surface-variant transition-[color,transform] duration-150 hover:text-on-surface active:scale-90"
           aria-label="Next noise type"
         >
           <SkipForward className="h-5 w-5 fill-current" />

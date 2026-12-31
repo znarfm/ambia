@@ -37,7 +37,7 @@ function renderKey(keyString: string) {
         return (
           <kbd
             key={i}
-            className="flex min-w-[1.6rem] items-center justify-center rounded-md border-b-2 border-outline-variant/20 bg-surface-container-highest/90 px-2 py-1 font-manrope text-[10px] font-extrabold tracking-tight shadow-[0_2px_0_0_rgba(0,0,0,0.2)] ring-1 ring-outline-variant/20 backdrop-blur-sm transition-all duration-300"
+            className="flex min-w-[1.6rem] items-center justify-center rounded-md border-b-2 border-outline-variant/20 bg-surface-container-highest/90 px-2 py-1 font-manrope text-[10px] font-extrabold tracking-tight shadow-[0_2px_0_0_rgba(0,0,0,0.2)] ring-1 ring-outline-variant/20 backdrop-blur-sm transition-colors duration-300"
             style={{ color: "var(--dynamic-primary)" }}
           >
             {displayKey}

@@ -32,7 +32,7 @@ export function SleepTimer({
           <button
             type="button"
             onClick={() => setIsExpanded(true)}
-            className="flex h-11 items-center gap-2 rounded-full border border-outline-variant/20 bg-surface-variant/40 px-4 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-variant/70 hover:text-on-surface active:scale-95"
+            className="flex h-11 items-center gap-2 rounded-full border border-outline-variant/20 bg-surface-variant/40 px-4 text-xs font-semibold text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-surface-variant/70 hover:text-on-surface active:scale-95"
             aria-expanded={false}
             aria-label="Open sleep timer options"
           >
@@ -65,7 +65,7 @@ export function SleepTimer({
         </button>
       )}
       {(isExpanded || timeLeft === null) && (
-        <div className="flex gap-2">
+        <div className="flex animate-chip-in gap-2">
           {BASE_TIMERS.map((mins) => (
             <button
               key={mins}
@@ -74,7 +74,7 @@ export function SleepTimer({
                 handleTimerSelect(mins === activeTimer?.replace("M", "") ? null : mins);
                 setIsExpanded(false);
               }}
-              className="flex h-11 w-11 items-center justify-center rounded-xl border text-xs font-bold tracking-tight transition-all active:scale-95"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border text-xs font-bold tracking-tight transition-[color,background-color,border-color,transform] duration-150 active:scale-95"
               style={{
                 backgroundColor:
                   activeTimer === `${mins}M`
@@ -100,7 +100,7 @@ export function SleepTimer({
                 setIsTimerModalOpen(true);
                 setIsExpanded(false);
               }}
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-outline-variant/20 bg-surface-variant text-xs font-bold text-on-surface transition-all hover:bg-surface-variant/80 hover:text-primary active:scale-95"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-outline-variant/20 bg-surface-variant text-xs font-bold text-on-surface transition-[color,background-color,border-color,transform] duration-150 hover:bg-surface-variant/80 hover:text-primary active:scale-95"
               style={{
                 backgroundColor: isCustomTimerActive ? "var(--dynamic-container)" : undefined,
                 color: isCustomTimerActive ? "var(--dynamic-primary)" : undefined,
@@ -125,7 +125,7 @@ export function SleepTimer({
             handleTimerSelect(null);
             setIsExpanded(false);
           }}
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-error/20 bg-error/10 text-xs font-bold text-error transition-all hover:bg-error/20 active:scale-95"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-error/20 bg-error/10 text-xs font-bold text-error transition-[background-color,transform] duration-150 hover:bg-error/20 active:scale-95"
           aria-label="Turn off timer"
         >
           OFF

@@ -45,18 +45,18 @@ export function Header({
   }, [stream]);
 
   return (
-    <header className="sticky top-0 z-50 flex flex-shrink-0 items-center justify-between border-b border-outline-variant/10 bg-surface/80 px-8 py-5 backdrop-blur-md transition-all duration-500">
+    <header className="sticky top-0 z-50 flex flex-shrink-0 items-center justify-between border-b border-outline-variant/10 bg-surface/80 px-8 py-5 backdrop-blur-md transition-colors duration-500">
       <button
         type="button"
         onClick={() => {
           void haptic.trigger("medium");
           setIsAboutModalOpen(true);
         }}
-        className="group flex items-center gap-3 transition-all"
+        className="group flex items-center gap-3"
         aria-label="Ambia - About"
       >
         <Waves
-          className="h-7 w-7 text-primary transition-all duration-500"
+          className="h-7 w-7 text-primary transition-colors duration-500"
           style={{ color: "var(--dynamic-primary)" }}
         />
         <h1 className="font-manrope text-xs font-bold tracking-[0.3em] text-on-surface uppercase opacity-80 transition-opacity group-hover:opacity-100">
@@ -143,7 +143,7 @@ export function Header({
               void haptic.trigger("light");
               setIsAboutModalOpen(true);
             }}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
             aria-label="About"
           >
             <Info className="h-5 w-5" />
@@ -156,7 +156,7 @@ export function Header({
               void haptic.trigger("light");
               setTheme(resolvedTheme === "dark" ? "light" : "dark");
             }}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
             aria-label={
               !isMounted
                 ? "Toggle theme"

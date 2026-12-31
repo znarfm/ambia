@@ -36,12 +36,12 @@ export const AboutModal: React.FC<AboutModalProps> = ({
           handleClose();
         }
       }}
-      className={`fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col justify-end overflow-hidden bg-transparent p-0 backdrop:bg-black/60 backdrop:backdrop-blur-md backdrop:transition-opacity backdrop:duration-300 open:flex sm:items-center sm:justify-center sm:overflow-y-auto sm:p-6 ${
+      className={`fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col justify-end overflow-hidden bg-transparent p-0 backdrop:bg-black/60 backdrop:backdrop-blur-md backdrop:transition-opacity backdrop:duration-[220ms] open:flex sm:items-center sm:justify-center sm:overflow-y-auto sm:p-6 ${
         isAnimate ? "backdrop:opacity-100" : "backdrop:opacity-0"
       }`}
     >
       <div
-        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-t-[2.5rem] border-t border-outline-variant/20 bg-surface-container-high p-8 text-on-surface shadow-2xl backdrop-blur-3xl transition-[transform,opacity] sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
+        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-t-[2.5rem] border-t border-outline-variant/20 bg-surface-container-high p-8 text-on-surface shadow-2xl backdrop-blur-3xl transition-[transform,opacity] motion-reduce:translate-y-0 motion-reduce:scale-100 sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
           isAnimate
             ? "translate-y-0 scale-100 opacity-100 duration-[380ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
             : "translate-y-full opacity-0 duration-[220ms] ease-in sm:translate-y-8 sm:scale-95"
@@ -52,7 +52,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
         <button
           type="button"
           onClick={handleClose}
-          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
+          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
           aria-label="Close modal"
         >
           <X className="h-5 w-5" />
@@ -97,7 +97,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                 href="https://youtu.be/-rUBgPiQngg?t=335"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-all hover:bg-on-surface/10"
+                className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-colors duration-200 hover:bg-on-surface/10"
               >
                 <MonitorPlay className="h-3.5 w-3.5 shrink-0" />
                 <span className="flex-grow">Types of Noise and Their Names</span>
@@ -107,7 +107,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                 href="https://acoustics.asn.au/conference_proceedings/AAS2024/papers/p76.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-all hover:bg-on-surface/10"
+                className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-colors duration-200 hover:bg-on-surface/10"
               >
                 <BookOpen className="h-3.5 w-3.5 shrink-0" />
                 <span className="flex-grow">
@@ -119,7 +119,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                 href="https://journals.lww.com/nohe/fulltext/2020/22040/spectral_content__colour__of_noise_exposure.3.aspx"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-all hover:bg-on-surface/10"
+                className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-colors duration-200 hover:bg-on-surface/10"
               >
                 <BookOpen className="h-3.5 w-3.5 shrink-0" />
                 <span className="flex-grow">
@@ -148,7 +148,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                 onClick={onToggleEmotion}
                 aria-pressed={isEmotionEnabled}
                 aria-label="Toggle Mood Sync"
-                className="shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-all active:scale-95"
+                className="shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-[color,background-color,border-color,transform] duration-150 active:scale-95"
                 style={{
                   backgroundColor: isEmotionEnabled
                     ? "var(--dynamic-container)"
@@ -196,7 +196,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
 
         <div className="mt-10 text-center">
           <p
-            className="text-xs font-bold tracking-[0.3em] uppercase transition-all duration-500"
+            className="text-xs font-bold tracking-[0.3em] uppercase transition-colors duration-500"
             style={{
               color: "var(--dynamic-primary)",
               opacity: 0.9,

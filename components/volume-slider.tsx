@@ -25,7 +25,7 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
               void haptic.trigger("selection");
               setVolume((v) => Math.max(0, v - 5));
             }}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-on-surface transition-colors hover:bg-on-surface/5 active:scale-90"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-on-surface transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 active:scale-90"
             aria-label="Decrease volume"
           >
             {volume === 0 ? (
@@ -41,14 +41,14 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
           >
             <div className="relative h-1.5 w-full rounded-full bg-on-surface/15">
               <div
-                className="absolute top-0 left-0 h-full rounded-full transition-all duration-75"
+                className="absolute top-0 left-0 h-full rounded-full transition-[width,background-color] duration-75"
                 style={{
                   width: `${volume}%`,
                   backgroundColor: "var(--dynamic-primary)",
                 }}
               ></div>
               <div
-                className="pointer-events-none absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-sm transition-all duration-75"
+                className="pointer-events-none absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-sm transition-[left,background-color] duration-75"
                 style={{
                   left: `${volume}%`,
                   backgroundColor: "var(--dynamic-primary)",
@@ -76,7 +76,7 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
               void haptic.trigger("selection");
               setVolume((v) => Math.min(100, v + 5));
             }}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-on-surface transition-colors hover:bg-on-surface/5 active:scale-90"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-on-surface transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 active:scale-90"
             aria-label="Increase volume"
           >
             <Volume2 className="h-4 w-4" />
