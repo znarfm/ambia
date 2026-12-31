@@ -1,112 +1,252 @@
-# Design System Specification: The Sensory Sanctuary
-
-## 1. Overview & Creative North Star
-
-North Star: **"The Digital Breath."**
-
-"Quiet UI" aesthetic. Recede into background, prioritize auditory experience. High-end editorial feel. No standard container/divider layouts. **Negative Space as Content**. Intentional asymmetry. Balance by weight/tone, not rigid grid. Bespoke, premium feel.
-
+---
+name: Ambia
+description: The Sensory Sanctuary — quiet, atmospheric procedural noise generator PWA.
+colors:
+  surface-dark: "#0e0e0e"
+  surface-container-lowest-dark: "#000000"
+  surface-container-low-dark: "#131313"
+  surface-container-dark: "#191a1a"
+  surface-container-high-dark: "#1f2020"
+  surface-container-highest-dark: "#252626"
+  on-surface-dark: "#e7e5e5"
+  on-surface-variant-dark: "#acabaa"
+  primary-dark: "#e3c28e"
+  primary-dim-dark: "#d4b481"
+  primary-container-dark: "#5a431a"
+  outline-dark: "#767575"
+  outline-variant-dark: "#484848"
+  surface-light: "#fcf9f8"
+  surface-container-lowest-light: "#ffffff"
+  surface-container-low-light: "#f7f3f2"
+  surface-container-light: "#f1eeed"
+  surface-container-high-light: "#ebe9e7"
+  surface-container-highest-light: "#e6e2e1"
+  on-surface-light: "#1c1b1b"
+  on-surface-variant-light: "#484746"
+  primary-light: "#745b30"
+  primary-dim-light: "#5c4826"
+  primary-container-light: "#ffdeab"
+  outline-variant-light: "#cec6b9"
+  noise-white-light: "#4a4a4a"
+  noise-white-dark: "#ffffff"
+  noise-pink-light: "#d81b60"
+  noise-pink-dark: "#ffb2bb"
+  noise-brown-light: "#745b30"
+  noise-brown-dark: "#e3c28e"
+  error: "#ed7f64"
+  error-dim: "#ba573f"
+  error-container: "#7e2b17"
+typography:
+  display:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "8rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.05em"
+  display-mobile:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "5rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.05em"
+  title:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "1.875rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.025em"
+  body:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 300
+    lineHeight: 1.625
+    letterSpacing: "0em"
+  body-sm:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "0em"
+  label:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "0.625rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.3em"
+  mono-timer:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.875rem"
+    fontWeight: 700
+    lineHeight: 1.2
+rounded:
+  md: "6px"
+  lg: "12px"
+  xl: "16px"
+  modal-sheet: "40px"
+  modal-card: "24px"
+  full: "9999px"
+spacing:
+  control-gap: "8px"
+  section-px: "24px"
+  chrome-px: "32px"
+  footer-py: "24px"
+  footer-py-md: "32px"
+components:
+  play-button:
+    backgroundColor: "{colors.primary-dark}"
+    textColor: "{colors.surface-container-lowest-dark}"
+    rounded: "{rounded.full}"
+    height: "64px"
+    width: "64px"
+  icon-button:
+    backgroundColor: "transparent"
+    textColor: "{colors.on-surface-variant-dark}"
+    rounded: "{rounded.full}"
+    height: "40px"
+    width: "40px"
+  timer-chip:
+    backgroundColor: "{colors.surface-container-highest-dark}"
+    textColor: "{colors.on-surface-dark}"
+    rounded: "{rounded.lg}"
+    height: "44px"
+    width: "44px"
+  timer-chip-active:
+    backgroundColor: "{colors.primary-container-dark}"
+    textColor: "{colors.primary-dark}"
+    rounded: "{rounded.lg}"
+    height: "44px"
+    width: "44px"
+  timer-chip-off:
+    backgroundColor: "rgba(237, 127, 100, 0.1)"
+    textColor: "{colors.error}"
+    rounded: "{rounded.lg}"
+    height: "44px"
+    width: "44px"
+  keycap-tooltip:
+    backgroundColor: "{colors.surface-container-highest-dark}"
+    textColor: "{colors.primary-dark}"
+    rounded: "{rounded.md}"
+    padding: "4px 8px"
+    typography: "{typography.label}"
 ---
 
-## 2. Colors & Surface Philosophy
+# Design System: Ambia (The Sensory Sanctuary)
 
-"Atmospheric Depth" palette. Tonal system, alive + dimensional.
+## Overview
 
-### The "No-Line" Rule
+**Creative North Star: "The Digital Breath."**
 
-**Instruction:** No 1px solid borders for sectioning. Define boundaries via background color shifts.
+Ambia uses a "Quiet UI" editorial aesthetic designed to recede behind procedural audio. Each noise type occupies a full-viewport scroll-snap canvas anchored by generous negative space, a slow-drifting ambient aura, and a single dynamic accent color. Sticky header and footer chrome float delicately over the canvas with translucent blur rather than heavy opaque panels.
 
-- Card: `surface-container-low` on `surface` background.
-- Contrast: `#0e0e0e` (Surface) vs `#191a1a` (Surface Container) for soft edges.
+Instead of card grids or divider lines, Ambia separates surfaces through subtle tonal stepping and frosted glass overlays. Typography stays strictly in Manrope (plus system monospace strictly for tabular countdown readouts), keeping visual hierarchy calm, warm, and legible across both light and dark modes.
 
-### Surface Hierarchy & Nesting
+**Key Characteristics:**
 
-Stacked physical layers (fine paper).
+- Full-viewport vertical scroll-snap canvases for White, Pink, and Brown soundscapes.
+- Dynamic CSS custom properties (`--dynamic-primary`, `--dynamic-container`, `--dynamic-glow`, `--dynamic-text`) that re-theme controls and auras per active noise.
+- Translucent frosted chrome (80% surface + backdrop blur) with barely-there ghost borders.
+- Slow, atmospheric transitions (500ms–700ms) and infinite breathing aura animations (12s–20s).
+- Light and dark mode parity with warm charcoal dark surfaces and soft off-white light surfaces.
 
-- **Base:** `surface` (#0e0e0e)
-- **Containers:** `surface-container` (#191a1a)
-- **Overlays:** `surface-container-highest` (#252626)
+## Colors
 
-### The "Glass & Gradient" Rule
+An atmospheric tonal system pairing warm neutral paper-like surfaces with dynamic soundscape accents that shift automatically as the user scrolls or enables Mood Sync.
 
-Glassmorphism for floating controls (volume, timer).
+### Primary & Dynamic Noise Accents
 
-- **Recipe:** `surface-container-high` (80% opacity) + `24px` backdrop-blur.
-- **CTAs:** Linear gradient `primary` (#e3c28e) to `primary-container` (#5a431a). Soft glow effect.
+- **Warm Gold (Dark Primary)** (#e3c28e): Default dark-mode primary and Brown noise accent.
+- **Deep Bronze (Light Primary)** (#745b30): Default light-mode primary and Brown noise accent.
+- **Pure Haze (White Noise Dark)** (#ffffff): Active accent on the White noise canvas in dark mode.
+- **Graphite Mist (White Noise Light)** (#4a4a4a): Active accent on the White noise canvas in light mode.
+- **Blush Noise (Pink Noise Dark)** (#ffb2bb): Active accent on the Pink noise canvas in dark mode.
+- **Rose Signal (Pink Noise Light)** (#d81b60): Active accent on the Pink noise canvas in light mode.
+- **Muted Coral (Error)** (#ed7f64): Destructive/off actions (timer `OFF`, muted volume icon, error state).
 
----
+### Neutral Surfaces
 
-## 3. Typography: The Editorial Voice
+- **Obsidian Base (Dark Surface)** (#0e0e0e): Primary dark canvas (`surface`), sticky chrome base at 80% opacity.
+- **Void Black (Dark Lowest)** (#000000): Deepest tonal band used on the Brown noise section.
+- **Charcoal Low (Dark Low)** (#131313): Subtle recessed band used on the Pink noise section.
+- **Smoke Container (Dark Container High)** (#1f2020): Modals and Mood Sync pill container.
+- **Mist Variant (Dark Highest / Variant)** (#252626): Timer chips, keycap badges, and inputs.
+- **Off-White Paper (Light Surface)** (#fcf9f8): Primary light canvas and warm inverse text base.
+- **Soft Alabaster (Light Low / Container / High / Highest)** (#f7f3f2, #f1eeed, #ebe9e7, #e6e2e1): Stepped light-mode layers.
+- **Fog Text (Dark On-Surface)** (#e7e5e5) and **Ash Variant** (#acabaa): High-comfort dark-mode body and icon inks.
+- **Charcoal Ink (Light On-Surface)** (#1c1b1b) and **Slate Variant** (#484746): Light-mode body and secondary inks.
+- **Ghost Outline** (#484848 dark / #cec6b9 light): Used exclusively at 10–20% opacity for subtle chrome and control edges.
 
-**Manrope** throughout. Geometric, warm, legible.
+### Named Rules
 
-- **Display (`display-lg` to `display-sm`):** Immersive moments (soundscape name). Tracking `-0.02em`.
-- **Body (`body-lg` to `body-sm`):** Descriptions/settings. Line-height `1.6`, tracking `0.01em`. Generous leading.
-- **Labels (`label-md` to `label-sm`):** Metadata. All-Caps, `0.05em` tracking. Authoritative contrast.
+**The No-Line Rule.** Never divide major sections with 1px opaque borders; separate White, Pink, and Brown canvases purely through tonal background shifts (`bg-surface`, `bg-surface-container-low`, `bg-surface-container-lowest`).
 
----
+**The Dynamic Atmosphere Rule.** Interactive highlights, focus rings, keycap text, and primary play controls must consume `--dynamic-primary`, `--dynamic-container`, and `--dynamic-glow` rather than hardcoded accent colors so every noise section feels cohesive.
 
-## 4. Elevation & Depth
+## Typography
 
-**Tonal Layering** over lines/shadows.
+**Display / Body / Label Fonts:** **Manrope** (weights 200–800, loaded via `next/font/google`) for all UI copy, paired with **system monospace** (`tabular-nums`) solely for the active sleep timer readout.
 
-### The Layering Principle
+### Hierarchy
 
-`surface-container-lowest` (#000000) card on `surface-container-low` (#131313) section. Recessed/tactile effect.
+- **Display (Desktop / Mobile)** (800 weight, 8rem / 5rem, line-height 1, tracking `-0.05em`): Soundscape hero titles (`WHITE`, `PINK`, `BROWN`).
+- **Title** (700 weight, 1.5rem–1.875rem, line-height 1.2, tracking `-0.025em`): Modal headings (`About Ambia`, `Custom Timer`) and error titles.
+- **Body** (300 weight, 1.125rem, line-height 1.625, max-width 28rem): Soundscape descriptions with generous reading measure.
+- **Body Small** (400 weight, 0.875rem, line-height 1.6): Modal research explanations and helper text.
+- **Label** (700 weight, 0.625rem, all-caps, tracking `0.3em`): Frequency metadata, brand wordmark (`AMBIA`), modal section headers, and shortcut keycaps.
+- **Timer Readout** (700 weight, 0.875rem, monospace `tabular-nums`): Prevents layout jitter while counting down.
 
-### Ambient Shadows
+## Layout
 
-Floating elements (play bar) use "Ambient Shadows":
+Ambia is locked to a full-height flex column (`h-dvh overflow-hidden`) containing three vertical regions:
 
-- **Color:** 15% opacity `on-surface` (#e7e5e5).
-- **Properties:** 0px X, 12px Y, 40px Blur. Diffused light lift.
+- **Sticky Header**: `px-8 py-5` (32px / 20px), housing brand button on the left and optional Mood Sync pill + `Info`, `Mood Sync`, and `Theme` icon buttons on the right.
+- **Snap Main Canvas**: Full-height vertical scroll-snap container (`snap-y snap-mandatory`) with hidden scrollbars; each `NoiseSection` centers its content with `px-6`.
+- **Sticky Footer Control Bar**: `max-w-screen-2xl`, `px-8 py-6 md:py-8`, with `safe-area-inset-bottom` padding. Uses a 3-column asymmetric desktop grid (sleep timer left, primary playback center, volume slider right) that reorders on mobile (playback first, volume second, timer third).
+- **Floating Nav Dots**: Fixed right-edge vertical stack (`right-10`, hidden below `md:`).
 
-### The "Ghost Border" Fallback
+## Elevation & Depth
 
-Accessibility only.
+Ambia relies on tonal layering, translucent glass blur, and soft dynamic glows rather than heavy drop shadows.
 
-- Token: `outline-variant` (#484848).
-- Opacity: 20% max. "Barely there."
+- **Chrome Layering**: Sticky header uses `bg-surface/80` with `backdrop-blur-md`; sticky footer uses `bg-surface/80` with `backdrop-blur-lg`; modals sit over `bg-black/60 backdrop-blur-md` with `bg-surface-container-high backdrop-blur-3xl`.
+- **Ambient Glows**: Background `BackgroundAura` uses large blurred circles (`blur-[30px]` mobile / `blur-[50px]` desktop) animated with `float-slow` (15s) and `pulse-slow` (12s) at 20% light / 40% dark opacity.
+- **Play Button Lift**: `0 20px 25px -5px var(--dynamic-glow)` gives the circular play control a colored diffused halo.
+- **Keycap Bevel**: Tooltip `<kbd>` elements use a tactile `border-b-2 border-white/10` with `0 2px 0 0 rgba(0,0,0,0.2)` and `ring-1 ring-white/10` to resemble physical keycaps.
 
----
+### Named Rules
 
-## 5. Components
+**The Glass & Glow Rule.** Floating chrome and modals combine translucent surface fills with backdrop blur (12px–48px) and ghost borders (`outline-variant` at 10% opacity max) so the ambient aura breathes underneath without visual clutter.
 
-### Primary Buttons
+## Shapes
 
-- **Shape:** `full` (9999px) or `xl` (1.5rem).
-- **Style:** Gradient fill (`primary` to `primary_dim`).
-- **Interaction:** Subtle "glow" on hover (`primary_fixed` shadow, 10% opacity).
-- **Sizing:** Min height 64px. Effortless touch.
+- **Full Pills & Circles** (`9999px`): Primary play button (64px), icon buttons (40px), nav dots (10px), Mood Sync pill, link chips, and Offline retry CTA.
+- **Controls & Inputs** (`12px` / `rounded-xl`): Sleep timer preset chips (44px × 44px), custom timer button, and `OFF` button.
+- **Modal Surfaces** (`40px` top radius bottom sheet on mobile, `24px` / `rounded-3xl` centered card on `sm:+`).
+- **Keycap Badges** (`6px` / `rounded-md`): Tactile keyboard shortcut indicators with `min-w-[1.6rem]`.
 
-### Soundscape Cards
+## Components
 
-- No divider lines.
-- Base: `surface-container-high`. `lg` (1rem) roundedness.
-- Name: `title-lg`. Desc: `body-sm`. `16px` vertical space.
+- **Primary Play Button (`PlaybackControls`)**: High-emphasis circular control (64px × 64px, `rounded-full`) filled with `--dynamic-primary` and `--dynamic-text` ink plus colored diffused shadow; scales gently (`hover:scale-105 active:scale-95`). Flanked by `SkipBack` and `SkipForward` buttons.
+- **Icon Utility Buttons (`Header`)**: Ghost 40px circular buttons (`rounded-full`) in `on-surface-variant`, lighting up with `hover:bg-white/5 hover:text-on-surface` and `active:scale-90`. Active Mood Sync button switches to `--dynamic-container` background and `--dynamic-primary` ink.
+- **Sleep Timer Chips (`SleepTimer`)**: 44px square `rounded-xl` buttons (`15`, `30`, `60`, custom `+`, and conditional `OFF`). Inactive chips use `surface-variant` with `outline-variant` border; active preset shifts to `--dynamic-container` and `--dynamic-primary`. `OFF` uses `error/10` fill with `error/20` border and `error` text.
+- **Volume Slider (`VolumeSlider`)**: Minimal 6px (`h-1.5`) rounded track filled with `white/10` and dynamic `--dynamic-primary` progress bar, driven by an invisible full-hit-area `<input type="range">` flanked by 5%-step volume icon buttons and mouse-wheel throttling.
+- **Keycap Tooltips (`ShortcutTooltip`)**: Hover-revealed floating badges using `surface-container-highest/90`, `backdrop-blur-sm`, tactile `border-b-2` bevel, and `--dynamic-primary` uppercase symbols (`↑`, `↓`, `←`, `→`, `SPACE`, `T`, `M`, `A`, `E`).
+- **Mood Sync Pill (`Header`)**: Rounded-full container (`surface-container-high/80`, `backdrop-blur-xl`, `border-white/5`) pairing a mirrored 32px circular `<video>` preview with uppercase `Mood Sync` label and capitalized detected emotion.
+- **Soundscape Canvas (`NoiseSection`)**: Full-viewport centered stack with `BackgroundAura`, frequency level overline, display title (`WHITE`/`PINK`/`BROWN`), and relaxed description (`max-w-md`).
+- **Modals (`AboutModal`, `TimerModal`)**: Bottom-sheet on mobile transitioning to centered card on desktop with 500ms ease-out scale/translate entrance, handle bar on mobile, and Escape/backdrop dismissal.
 
-### Ambient Mixer Sliders
+## Do's and Don'ts
 
-- **Track:** `8px` line, `surface-container-highest`.
-- **Thumb:** Large, soft circle, `primary`.
-- **Feedback:** Track fills with `surface-tint`.
+### Do:
 
-### Checkboxes & Radios
+- **Do** preserve generous negative space around soundscape hero typography and keep chrome sparse.
+- **Do** drive interactive accents, focus rings, and halos through `--dynamic-primary`, `--dynamic-container`, and `--dynamic-glow`.
+- **Do** keep transitions unhurried (`duration-500` to `duration-700`) for theme shifts, modal reveals, and tooltip fades.
+- **Do** maintain 44px minimum touch targets on sleep timer controls and explicit `type="button"` / `aria-label` on buttons.
+- **Do** use `tabular-nums` monospace exclusively for live timer countdowns to prevent horizontal shifting.
 
-- Use "Toggle Pills" (`full` roundedness). Shift `surface-container-high` to `primary_container` when selected.
+### Don't:
 
----
-
-## 6. Do’s and Don’ts
-
-### Do
-
-- Embrace asymmetry (e.g., center play button, left metadata).
-- Use `secondary_container` for secondary actions (quiet).
-- Prioritize white space. Add 20% more than "enough."
-
-### Don’t
-
-- Use 100% opaque borders (visual noise).
-- Use pure white text. Use `on_surface` (#e7e5e5) for eye comfort.
-- Use "Pop" animations. Use slow transitions (300ms+) for gentle atmosphere.
+- **Don't** add 100% opaque 1px section dividers or card borders; keep ghost borders at 10–20% opacity.
+- **Don't** use pure `#ffffff` body text in dark mode; use `on-surface` (`#e7e5e5`) and `on-surface-variant` (`#acabaa`).
+- **Don't** introduce bouncy/pop spring animations that fight the calm acoustic atmosphere.
+- **Don't** remove the keyboard shortcut tooltip bevel (`border-b-2`)—it is an intentional tactile keycap cue.

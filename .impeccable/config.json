@@ -1,0 +1,15 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": ["components/shortcut-tooltip.tsx"],
+        "createdAt": "2026-12-31T06:39:56.639Z",
+        "reason": "Intentional pre-existing keyboard keycap bevel (border-b-2 on rounded-md kbd); only hoisted function."
+      }
+    ]
+  }
+}
