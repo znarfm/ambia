@@ -22,7 +22,7 @@ export function useModal({ isOpen, onClose }: UseModalProps) {
       closeTimerRef.current = null;
       dialogRef.current?.close();
       onClose();
-    }, 300);
+    }, 240);
   }, [onClose, haptic]);
 
   useEffect(() => {
@@ -43,8 +43,14 @@ export function useModal({ isOpen, onClose }: UseModalProps) {
       if (!dialog.open) {
         dialog.showModal();
       }
-      const frame = requestAnimationFrame(() => setIsAnimate(true));
-      return () => cancelAnimationFrame(frame);
+      let innerFrame = 0;
+      const outerFrame = requestAnimationFrame(() => {
+        innerFrame = requestAnimationFrame(() => setIsAnimate(true));
+      });
+      return () => {
+        cancelAnimationFrame(outerFrame);
+        cancelAnimationFrame(innerFrame);
+      };
     }
 
     const frame = requestAnimationFrame(() => setIsAnimate(false));
@@ -52,7 +58,7 @@ export function useModal({ isOpen, onClose }: UseModalProps) {
       if (dialog.open) {
         dialog.close();
       }
-    }, 300);
+    }, 240);
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(timer);

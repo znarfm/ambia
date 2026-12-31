@@ -60,6 +60,7 @@
 
   --animate-float-slow: float-slow 15s ease-in-out infinite;
   --animate-pulse-slow: pulse-slow 12s ease-in-out infinite;
+  --animate-play-breath: play-breath 4s ease-in-out infinite;
 }
 
 :root {
@@ -210,6 +211,17 @@
       transform: translate(-50%, -50%) scale(1.2);
     }
   }
+  @keyframes play-breath {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.85;
+      transform: scale(1.18);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -219,6 +231,7 @@
 
   .animate-float-slow,
   .animate-pulse-slow,
+  .animate-play-breath,
   .animate-ping,
   .animate-pulse {
     animation: none;

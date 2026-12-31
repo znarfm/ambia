@@ -45,7 +45,7 @@ export function PlaybackControls({
         <button
           type="button"
           onClick={handlePlayPause}
-          className="group relative flex h-16 w-16 items-center justify-center rounded-full shadow-xl transition-all hover:scale-105 active:scale-95"
+          className="group relative flex h-16 w-16 items-center justify-center rounded-full shadow-xl transition-transform duration-150 hover:scale-105 active:scale-95"
           style={{
             backgroundColor: "var(--dynamic-primary)",
             color: "var(--dynamic-text)",
@@ -53,6 +53,15 @@ export function PlaybackControls({
           }}
           aria-label={isPlaying ? "Pause noise" : "Play noise"}
         >
+          {isPlaying && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 animate-play-breath rounded-full"
+              style={{
+                backgroundColor: "var(--dynamic-glow)",
+              }}
+            />
+          )}
           {isPlaying ? (
             <Pause className="relative z-10 h-8 w-8 fill-current" />
           ) : (

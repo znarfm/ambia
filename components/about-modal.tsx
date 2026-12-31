@@ -36,15 +36,15 @@ export const AboutModal: React.FC<AboutModalProps> = ({
           handleClose();
         }
       }}
-      className={`m-0 h-dvh max-h-none w-full max-w-none flex-col justify-end overflow-x-hidden overflow-y-auto bg-transparent p-0 backdrop:bg-black/60 backdrop:backdrop-blur-md backdrop:transition-opacity backdrop:duration-300 open:flex sm:items-center sm:justify-center sm:p-6 ${
+      className={`fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col justify-end overflow-hidden bg-transparent p-0 backdrop:bg-black/60 backdrop:backdrop-blur-md backdrop:transition-opacity backdrop:duration-300 open:flex sm:items-center sm:justify-center sm:overflow-y-auto sm:p-6 ${
         isAnimate ? "backdrop:opacity-100" : "backdrop:opacity-0"
       }`}
     >
       <div
-        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-t-[2.5rem] border-t border-outline-variant/20 bg-surface-container-high p-8 text-on-surface shadow-2xl backdrop-blur-3xl transition-all duration-300 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
+        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-t-[2.5rem] border-t border-outline-variant/20 bg-surface-container-high p-8 text-on-surface shadow-2xl backdrop-blur-3xl transition-[transform,opacity] sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
           isAnimate
-            ? "translate-y-0 scale-100 opacity-100"
-            : "translate-y-full opacity-0 sm:translate-y-8 sm:scale-95"
+            ? "translate-y-0 scale-100 opacity-100 duration-[380ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+            : "translate-y-full opacity-0 duration-[220ms] ease-in sm:translate-y-8 sm:scale-95"
         }`}
       >
         <div className="mx-auto mb-8 h-1.5 w-12 rounded-full bg-on-surface/15 sm:hidden" />
