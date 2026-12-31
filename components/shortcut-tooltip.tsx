@@ -55,12 +55,12 @@ export function ShortcutTooltip({
   position = "top",
 }: ShortcutTooltipProps) {
   const positionClasses = {
-    top: "-top-11 left-1/2 -translate-x-1/2 group-hover:-translate-y-1 group-focus-within:-translate-y-1",
+    top: "-top-11 left-1/2 -translate-x-1/2 group-hover:-translate-y-1 group-has-[:focus-visible]:-translate-y-1",
     bottom:
-      "-bottom-11 left-1/2 -translate-x-1/2 group-hover:translate-y-1 group-focus-within:translate-y-1",
-    left: "top-1/2 -left-16 -translate-y-1/2 group-hover:-translate-x-1 group-focus-within:-translate-x-1",
+      "-bottom-11 left-1/2 -translate-x-1/2 group-hover:translate-y-1 group-has-[:focus-visible]:translate-y-1",
+    left: "top-1/2 -left-16 -translate-y-1/2 group-hover:-translate-x-1 group-has-[:focus-visible]:-translate-x-1",
     right:
-      "top-1/2 -right-16 -translate-y-1/2 group-hover:translate-x-1 group-focus-within:translate-x-1",
+      "top-1/2 -right-16 -translate-y-1/2 group-hover:translate-x-1 group-has-[:focus-visible]:translate-x-1",
   };
 
   return (
@@ -68,7 +68,7 @@ export function ShortcutTooltip({
       {children}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute z-[100] flex items-center justify-center px-2.5 py-1.5 whitespace-nowrap opacity-0 transition-all duration-500 ease-out group-focus-within:opacity-100 group-hover:opacity-100 ${positionClasses[position]}`}
+        className={`pointer-events-none absolute z-[100] hidden items-center justify-center px-2.5 py-1.5 whitespace-nowrap opacity-0 transition-all duration-500 ease-out group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:flex ${positionClasses[position]}`}
       >
         {renderKey(shortcut)}
       </div>
