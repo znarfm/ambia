@@ -6,19 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix",
-    "format": "prettier --write .",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt --write .",
     "prepare": "husky"
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.{json,css,md}": [
-      "prettier --write"
-    ]
   },
   "dependencies": {
     "face-api.js": "^0.22.2",
@@ -31,20 +22,29 @@
     "web-haptics": "^0.0.6"
   },
   "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.4.0",
     "@serwist/turbopack": "^9.5.11",
     "@tailwindcss/postcss": "^4.2.4",
     "@types/node": "^25.6.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "esbuild": "^0.28.0",
-    "eslint": "^9.39.4",
-    "eslint-config-next": "16.2.6",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
-    "prettier": "^3.8.3",
-    "prettier-plugin-tailwindcss": "^0.7.4",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
     "tailwindcss": "^4.2.4",
+    "tsrs": "^7.1.1",
     "typescript": "^5.9.3"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "oxlint --fix",
+      "oxfmt --write"
+    ],
+    "*.{json,css,md}": [
+      "oxfmt --write"
+    ]
   },
   "ignoreScripts": [
     "sharp",

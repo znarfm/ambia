@@ -50,7 +50,7 @@ export function ShortcutTooltip({
           return (
             <kbd
               key={i}
-              className="bg-surface-container-highest/90 font-manrope flex min-w-[1.6rem] items-center justify-center rounded-md border-b-2 border-white/10 px-2 py-1 text-[10px] font-extrabold tracking-tight shadow-[0_2px_0_0_rgba(0,0,0,0.2)] ring-1 ring-white/10 backdrop-blur-sm transition-all duration-300"
+              className="flex min-w-[1.6rem] items-center justify-center rounded-md border-b-2 border-white/10 bg-surface-container-highest/90 px-2 py-1 font-manrope text-[10px] font-extrabold tracking-tight shadow-[0_2px_0_0_rgba(0,0,0,0.2)] ring-1 ring-white/10 backdrop-blur-sm transition-all duration-300"
               style={{ color: "var(--dynamic-primary)" }}
             >
               {displayKey}

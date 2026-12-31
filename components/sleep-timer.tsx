@@ -24,7 +24,7 @@ export function SleepTimer({
 
   return (
     <div className="order-3 flex items-center justify-center gap-3 md:order-1 md:justify-start">
-      <div className="bg-surface-variant/30 border-outline-variant/10 flex items-center gap-2 rounded-xl border px-3 py-2.5">
+      <div className="flex items-center gap-2 rounded-xl border border-outline-variant/10 bg-surface-variant/30 px-3 py-2.5">
         <Timer
           className="h-4 w-4 transition-colors duration-500"
           style={{
@@ -65,7 +65,7 @@ export function SleepTimer({
         <ShortcutTooltip shortcut="T">
           <button
             onClick={() => setIsTimerModalOpen(true)}
-            className="text-on-surface hover:text-primary bg-surface-variant border-outline-variant hover:bg-surface-variant/80 flex h-11 w-11 items-center justify-center rounded-xl border transition-all active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-outline-variant bg-surface-variant text-on-surface transition-all hover:bg-surface-variant/80 hover:text-primary active:scale-95"
             style={{
               backgroundColor: isCustomTimerActive ? "var(--dynamic-container)" : undefined,
               color: isCustomTimerActive ? "var(--dynamic-primary)" : undefined,
@@ -78,7 +78,7 @@ export function SleepTimer({
         {timeLeft !== null && (
           <button
             onClick={() => handleTimerSelect(null)}
-            className="bg-error/10 border-error/20 text-error hover:bg-error/20 flex h-11 w-11 items-center justify-center rounded-xl border text-[11px] font-bold transition-all active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-error/20 bg-error/10 text-[11px] font-bold text-error transition-all hover:bg-error/20 active:scale-95"
             aria-label="Turn off timer"
           >
             OFF

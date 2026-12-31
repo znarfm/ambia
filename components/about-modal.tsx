@@ -24,7 +24,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
       ></div>
 
       <div
-        className={`bg-surface-container-high relative mx-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-t-[2.5rem] border-t border-white/10 p-8 shadow-2xl backdrop-blur-3xl transition-all duration-500 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
+        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-t-[2.5rem] border-t border-white/10 bg-surface-container-high p-8 shadow-2xl backdrop-blur-3xl transition-all duration-500 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
           isAnimate
             ? "translate-y-0 scale-100 opacity-100"
             : "translate-y-full opacity-0 sm:translate-y-8 sm:scale-95"
@@ -34,7 +34,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
 
         <button
           onClick={handleClose}
-          className="text-on-surface-variant hover:text-on-surface absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full transition-all hover:bg-white/5 active:scale-90"
+          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-white/5 hover:text-on-surface active:scale-90"
           aria-label="Close modal"
         >
           <X className="h-5 w-5" />
@@ -44,14 +44,14 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           <div className="space-y-3">
             <div className="flex items-center gap-3">
               <div
-                className="bg-primary/10 shrink-0 rounded-xl p-2.5"
+                className="shrink-0 rounded-xl bg-primary/10 p-2.5"
                 style={{ color: "var(--dynamic-primary)" }}
               >
                 <Info className="h-6 w-6 shrink-0" />
               </div>
               <h2 className="text-3xl font-bold tracking-tight">About Ambia</h2>
             </div>
-            <p className="text-on-surface-variant text-lg leading-relaxed font-light">
+            <p className="text-lg leading-relaxed font-light text-on-surface-variant">
               A simple, calming sound space designed to help you focus, relax, and breathe easier.
             </p>
           </div>
@@ -60,8 +60,8 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
             <h3 className="text-xs font-bold tracking-[0.2em] uppercase opacity-40">
               Science & Research
             </h3>
-            <p className="text-on-surface-variant text-sm leading-relaxed">
-              Research shows that red (<span className="text-primary font-bold">Brown</span>ian) and{" "}
+            <p className="text-sm leading-relaxed text-on-surface-variant">
+              Research shows that red (<span className="font-bold text-primary">Brown</span>ian) and{" "}
               <span className="font-bold text-pink-600 dark:text-pink-400">pink</span> noise can
               enhance productivity, executive function, and working memory. While{" "}
               <span className="font-bold">white</span> noise may improve focus for individuals with
@@ -74,7 +74,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
                 href="https://youtu.be/-rUBgPiQngg?t=335"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-on-surface/5 bg-on-surface/5 hover:bg-on-surface/10 flex w-full items-center gap-2 rounded-full border px-4 py-3 text-left text-xs font-medium transition-all"
+                className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-all hover:bg-on-surface/10"
               >
                 <MonitorPlay className="h-3.5 w-3.5 shrink-0" />
                 <span className="flex-grow">Types of Noise and Their Names</span>
@@ -84,7 +84,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
                 href="https://acoustics.asn.au/conference_proceedings/AAS2024/papers/p76.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-on-surface/5 bg-on-surface/5 hover:bg-on-surface/10 flex w-full items-center gap-2 rounded-full border px-4 py-3 text-left text-xs font-medium transition-all"
+                className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-all hover:bg-on-surface/10"
               >
                 <BookOpen className="h-3.5 w-3.5 shrink-0" />
                 <span className="flex-grow">
@@ -96,7 +96,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
                 href="https://journals.lww.com/nohe/fulltext/2020/22040/spectral_content__colour__of_noise_exposure.3.aspx"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-on-surface/5 bg-on-surface/5 hover:bg-on-surface/10 flex w-full items-center gap-2 rounded-full border px-4 py-3 text-left text-xs font-medium transition-all"
+                className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-all hover:bg-on-surface/10"
               >
                 <BookOpen className="h-3.5 w-3.5 shrink-0" />
                 <span className="flex-grow">

@@ -25,7 +25,7 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
             aria-label="Decrease volume"
           >
             {volume === 0 ? (
-              <Volume1 className="text-error h-4 w-4" />
+              <Volume1 className="h-4 w-4 text-error" />
             ) : (
               <Volume1 className="h-4 w-4" />
             )}
