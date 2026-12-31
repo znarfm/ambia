@@ -12,7 +12,9 @@ interface AboutModalProps {
 export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
   const { shouldRender, isAnimate, handleClose } = useModal({ isOpen, onClose });
 
-  if (!isOpen && !shouldRender) return null;
+  if (!isOpen && !shouldRender) {
+    return null;
+  }
 
   return (
     <div
@@ -33,6 +35,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
         <div className="mx-auto mb-8 h-1.5 w-12 rounded-full bg-white/10 sm:hidden" />
 
         <button
+          type="button"
           onClick={handleClose}
           className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-white/5 hover:text-on-surface active:scale-90"
           aria-label="Close modal"

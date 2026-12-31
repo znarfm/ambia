@@ -9,6 +9,45 @@ interface ShortcutTooltipProps {
   position?: "top" | "bottom" | "left" | "right";
 }
 
+const SYMBOL_MAP: Record<string, string> = {
+  UP: "↑",
+  DOWN: "↓",
+  LEFT: "←",
+  RIGHT: "→",
+};
+
+function renderKey(keyString: string) {
+  const keys = keyString.split(/(\s[+/]\s)/);
+
+  return (
+    <div className="flex items-center gap-1.5">
+      {keys.map((k, i) => {
+        if (k === " / " || k === " + ") {
+          return (
+            <span
+              key={i}
+              className="text-[10px] opacity-40"
+              style={{ color: "var(--dynamic-primary)" }}
+            >
+              {k.trim()}
+            </span>
+          );
+        }
+        const displayKey = SYMBOL_MAP[k] || k;
+        return (
+          <kbd
+            key={i}
+            className="flex min-w-[1.6rem] items-center justify-center rounded-md border-b-2 border-white/10 bg-surface-container-highest/90 px-2 py-1 font-manrope text-[10px] font-extrabold tracking-tight shadow-[0_2px_0_0_rgba(0,0,0,0.2)] ring-1 ring-white/10 backdrop-blur-sm transition-all duration-300"
+            style={{ color: "var(--dynamic-primary)" }}
+          >
+            {displayKey}
+          </kbd>
+        );
+      })}
+    </div>
+  );
+}
+
 export function ShortcutTooltip({
   shortcut,
   children,
@@ -20,45 +59,6 @@ export function ShortcutTooltip({
     bottom: "-bottom-11 left-1/2 -translate-x-1/2 group-hover:translate-y-1",
     left: "top-1/2 -left-16 -translate-y-1/2 group-hover:-translate-x-1",
     right: "top-1/2 -right-16 -translate-y-1/2 group-hover:translate-x-1",
-  };
-
-  const renderKey = (keyString: string) => {
-    const symbolMap: Record<string, string> = {
-      UP: "↑",
-      DOWN: "↓",
-      LEFT: "←",
-      RIGHT: "→",
-    };
-
-    const keys = keyString.split(/(\s[+/]\s)/);
-
-    return (
-      <div className="flex items-center gap-1.5">
-        {keys.map((k, i) => {
-          if (k === " / " || k === " + ") {
-            return (
-              <span
-                key={i}
-                className="text-[10px] opacity-40"
-                style={{ color: "var(--dynamic-primary)" }}
-              >
-                {k.trim()}
-              </span>
-            );
-          }
-          const displayKey = symbolMap[k] || k;
-          return (
-            <kbd
-              key={i}
-              className="flex min-w-[1.6rem] items-center justify-center rounded-md border-b-2 border-white/10 bg-surface-container-highest/90 px-2 py-1 font-manrope text-[10px] font-extrabold tracking-tight shadow-[0_2px_0_0_rgba(0,0,0,0.2)] ring-1 ring-white/10 backdrop-blur-sm transition-all duration-300"
-              style={{ color: "var(--dynamic-primary)" }}
-            >
-              {displayKey}
-            </kbd>
-          );
-        })}
-      </div>
-    );
   };
 
   return (

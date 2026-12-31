@@ -14,6 +14,7 @@ export function NavDots({ activeNoise, scrollToSection }: NavDotsProps) {
       {NOISE_TYPES.map((type, idx) => (
         <button
           key={type}
+          type="button"
           onClick={() => scrollToSection(idx)}
           className="group relative flex items-center justify-center p-2"
           aria-label={`Scroll to ${type} noise`}

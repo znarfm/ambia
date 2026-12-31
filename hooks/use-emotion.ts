@@ -1,7 +1,31 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import * as faceapi from "face-api.js";
+import { nets, detectSingleFace, TinyFaceDetectorOptions } from "face-api.js";
+import type { FaceExpressions } from "face-api.js";
+
+const EMOTIONS: ReadonlyArray<Exclude<Emotion, null>> = [
+  "happy",
+  "sad",
+  "angry",
+  "fearful",
+  "disgusted",
+  "surprised",
+  "neutral",
+];
+
+function getDominantEmotion(expressions: FaceExpressions): Emotion {
+  let best: Exclude<Emotion, null> = "neutral";
+  let bestScore = -1;
+  for (const emotion of EMOTIONS) {
+    const score = expressions[emotion];
+    if (score > bestScore) {
+      bestScore = score;
+      best = emotion;
+    }
+  }
+  return best;
+}
 
 export type Emotion =
   | "happy"
@@ -26,11 +50,13 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
 
     const loadModels = async () => {
       try {
-        await faceapi.nets.tinyFaceDetector.loadFromUri("/models");
-        await faceapi.nets.faceExpressionNet.loadFromUri("/models");
-        if (isMounted) setIsModelLoaded(true);
-      } catch (err) {
-        console.error("Failed to load face-api models", err);
+        await nets.tinyFaceDetector.loadFromUri("/models");
+        await nets.faceExpressionNet.loadFromUri("/models");
+        if (isMounted) {
+          setIsModelLoaded(true);
+        }
+      } catch (error_) {
+        console.error("Failed to load face-api models", error_);
         if (isMounted) {
           const msg = "Failed to load models";
           setError(msg);
@@ -40,7 +66,7 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
     };
 
     if (isEnabled && !isModelLoaded && !error) {
-      loadModels();
+      void loadModels();
     }
 
     return () => {
@@ -49,7 +75,9 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
   }, [isEnabled, isModelLoaded, error, onError]);
 
   useEffect(() => {
-    if (!isEnabled || !isModelLoaded) return;
+    if (!isEnabled || !isModelLoaded) {
+      return;
+    }
 
     let activeStream: MediaStream | null = null;
 
@@ -68,41 +96,37 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
           video.muted = true;
           video.playsInline = true;
           videoRef.current = video;
-          document.body.appendChild(video);
+          document.body.append(video);
         }
 
         videoRef.current.srcObject = mediaStream;
         await videoRef.current.play();
 
-        intervalRef.current = window.setInterval(async () => {
-          if (videoRef.current && videoRef.current.readyState === 4) {
-            const detections = await faceapi
-              .detectSingleFace(videoRef.current, new faceapi.TinyFaceDetectorOptions())
-              .withFaceExpressions();
+        intervalRef.current = window.setInterval(() => {
+          void (async () => {
+            if (videoRef.current && videoRef.current.readyState === 4) {
+              const detections = await detectSingleFace(
+                videoRef.current,
+                new TinyFaceDetectorOptions(),
+              ).withFaceExpressions();
 
-            if (detections && detections.expressions) {
-              const expressions = detections.expressions;
-              const maxEmotion = Object.keys(expressions).reduce((a, b) =>
-                expressions[a as keyof typeof expressions] >
-                expressions[b as keyof typeof expressions]
-                  ? a
-                  : b,
-              ) as Emotion;
-              setDominantEmotion(maxEmotion);
-            } else {
-              setDominantEmotion(null);
+              if (detections && detections.expressions) {
+                setDominantEmotion(getDominantEmotion(detections.expressions));
+              } else {
+                setDominantEmotion(null);
+              }
             }
-          }
+          })();
         }, 2000);
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : "Webcam access denied";
-        console.error("Error accessing webcam", err);
+      } catch (error_) {
+        const msg = error_ instanceof Error ? error_.message : "Webcam access denied";
+        console.error("Error accessing webcam", error_);
         setError(msg);
         onError?.(msg);
       }
     };
 
-    startVideo();
+    void startVideo();
 
     return () => {
       if (intervalRef.current) {

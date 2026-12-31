@@ -25,9 +25,9 @@ export const TimerModal: React.FC<TimerModalProps> = ({
   const { shouldRender, isAnimate, handleClose } = useModal({ isOpen, onClose });
 
   const handleSubmit = React.useCallback(() => {
-    haptic.trigger("medium");
-    const mins = parseInt(customValue, 10);
-    if (!isNaN(mins) && mins > 0) {
+    void haptic.trigger("medium");
+    const mins = Number.parseInt(customValue, 10);
+    if (!Number.isNaN(mins) && mins > 0) {
       onSetCustomTimer(mins);
       setCustomValue("");
       handleClose();
@@ -44,7 +44,9 @@ export const TimerModal: React.FC<TimerModalProps> = ({
     }
   }, [isOpen]);
 
-  if (!isOpen && !shouldRender) return null;
+  if (!isOpen && !shouldRender) {
+    return null;
+  }
 
   return (
     <div
@@ -66,6 +68,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
         <div className="mx-auto mb-8 h-1.5 w-12 rounded-full bg-white/10 sm:hidden" />
 
         <button
+          type="button"
           onClick={handleClose}
           className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-white/5 hover:text-on-surface active:scale-90"
           aria-label="Close modal"
@@ -109,16 +112,15 @@ export const TimerModal: React.FC<TimerModalProps> = ({
               onChange={(e) => setCustomValue(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
               className="rounded-2xl border border-white/5 bg-surface-container-highest/50 px-6 py-4 text-lg font-medium transition-all outline-none focus:ring-2 focus:ring-inset"
-              style={
-                {
-                  ["--tw-ring-color" as string]: "var(--dynamic-primary)",
-                  borderColor: customValue ? "var(--dynamic-primary)" : undefined,
-                } as React.CSSProperties
-              }
+              style={{
+                ["--tw-ring-color" as string]: "var(--dynamic-primary)",
+                borderColor: customValue ? "var(--dynamic-primary)" : undefined,
+              }}
             />
           </div>
 
           <button
+            type="button"
             onClick={handleSubmit}
             className="mb-6 w-full rounded-2xl py-5 font-bold transition-all active:scale-95 sm:mb-0"
             style={{

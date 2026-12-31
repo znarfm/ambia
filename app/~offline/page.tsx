@@ -16,6 +16,7 @@ export default function OfflinePage() {
         the app is fully cached.
       </p>
       <button
+        type="button"
         onClick={() => window.location.reload()}
         className="mt-8 rounded-full bg-primary px-8 py-3 text-sm font-bold tracking-widest text-on-primary uppercase transition-all hover:scale-105 active:scale-95"
       >

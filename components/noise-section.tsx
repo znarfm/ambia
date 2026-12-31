@@ -8,10 +8,10 @@ interface NoiseSectionProps {
   bgClass: string;
   decorative?: React.ReactNode;
   overlayGradient?: string;
-  auraColors?: string[];
+  auraColors?: Array<string>;
 }
 
-const BackgroundAura = React.memo<{ colors: string[] }>(({ colors }) => {
+const BackgroundAura = React.memo<{ colors: Array<string> }>(({ colors }) => {
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-20 saturate-150 select-none dark:opacity-40">
       <div className="absolute inset-0 scale-[2] transform-gpu [backface-visibility:hidden]">

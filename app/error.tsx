@@ -28,6 +28,7 @@ export default function Error({
       </div>
 
       <button
+        type="button"
         onClick={() => reset()}
         className="flex items-center gap-2 rounded-xl bg-primary px-8 py-4 font-bold text-zinc-950 transition-transform active:scale-95"
       >

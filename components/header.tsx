@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { Waves, Info, Sun, Moon, Smile } from "lucide-react";
 import { useWebHaptics } from "web-haptics/react";
 import { ShortcutTooltip } from "./shortcut-tooltip";
-import { type Emotion } from "../hooks/use-emotion";
+import type { Emotion } from "../hooks/use-emotion";
 
 interface HeaderProps {
   resolvedTheme: string | undefined;
@@ -39,8 +39,9 @@ export function Header({
   return (
     <header className="sticky top-0 z-50 flex flex-shrink-0 items-center justify-between border-b border-outline-variant/10 bg-surface/80 px-8 py-5 backdrop-blur-md transition-all duration-500">
       <button
+        type="button"
         onClick={() => {
-          haptic.trigger("medium");
+          void haptic.trigger("medium");
           setIsAboutModalOpen(true);
         }}
         className="group flex items-center gap-3 transition-all"
@@ -82,8 +83,9 @@ export function Header({
 
         <ShortcutTooltip shortcut="A" position="bottom">
           <button
+            type="button"
             onClick={() => {
-              haptic.trigger("light");
+              void haptic.trigger("light");
               setIsAboutModalOpen(true);
             }}
             className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-white/5 hover:text-on-surface active:scale-90"
@@ -94,8 +96,9 @@ export function Header({
         </ShortcutTooltip>
         <ShortcutTooltip shortcut="E" position="bottom">
           <button
+            type="button"
             onClick={() => {
-              haptic.trigger("light");
+              void haptic.trigger("light");
               setIsEmotionEnabled(!isEmotionEnabled);
             }}
             className={`flex h-10 w-10 items-center justify-center rounded-full transition-all active:scale-90 ${
@@ -115,8 +118,9 @@ export function Header({
         </ShortcutTooltip>
         <ShortcutTooltip shortcut="M" position="bottom">
           <button
+            type="button"
             onClick={() => {
-              haptic.trigger("light");
+              void haptic.trigger("light");
               setTheme(resolvedTheme === "dark" ? "light" : "dark");
             }}
             className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-white/5 hover:text-on-surface active:scale-90"

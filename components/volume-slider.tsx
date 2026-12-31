@@ -20,6 +20,7 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
           onWheel={handleVolumeWheel}
         >
           <button
+            type="button"
             onClick={() => setVolume((v) => Math.max(0, (typeof v === "number" ? v : volume) - 5))}
             className="text-on-surface transition-colors"
             aria-label="Decrease volume"
@@ -37,8 +38,10 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
               min="0"
               max="100"
               value={volume}
-              onInput={() => haptic.trigger("selection")}
-              onChange={(e) => setVolume(parseInt(e.target.value, 10))}
+              onInput={() => {
+                void haptic.trigger("selection");
+              }}
+              onChange={(e) => setVolume(Number.parseInt(e.target.value, 10))}
               className="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
               aria-label="Volume slider"
             />
@@ -52,6 +55,7 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
           </div>
 
           <button
+            type="button"
             onClick={() =>
               setVolume((v) => Math.min(100, (typeof v === "number" ? v : volume) + 5))
             }

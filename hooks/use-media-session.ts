@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { type NoiseType } from "./use-noise";
+import type { NoiseType } from "./use-noise";
 
 interface MediaSessionOptions {
   isPlaying: boolean;
@@ -23,7 +23,9 @@ export function useMediaSession({
   onNext,
 }: MediaSessionOptions) {
   useEffect(() => {
-    if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
+    if (typeof navigator === "undefined" || !("mediaSession" in navigator)) {
+      return;
+    }
 
     if (isPlaying) {
       navigator.mediaSession.metadata = new MediaMetadata({

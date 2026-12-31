@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, Dispatch, SetStateAction, RefObject } from "react";
-import { type NoiseType, NOISE_TYPES } from "./use-noise";
+import type { Dispatch, SetStateAction, RefObject } from "react";
+import { useEffect } from "react";
+import { NOISE_TYPES } from "./use-noise";
+import type { NoiseType } from "./use-noise";
 
 interface PersistenceProps {
   volume: number;
@@ -11,7 +13,7 @@ interface PersistenceProps {
   setAudioVolume: (volume: number) => void;
   isMounted: boolean;
   setIsMounted: Dispatch<SetStateAction<boolean>>;
-  sectionsRef: RefObject<(HTMLElement | null)[]>;
+  sectionsRef: RefObject<Array<HTMLElement | null>>;
   isEmotionEnabled?: boolean;
   setIsEmotionEnabled?: Dispatch<SetStateAction<boolean>>;
 }
@@ -35,12 +37,19 @@ export function useAmbiaPersistence({
     const savedEmotion = localStorage.getItem("ambia_emotion_enabled");
 
     setIsMounted(true);
-    if (savedVolume) setVolume(parseInt(savedVolume, 10));
-    if (savedNoise && (NOISE_TYPES as readonly string[]).includes(savedNoise)) {
-      setActiveNoise(savedNoise as NoiseType);
+    if (savedVolume) {
+      setVolume(Number.parseInt(savedVolume, 10));
+    }
+    const matchedNoise = savedNoise
+      ? NOISE_TYPES.find((t: NoiseType) => t === savedNoise)
+      : undefined;
+    if (matchedNoise) {
+      setActiveNoise(matchedNoise);
       setTimeout(() => {
-        const idx = NOISE_TYPES.indexOf(savedNoise as NoiseType);
-        if (idx !== -1) sectionsRef.current?.[idx]?.scrollIntoView({ behavior: "instant" });
+        const idx = NOISE_TYPES.indexOf(matchedNoise);
+        if (idx !== -1) {
+          sectionsRef.current?.[idx]?.scrollIntoView({ behavior: "instant" });
+        }
       }, 0);
     }
     if (savedEmotion && setIsEmotionEnabled) {
@@ -50,7 +59,9 @@ export function useAmbiaPersistence({
 
   // Save persistence
   useEffect(() => {
-    if (!isMounted) return;
+    if (!isMounted) {
+      return;
+    }
     localStorage.setItem("ambia_volume", volume.toString());
     localStorage.setItem("ambia_noise", activeNoise);
     if (isEmotionEnabled !== undefined) {

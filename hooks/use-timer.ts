@@ -9,7 +9,9 @@ export function useTimer(isMounted: boolean, isPlaying: boolean, onStop: () => v
 
   // Load from localStorage
   useEffect(() => {
-    if (!isMounted) return;
+    if (!isMounted) {
+      return;
+    }
 
     requestAnimationFrame(() => {
       const savedRemaining = localStorage.getItem("ambia_timer_remaining");
@@ -17,13 +19,13 @@ export function useTimer(isMounted: boolean, isPlaying: boolean, onStop: () => v
       const savedLabel = localStorage.getItem("ambia_timer_label");
 
       if (savedRemaining) {
-        const remaining = parseInt(savedRemaining, 10);
+        const remaining = Number.parseInt(savedRemaining, 10);
         if (remaining > 0) {
           setTimeLeft(remaining);
           setActiveTimer(savedLabel);
         }
       } else if (savedEndTime) {
-        const endTime = parseInt(savedEndTime, 10);
+        const endTime = Number.parseInt(savedEndTime, 10);
         const remaining = Math.floor((endTime - Date.now()) / 1000);
         if (remaining > 0) {
           setTimeLeft(remaining);
@@ -62,7 +64,7 @@ export function useTimer(isMounted: boolean, isPlaying: boolean, onStop: () => v
         clearTimer();
         return;
       }
-      setTimer(parseInt(timeStr, 10), `${timeStr}M`);
+      setTimer(Number.parseInt(timeStr, 10), `${timeStr}M`);
     },
     [clearTimer, setTimer],
   );
@@ -70,7 +72,9 @@ export function useTimer(isMounted: boolean, isPlaying: boolean, onStop: () => v
   const isTimerInactive = timeLeft === null;
 
   useEffect(() => {
-    if (isTimerInactive || !isMounted) return;
+    if (isTimerInactive || !isMounted) {
+      return;
+    }
 
     if (timeLeft !== null && timeLeft <= 0) {
       setTimeout(() => {
@@ -91,13 +95,17 @@ export function useTimer(isMounted: boolean, isPlaying: boolean, onStop: () => v
 
     if (!endTimeRef.current) {
       const saved = localStorage.getItem("ambia_timer_end");
-      endTimeRef.current = saved ? parseInt(saved, 10) : Date.now() + (timeLeft || 0) * 1000;
+      endTimeRef.current = saved ? Number.parseInt(saved, 10) : Date.now() + (timeLeft || 0) * 1000;
       localStorage.setItem("ambia_timer_end", endTimeRef.current.toString());
       localStorage.removeItem("ambia_timer_remaining");
     }
 
     const timer = setInterval(() => {
-      const remaining = Math.max(0, Math.floor((endTimeRef.current! - Date.now()) / 1000));
+      const endTime = endTimeRef.current;
+      if (endTime === null) {
+        return;
+      }
+      const remaining = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
       setTimeLeft((prev) => (prev !== remaining ? remaining : prev));
       if (remaining <= 0) {
         clearInterval(timer);
@@ -117,7 +125,7 @@ export function useTimer(isMounted: boolean, isPlaying: boolean, onStop: () => v
         if (savedEndTime) {
           const remaining = Math.max(
             0,
-            Math.floor((parseInt(savedEndTime, 10) - Date.now()) / 1000),
+            Math.floor((Number.parseInt(savedEndTime, 10) - Date.now()) / 1000),
           );
           setTimeLeft(remaining);
           if (remaining <= 0) {

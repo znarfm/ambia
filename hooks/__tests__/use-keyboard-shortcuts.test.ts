@@ -1,24 +1,65 @@
 import { expect, test, describe, mock, beforeEach, afterEach } from "bun:test";
 
+let lastCleanup: (() => void) | undefined;
+
 // Mock react before importing the hook
-mock.module("react", () => ({
+void mock.module("react", () => ({
   useEffect: (effect: () => void | (() => void)) => {
     const cleanup = effect();
     if (typeof cleanup === "function") {
-      (globalThis as any).lastCleanup = cleanup;
+      lastCleanup = cleanup;
     }
   },
 }));
 
-// Mock global DOM classes that are used with instanceof
-(globalThis as any).HTMLInputElement = class {};
-(globalThis as any).HTMLTextAreaElement = class {};
-
 import { useKeyboardShortcuts } from "../use-keyboard-shortcuts";
 
+interface MockOptions {
+  onPlayPause: ReturnType<typeof mock>;
+  onPrevSection: ReturnType<typeof mock>;
+  onNextSection: ReturnType<typeof mock>;
+  onVolUp: ReturnType<typeof mock>;
+  onVolDown: ReturnType<typeof mock>;
+  onToggleTheme: ReturnType<typeof mock>;
+  onOpenTimer: ReturnType<typeof mock>;
+  onOpenAbout: ReturnType<typeof mock>;
+  onToggleEmotion: ReturnType<typeof mock>;
+}
+
+interface MockKeyEvent {
+  key: string;
+  toLowerCase: () => string;
+  preventDefault: () => void;
+  target: { tagName?: string };
+}
+
 describe("useKeyboardShortcuts", () => {
-  let options: any;
-  let capturedHandler: (e: any) => void;
+  let options: MockOptions;
+  let capturedHandler: (e: MockKeyEvent) => void;
+  let addEventListenerMock: ReturnType<typeof mock>;
+  let removeEventListenerMock: ReturnType<typeof mock>;
+
+  const createShortcutTest = (
+    key: string,
+    callbackName: keyof MockOptions,
+    shouldPreventDefault: boolean = false,
+  ) => {
+    test(`triggers ${callbackName} when "${key}" is pressed`, () => {
+      const preventDefault = mock(() => {});
+      capturedHandler({
+        key,
+        toLowerCase: () => key.toLowerCase(),
+        preventDefault,
+        target: {},
+      });
+      expect(options[callbackName]).toHaveBeenCalled();
+      if (shouldPreventDefault) {
+        expect(preventDefault).toHaveBeenCalled();
+      } else {
+        expect(preventDefault).not.toHaveBeenCalled();
+      }
+    });
+  };
 
   beforeEach(() => {
     options = {
@@ -33,34 +74,35 @@ describe("useKeyboardShortcuts", () => {
       onToggleEmotion: mock(() => {}),
     };
 
-    (globalThis as any).window = {
-      addEventListener: mock((event: string, handler: any) => {
-        if (event === "keydown") {
-          capturedHandler = handler;
-        }
-      }),
-      removeEventListener: mock(() => {}),
-    };
+    addEventListenerMock = mock((event: string, handler: (e: MockKeyEvent) => void) => {
+      if (event === "keydown") {
+        capturedHandler = handler;
+      }
+    });
+    removeEventListenerMock = mock(() => {});
+
+    Reflect.set(globalThis, "window", {
+      addEventListener: addEventListenerMock,
+      removeEventListener: removeEventListenerMock,
+    });
   });
 
   afterEach(() => {
-    delete (globalThis as any).window;
-    delete (globalThis as any).lastCleanup;
+    Reflect.deleteProperty(globalThis, "window");
+    lastCleanup = undefined;
     mock.restore();
   });
 
   test("registers event listener on mount", () => {
     useKeyboardShortcuts(options);
-    expect(window.addEventListener).toHaveBeenCalledWith("keydown", expect.any(Function));
+    expect(addEventListenerMock).toHaveBeenCalledWith("keydown", expect.any(Function));
     expect(capturedHandler).toBeDefined();
   });
 
   test("unregisters event listener on unmount", () => {
     useKeyboardShortcuts(options);
-    if ((globalThis as any).lastCleanup) {
-      (globalThis as any).lastCleanup();
-    }
-    expect(window.removeEventListener).toHaveBeenCalledWith("keydown", expect.any(Function));
+    lastCleanup?.();
+    expect(removeEventListenerMock).toHaveBeenCalledWith("keydown", expect.any(Function));
   });
 
   describe("shortcut keys", () => {
@@ -68,37 +110,15 @@ describe("useKeyboardShortcuts", () => {
       useKeyboardShortcuts(options);
     });
 
-    const testShortcut = (
-      key: string,
-      callbackName: string,
-      shouldPreventDefault: boolean = false,
-    ) => {
-      test(`triggers ${callbackName} when "${key}" is pressed`, () => {
-        const preventDefault = mock(() => {});
-        capturedHandler({
-          key,
-          toLowerCase: () => key.toLowerCase(),
-          preventDefault,
-          target: {},
-        });
-        expect(options[callbackName]).toHaveBeenCalled();
-        if (shouldPreventDefault) {
-          expect(preventDefault).toHaveBeenCalled();
-        } else {
-          expect(preventDefault).not.toHaveBeenCalled();
-        }
-      });
-    };
-
-    testShortcut(" ", "onPlayPause", true);
-    testShortcut("arrowup", "onPrevSection", true);
-    testShortcut("arrowdown", "onNextSection", true);
-    testShortcut("arrowleft", "onVolDown", true);
-    testShortcut("arrowright", "onVolUp", true);
-    testShortcut("m", "onToggleTheme");
-    testShortcut("t", "onOpenTimer");
-    testShortcut("a", "onOpenAbout");
-    testShortcut("e", "onToggleEmotion");
+    createShortcutTest(" ", "onPlayPause", true);
+    createShortcutTest("arrowup", "onPrevSection", true);
+    createShortcutTest("arrowdown", "onNextSection", true);
+    createShortcutTest("arrowleft", "onVolDown", true);
+    createShortcutTest("arrowright", "onVolUp", true);
+    createShortcutTest("m", "onToggleTheme");
+    createShortcutTest("t", "onOpenTimer");
+    createShortcutTest("a", "onOpenAbout");
+    createShortcutTest("e", "onToggleEmotion");
 
     test("handles case-insensitive keys", () => {
       capturedHandler({
@@ -118,7 +138,7 @@ describe("useKeyboardShortcuts", () => {
       key: " ",
       toLowerCase: () => " ",
       preventDefault: mock(() => {}),
-      target: new (globalThis as any).HTMLInputElement(),
+      target: { tagName: "INPUT" },
     });
 
     expect(options.onPlayPause).not.toHaveBeenCalled();
@@ -131,7 +151,7 @@ describe("useKeyboardShortcuts", () => {
       key: " ",
       toLowerCase: () => " ",
       preventDefault: mock(() => {}),
-      target: new (globalThis as any).HTMLTextAreaElement(),
+      target: { tagName: "TEXTAREA" },
     });
 
     expect(options.onPlayPause).not.toHaveBeenCalled();
@@ -149,7 +169,7 @@ describe("useKeyboardShortcuts", () => {
       onOpenAbout: mock(() => {}),
       // onToggleEmotion omitted
     };
-    useKeyboardShortcuts(limitedOptions as any);
+    useKeyboardShortcuts(limitedOptions);
 
     capturedHandler({
       key: "e",

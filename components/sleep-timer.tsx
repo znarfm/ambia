@@ -3,7 +3,7 @@ import { Timer, Plus } from "lucide-react";
 import { ShortcutTooltip } from "./shortcut-tooltip";
 
 const BASE_TIMERS = ["15", "30", "60"];
-const PRESET_TIMERS = BASE_TIMERS.map((m) => `${m}M`);
+const PRESET_TIMERS = new Set(BASE_TIMERS.map((m) => `${m}M`));
 
 interface SleepTimerProps {
   timeLeft: number | null;
@@ -20,7 +20,7 @@ export function SleepTimer({
   handleTimerSelect,
   setIsTimerModalOpen,
 }: SleepTimerProps) {
-  const isCustomTimerActive = activeTimer !== null && !PRESET_TIMERS.includes(activeTimer);
+  const isCustomTimerActive = activeTimer !== null && !PRESET_TIMERS.has(activeTimer);
 
   return (
     <div className="order-3 flex items-center justify-center gap-3 md:order-1 md:justify-start">
@@ -44,6 +44,7 @@ export function SleepTimer({
         {BASE_TIMERS.map((mins) => (
           <button
             key={mins}
+            type="button"
             onClick={() => handleTimerSelect(mins === activeTimer?.replace("M", "") ? null : mins)}
             className="flex h-11 w-11 items-center justify-center rounded-xl border text-[11px] font-bold tracking-tight transition-all active:scale-95"
             style={{
@@ -64,6 +65,7 @@ export function SleepTimer({
         ))}
         <ShortcutTooltip shortcut="T">
           <button
+            type="button"
             onClick={() => setIsTimerModalOpen(true)}
             className="flex h-11 w-11 items-center justify-center rounded-xl border border-outline-variant bg-surface-variant text-on-surface transition-all hover:bg-surface-variant/80 hover:text-primary active:scale-95"
             style={{
@@ -77,6 +79,7 @@ export function SleepTimer({
         </ShortcutTooltip>
         {timeLeft !== null && (
           <button
+            type="button"
             onClick={() => handleTimerSelect(null)}
             className="flex h-11 w-11 items-center justify-center rounded-xl border border-error/20 bg-error/10 text-[11px] font-bold text-error transition-all hover:bg-error/20 active:scale-95"
             aria-label="Turn off timer"
