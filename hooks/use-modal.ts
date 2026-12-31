@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useWebHaptics } from "web-haptics/react";
 
 interface UseModalProps {
@@ -10,12 +10,27 @@ export function useModal({ isOpen, onClose }: UseModalProps) {
   const haptic = useWebHaptics();
   const [shouldRender, setShouldRender] = useState(isOpen);
   const [isAnimate, setIsAnimate] = useState(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleClose = useCallback(() => {
     void haptic.trigger("light");
     setIsAnimate(false);
-    setTimeout(onClose, 500);
+    if (closeTimerRef.current !== null) {
+      clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = null;
+      onClose();
+    }, 500);
   }, [onClose, haptic]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (isOpen) {

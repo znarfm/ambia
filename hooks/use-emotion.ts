@@ -80,6 +80,8 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
     }
 
     let activeStream: MediaStream | null = null;
+    let cancelled = false;
+    let isDetecting = false;
 
     const startVideo = async () => {
       try {
@@ -87,6 +89,10 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
           throw new Error("Webcam requires HTTPS or localhost");
         }
         const mediaStream = await navigator.mediaDevices.getUserMedia({ video: true });
+        if (cancelled) {
+          mediaStream.getTracks().forEach((track) => track.stop());
+          return;
+        }
         activeStream = mediaStream;
         setStream(mediaStream);
 
@@ -101,24 +107,45 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
 
         videoRef.current.srcObject = mediaStream;
         await videoRef.current.play();
+        if (cancelled) {
+          return;
+        }
 
         intervalRef.current = window.setInterval(() => {
+          if (isDetecting || cancelled || !videoRef.current || videoRef.current.readyState !== 4) {
+            return;
+          }
+          isDetecting = true;
           void (async () => {
-            if (videoRef.current && videoRef.current.readyState === 4) {
+            try {
+              const video = videoRef.current;
+              if (!video || cancelled) {
+                return;
+              }
               const detections = await detectSingleFace(
-                videoRef.current,
+                video,
                 new TinyFaceDetectorOptions(),
               ).withFaceExpressions();
 
+              if (cancelled) {
+                return;
+              }
               if (detections && detections.expressions) {
                 setDominantEmotion(getDominantEmotion(detections.expressions));
               } else {
                 setDominantEmotion(null);
               }
+            } catch (error_) {
+              console.error("Failed to detect emotion", error_);
+            } finally {
+              isDetecting = false;
             }
           })();
         }, 2000);
       } catch (error_) {
+        if (cancelled) {
+          return;
+        }
         const msg = error_ instanceof Error ? error_.message : "Webcam access denied";
         console.error("Error accessing webcam", error_);
         setError(msg);
@@ -129,6 +156,7 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
     void startVideo();
 
     return () => {
+      cancelled = true;
       if (intervalRef.current) {
         window.clearInterval(intervalRef.current);
         intervalRef.current = null;

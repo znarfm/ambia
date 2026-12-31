@@ -56,7 +56,6 @@ export function SleepTimer({
                 activeTimer === `${mins}M` ? "transparent" : "var(--color-outline-variant)",
               color:
                 activeTimer === `${mins}M` ? "var(--dynamic-primary)" : "var(--color-on-surface)",
-              opacity: activeTimer === `${mins}M` ? 1 : 1,
             }}
             aria-label={`${mins} minute sleep timer`}
           >

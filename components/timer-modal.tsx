@@ -55,9 +55,13 @@ export const TimerModal: React.FC<TimerModalProps> = ({
       <div
         className={`fixed inset-0 bg-black/60 backdrop-blur-md transition-opacity duration-500 ${isAnimate ? "opacity-100" : "opacity-0"}`}
         onClick={handleClose}
+        aria-hidden="true"
       ></div>
 
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="timer-modal-title"
         className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-sm overflow-y-auto rounded-t-[2.5rem] border-t border-white/10 bg-surface-container-high p-8 shadow-2xl backdrop-blur-3xl transition-all duration-500 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
           isAnimate
             ? "translate-y-0 scale-100 opacity-100"
@@ -76,7 +80,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
           <X className="h-5 w-5" />
         </button>
 
-        <div className="animate-in fade-in slide-in-from-bottom-4 delay-150 duration-700">
+        <div>
           <div className="mb-3 flex items-center gap-3">
             <Timer
               className="h-6 w-6 transition-colors duration-500"
@@ -85,14 +89,16 @@ export const TimerModal: React.FC<TimerModalProps> = ({
                 filter: "drop-shadow(0 0 8px var(--dynamic-glow))",
               }}
             />
-            <h3 className="text-2xl font-bold tracking-tight">Custom Timer</h3>
+            <h3 id="timer-modal-title" className="text-2xl font-bold tracking-tight">
+              Custom Timer
+            </h3>
           </div>
           <p className="mb-10 text-sm leading-relaxed text-on-surface-variant opacity-70">
             Set a duration for your {activeNoise} soundscape.
           </p>
         </div>
 
-        <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-8 delay-300 duration-700">
+        <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
             <label
               htmlFor="duration"

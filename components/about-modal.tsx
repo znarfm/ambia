@@ -23,9 +23,13 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
       <div
         className={`fixed inset-0 bg-black/60 backdrop-blur-md transition-opacity duration-500 ${isAnimate ? "opacity-100" : "opacity-0"}`}
         onClick={handleClose}
+        aria-hidden="true"
       ></div>
 
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="about-modal-title"
         className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-t-[2.5rem] border-t border-white/10 bg-surface-container-high p-8 shadow-2xl backdrop-blur-3xl transition-all duration-500 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
           isAnimate
             ? "translate-y-0 scale-100 opacity-100"
@@ -52,7 +56,9 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
               >
                 <Info className="h-6 w-6 shrink-0" />
               </div>
-              <h2 className="text-3xl font-bold tracking-tight">About Ambia</h2>
+              <h2 id="about-modal-title" className="text-3xl font-bold tracking-tight">
+                About Ambia
+              </h2>
             </div>
             <p className="text-lg leading-relaxed font-light text-on-surface-variant">
               A simple, calming sound space designed to help you focus, relax, and breathe easier.
