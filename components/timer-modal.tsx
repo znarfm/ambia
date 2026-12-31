@@ -22,7 +22,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
   const [customValue, setCustomValue] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const { shouldRender, isAnimate, handleClose } = useModal({ isOpen, onClose });
+  const { dialogRef, isAnimate, handleClose } = useModal({ isOpen, onClose });
 
   const handleSubmit = React.useCallback(() => {
     void haptic.trigger("medium");
@@ -44,21 +44,25 @@ export const TimerModal: React.FC<TimerModalProps> = ({
     }
   }, [isOpen]);
 
-  if (!isOpen && !shouldRender) {
-    return null;
-  }
-
   return (
-    <div
-      className={`fixed inset-0 z-[100] flex flex-col justify-end overflow-x-hidden overflow-y-auto p-0 transition-all duration-500 sm:justify-center sm:p-6 ${isAnimate ? "visible" : "invisible"}`}
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="timer-modal-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        handleClose();
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          handleClose();
+        }
+      }}
+      className={`m-0 h-dvh max-h-none w-full max-w-none flex-col justify-end overflow-x-hidden overflow-y-auto bg-transparent p-0 backdrop:bg-black/60 backdrop:backdrop-blur-md backdrop:transition-opacity backdrop:duration-300 open:flex sm:items-center sm:justify-center sm:p-6 ${
+        isAnimate ? "backdrop:opacity-100" : "backdrop:opacity-0"
+      }`}
     >
       <div
-        className={`fixed inset-0 bg-black/60 backdrop-blur-md transition-opacity duration-500 ${isAnimate ? "opacity-100" : "opacity-0"}`}
-        onClick={handleClose}
-      ></div>
-
-      <div
-        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-sm overflow-y-auto rounded-t-[2.5rem] border-t border-white/10 bg-surface-container-high p-8 shadow-2xl backdrop-blur-3xl transition-all duration-500 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
+        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-sm overflow-y-auto rounded-t-[2.5rem] border-t border-white/10 bg-surface-container-high p-8 text-on-surface shadow-2xl backdrop-blur-3xl transition-all duration-300 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
           isAnimate
             ? "translate-y-0 scale-100 opacity-100"
             : "translate-y-full opacity-0 sm:translate-y-8 sm:scale-95"
@@ -76,7 +80,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
           <X className="h-5 w-5" />
         </button>
 
-        <div className="animate-in fade-in slide-in-from-bottom-4 delay-150 duration-700">
+        <div>
           <div className="mb-3 flex items-center gap-3">
             <Timer
               className="h-6 w-6 transition-colors duration-500"
@@ -85,14 +89,16 @@ export const TimerModal: React.FC<TimerModalProps> = ({
                 filter: "drop-shadow(0 0 8px var(--dynamic-glow))",
               }}
             />
-            <h3 className="text-2xl font-bold tracking-tight">Custom Timer</h3>
+            <h3 id="timer-modal-title" className="text-2xl font-bold tracking-tight">
+              Custom Timer
+            </h3>
           </div>
           <p className="mb-10 text-sm leading-relaxed text-on-surface-variant opacity-70">
             Set a duration for your {activeNoise} soundscape.
           </p>
         </div>
 
-        <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-8 delay-300 duration-700">
+        <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-3">
             <label
               htmlFor="duration"
@@ -134,6 +140,6 @@ export const TimerModal: React.FC<TimerModalProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };

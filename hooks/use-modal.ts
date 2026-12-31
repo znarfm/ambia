@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useWebHaptics } from "web-haptics/react";
 
 interface UseModalProps {
@@ -8,47 +8,59 @@ interface UseModalProps {
 
 export function useModal({ isOpen, onClose }: UseModalProps) {
   const haptic = useWebHaptics();
-  const [shouldRender, setShouldRender] = useState(isOpen);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [isAnimate, setIsAnimate] = useState(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleClose = useCallback(() => {
     void haptic.trigger("light");
     setIsAnimate(false);
-    setTimeout(onClose, 500);
+    if (closeTimerRef.current !== null) {
+      clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = null;
+      dialogRef.current?.close();
+      onClose();
+    }, 300);
   }, [onClose, haptic]);
 
   useEffect(() => {
-    if (isOpen) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setShouldRender(true);
-      const timer = setTimeout(() => setIsAnimate(true), 10);
-      return () => clearTimeout(timer);
-    } else {
-      // Defer to avoid cascading render error
-      const frame = requestAnimationFrame(() => setIsAnimate(false));
-      const timer = setTimeout(() => setShouldRender(false), 500);
-      return () => {
-        cancelAnimationFrame(frame);
-        clearTimeout(timer);
-      };
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        handleClose();
+    return () => {
+      if (closeTimerRef.current !== null) {
+        clearTimeout(closeTimerRef.current);
       }
     };
-    window.addEventListener("keydown", handleEsc);
-    return () => window.removeEventListener("keydown", handleEsc);
-  }, [isOpen, handleClose]);
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) {
+      return;
+    }
+
+    if (isOpen) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      const frame = requestAnimationFrame(() => setIsAnimate(true));
+      return () => cancelAnimationFrame(frame);
+    }
+
+    const frame = requestAnimationFrame(() => setIsAnimate(false));
+    const timer = setTimeout(() => {
+      if (dialog.open) {
+        dialog.close();
+      }
+    }, 300);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, [isOpen]);
 
   return {
-    shouldRender,
+    dialogRef,
     isAnimate,
     handleClose,
   };

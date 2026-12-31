@@ -52,6 +52,8 @@ export default function Home() {
 
   const sectionsRef = useRef<Array<HTMLElement | null>>([]);
   const dummyAudioRef = useRef<HTMLAudioElement | null>(null);
+  const volumeRef = useRef(volume);
+  const timeLeftRef = useRef<number | null>(null);
 
   const { start, stop, setVolume: setAudioVolume } = useNoise();
 
@@ -135,12 +137,19 @@ export default function Home() {
     }
   }, [isPlaying, activeNoise, volume, start, stop, haptic, timeLeft, handleStopAudio]);
 
+  useEffect(() => {
+    volumeRef.current = volume;
+  }, [volume]);
+
+  useEffect(() => {
+    timeLeftRef.current = timeLeft;
+  }, [timeLeft]);
+
   // Sync audio when noise type changes while playing
   useEffect(() => {
     if (isPlaying && isMounted) {
-      void start(activeNoise, volume, timeLeft || undefined, handleStopAudio);
+      void start(activeNoise, volumeRef.current, timeLeftRef.current || undefined, handleStopAudio);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeNoise, isPlaying, isMounted, start, handleStopAudio]);
 
   useMediaSession({

@@ -35,17 +35,21 @@ export function useAmbiaPersistence({
     const savedVolume = localStorage.getItem("ambia_volume");
     const savedNoise = localStorage.getItem("ambia_noise");
     const savedEmotion = localStorage.getItem("ambia_emotion_enabled");
+    let scrollTimer: ReturnType<typeof setTimeout> | undefined;
 
     setIsMounted(true);
     if (savedVolume) {
-      setVolume(Number.parseInt(savedVolume, 10));
+      const parsedVolume = Number.parseInt(savedVolume, 10);
+      if (!Number.isNaN(parsedVolume)) {
+        setVolume(Math.min(100, Math.max(0, parsedVolume)));
+      }
     }
     const matchedNoise = savedNoise
       ? NOISE_TYPES.find((t: NoiseType) => t === savedNoise)
       : undefined;
     if (matchedNoise) {
       setActiveNoise(matchedNoise);
-      setTimeout(() => {
+      scrollTimer = setTimeout(() => {
         const idx = NOISE_TYPES.indexOf(matchedNoise);
         if (idx !== -1) {
           sectionsRef.current?.[idx]?.scrollIntoView({ behavior: "instant" });
@@ -55,6 +59,12 @@ export function useAmbiaPersistence({
     if (savedEmotion && setIsEmotionEnabled) {
       setIsEmotionEnabled(savedEmotion === "true");
     }
+
+    return () => {
+      if (scrollTimer !== undefined) {
+        clearTimeout(scrollTimer);
+      }
+    };
   }, [setVolume, setActiveNoise, setIsMounted, sectionsRef, setIsEmotionEnabled]);
 
   // Save persistence

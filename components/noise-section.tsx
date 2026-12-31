@@ -9,6 +9,7 @@ interface NoiseSectionProps {
   decorative?: React.ReactNode;
   overlayGradient?: string;
   auraColors?: Array<string>;
+  ref?: React.Ref<HTMLElement>;
 }
 
 const BackgroundAura = React.memo<{ colors: Array<string> }>(({ colors }) => {
@@ -29,53 +30,47 @@ const BackgroundAura = React.memo<{ colors: Array<string> }>(({ colors }) => {
 });
 BackgroundAura.displayName = "BackgroundAura";
 
-export const NoiseSection = React.memo(
-  React.forwardRef<HTMLElement, NoiseSectionProps>(
-    (
-      {
-        id,
-        title,
-        level,
-        description,
-        bgClass,
-        decorative,
-        overlayGradient,
-        auraColors = ["bg-white/5", "bg-white/5"],
-      },
-      ref,
-    ) => {
-      return (
-        <section ref={ref} id={id} className={`snap-section w-full noise-${id} ${bgClass}`}>
-          <BackgroundAura colors={auraColors} />
+export const NoiseSection = React.memo(function NoiseSection({
+  id,
+  title,
+  level,
+  description,
+  bgClass,
+  decorative,
+  overlayGradient,
+  auraColors = ["bg-white/5", "bg-white/5"],
+  ref,
+}: NoiseSectionProps) {
+  return (
+    <section ref={ref} id={id} className={`snap-section w-full noise-${id} ${bgClass}`}>
+      <BackgroundAura colors={auraColors} />
 
-          <div className="absolute inset-0 z-0 opacity-10">
-            <div className={`absolute inset-0 ${overlayGradient}`}></div>
-          </div>
+      <div className="absolute inset-0 z-0 opacity-10">
+        <div className={`absolute inset-0 ${overlayGradient}`}></div>
+      </div>
 
-          <div className="relative z-10 px-6 text-center">
-            <p
-              className="mb-4 text-[10px] font-bold tracking-[0.3em] uppercase opacity-70"
-              style={{ color: "var(--dynamic-primary)" }}
-            >
-              Frequency Level: {level}
-            </p>
-            <h2
-              className="text-[5rem] leading-none font-extrabold tracking-tighter transition-transform duration-700 md:text-[8rem]"
-              style={{
-                color: "var(--dynamic-primary)",
-              }}
-            >
-              {title}
-            </h2>
-            <p className="mx-auto mt-8 max-w-md text-lg leading-relaxed font-light text-on-surface-variant">
-              {description}
-            </p>
-          </div>
-          {decorative}
-        </section>
-      );
-    },
-  ),
-);
+      <div className="relative z-10 px-6 text-center">
+        <p
+          className="mb-4 text-[10px] font-bold tracking-[0.3em] uppercase opacity-70"
+          style={{ color: "var(--dynamic-primary)" }}
+        >
+          Frequency Level: {level}
+        </p>
+        <h2
+          className="text-[5rem] leading-none font-extrabold tracking-tighter transition-transform duration-700 md:text-[8rem]"
+          style={{
+            color: "var(--dynamic-primary)",
+          }}
+        >
+          {title}
+        </h2>
+        <p className="mx-auto mt-8 max-w-md text-lg leading-relaxed font-light text-on-surface-variant">
+          {description}
+        </p>
+      </div>
+      {decorative}
+    </section>
+  );
+});
 
 NoiseSection.displayName = "NoiseSection";

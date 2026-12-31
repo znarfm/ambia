@@ -32,6 +32,7 @@ export function useEmotionNoise({
     prevEmotionRef.current = dominantEmotion;
 
     let targetNoise: NoiseType | null = null;
+    let hapticTimer: ReturnType<typeof setTimeout> | undefined;
 
     switch (dominantEmotion) {
       case "angry":
@@ -50,7 +51,7 @@ export function useEmotionNoise({
         targetNoise = "white";
         // mock short double-pulse
         void haptic.trigger("selection");
-        setTimeout(() => {
+        hapticTimer = setTimeout(() => {
           void haptic.trigger("selection");
         }, 150);
         break;
@@ -65,5 +66,11 @@ export function useEmotionNoise({
         scrollToSection(idx);
       }
     }
+
+    return () => {
+      if (hapticTimer !== undefined) {
+        clearTimeout(hapticTimer);
+      }
+    };
   }, [dominantEmotion, activeNoise, setActiveNoise, scrollToSection, haptic]);
 }
