@@ -53,4 +53,7 @@ public/swe-worker*
 .impeccable/cache/
 .impeccable/tmp/
 .impeccable/live/runtime/
+.impeccable/live/roots.json
+.impeccable/live/annotations/
+.impeccable/live/sessions/
 .impeccable/shots/
