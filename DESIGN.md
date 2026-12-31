@@ -103,8 +103,8 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.on-surface-variant-dark}"
     rounded: "{rounded.full}"
-    height: "40px"
-    width: "40px"
+    height: "44px"
+    width: "44px"
   timer-chip:
     backgroundColor: "{colors.surface-container-highest-dark}"
     textColor: "{colors.on-surface-dark}"
@@ -129,6 +129,12 @@ components:
     rounded: "{rounded.md}"
     padding: "4px 8px"
     typography: "{typography.label}"
+  timer-pill:
+    backgroundColor: "rgba(37, 38, 38, 0.4)"
+    textColor: "{colors.on-surface-variant-dark}"
+    rounded: "{rounded.full}"
+    height: "44px"
+    padding: "0 16px"
 ---
 
 # Design System: Ambia (The Sensory Sanctuary)
@@ -200,10 +206,10 @@ An atmospheric tonal system pairing warm neutral paper-like surfaces with dynami
 
 Ambia is locked to a full-height flex column (`h-dvh overflow-hidden`) containing three vertical regions:
 
-- **Sticky Header**: `px-8 py-5` (32px / 20px), housing brand button on the left and optional Mood Sync pill + `Info`, `Mood Sync`, and `Theme` icon buttons on the right.
+- **Sticky Header**: `px-8 py-5` (32px / 20px), housing brand button on the left and optional Mood Sync status/error pill + `Info` and `Theme` 44px icon buttons on the right.
 - **Snap Main Canvas**: Full-height vertical scroll-snap container (`snap-y snap-mandatory`) with hidden scrollbars; each `NoiseSection` centers its content with `px-6`.
 - **Sticky Footer Control Bar**: `max-w-screen-2xl`, `px-8 py-6 md:py-8`, with `safe-area-inset-bottom` padding. Uses a 3-column asymmetric desktop grid (sleep timer left, primary playback center, volume slider right) that reorders on mobile (playback first, volume second, timer third).
-- **Floating Nav Dots**: Fixed right-edge vertical stack (`right-10`, hidden below `md:`).
+- **Navigation Dots**: Centered horizontal 3-dot row below the header on mobile (`top-[5.5rem] left-1/2 -translate-x-1/2`), switching to a fixed right-edge vertical stack on desktop (`md:top-1/2 md:right-10 md:flex-col`).
 
 ## Elevation & Depth
 
@@ -227,15 +233,15 @@ Ambia relies on tonal layering, translucent glass blur, and soft dynamic glows r
 
 ## Components
 
-- **Primary Play Button (`PlaybackControls`)**: High-emphasis circular control (64px × 64px, `rounded-full`) filled with `--dynamic-primary` and `--dynamic-text` ink plus colored diffused shadow; scales gently (`hover:scale-105 active:scale-95`). Flanked by 44px-target (`p-3`) `SkipBack` and `SkipForward` buttons.
-- **Icon Utility Buttons (`Header`)**: Ghost 40px circular buttons (`rounded-full`) in `on-surface-variant`, lighting up with `hover:bg-on-surface/5 hover:text-on-surface` and `active:scale-90`. Active Mood Sync button switches to `--dynamic-container` background and `--dynamic-primary` ink.
-- **Sleep Timer Chips (`SleepTimer`)**: 44px square `rounded-xl` buttons (`15`, `30`, `60`, custom `+`, and conditional `OFF`) using `label` (`10px`) typography. Inactive chips use `surface-variant` with `outline-variant/20` ghost border; active preset shifts to `--dynamic-container` and `--dynamic-primary` with `aria-pressed`. `OFF` uses `error/10` fill with `error/20` border and `error` text.
-- **Volume Slider (`VolumeSlider`)**: Minimal 6px (`h-1.5`) rounded track filled with `on-surface/15` and dynamic `--dynamic-primary` progress bar inside a 44px-tall (`h-11`) `touch-none` hit area with `focus-within:ring-2` indicator, flanked by 40px 5%-step volume icon buttons and mouse-wheel throttling.
-- **Keycap Tooltips (`ShortcutTooltip`)**: Hover- and focus-revealed (`group-focus-within:opacity-100`, `aria-hidden="true"`) floating badges using `surface-container-highest/90`, `backdrop-blur-sm`, tactile `border-b-2 border-outline-variant/20` bevel, and `--dynamic-primary` uppercase symbols (`↑`, `↓`, `←`, `→`, `SPACE`, `T`, `M`, `A`, `E`).
-- **Mood Sync Pill (`Header`)**: Rounded-full container (`surface-container-high/80`, `backdrop-blur-xl`, `border-outline-variant/15`) pairing a mirrored 32px circular `<video>` preview with uppercase `Mood Sync` label and capitalized detected emotion.
-- **Soundscape Canvas (`NoiseSection`)**: Full-viewport centered stack with `BackgroundAura` (paused when inactive), full-contrast frequency level overline, display title (`WHITE`/`PINK`/`BROWN`), and relaxed description (`max-w-md`).
-- **Navigation Dots (`NavDots`)**: Right-edge vertical dots with `aria-current="true"` on the active section and `pointer-events-none` labels revealed on hover and `focus-visible`.
-- **Modals (`AboutModal`, `TimerModal`)**: Bottom-sheet on mobile transitioning to centered card on desktop with 300ms ease-out scale/translate entrance, handle bar on mobile (`bg-on-surface/15`), `border-outline-variant/20` ghost borders, and Escape/backdrop dismissal.
+- **Primary Play Button (`PlaybackControls`)**: High-emphasis circular control (64px × 64px, `rounded-full`) filled with `--dynamic-primary` and `--dynamic-text` ink plus colored diffused shadow; scales gently (`hover:scale-105 active:scale-95`). Flanked by matching 44px-target (`p-3`) `SkipBack` and `SkipForward` buttons in `on-surface-variant`.
+- **Icon Utility Buttons (`Header`)**: Ghost 44px circular buttons (`rounded-full`) in `on-surface-variant`, lighting up with `hover:bg-on-surface/5 hover:text-on-surface` and `active:scale-90`. Theme button uses an invisible `<Sun>` placeholder before mount to prevent SSR flicker.
+- **Sleep Timer Pill & Chips (`SleepTimer`)**: Collapses to a single quiet 44px `Timer` pill (`rounded-full`, `aria-expanded`) when idle. Expanding reveals 44px square `rounded-xl` buttons (`15m`, `30m`, `60m`, custom `+`) at `12px` (`text-xs`). Selecting a preset collapses back to the live `role="timer"` countdown pill plus `OFF`; tapping the countdown re-opens options. Custom active state renders the chosen minutes with `aria-pressed`.
+- **Volume Slider (`VolumeSlider`)**: Minimal 6px (`h-1.5`) rounded track filled with `on-surface/15`, dynamic `--dynamic-primary` progress bar, and circular 14px thumb inside a 44px-tall (`h-11`) `touch-none` hit area with `focus-within:ring-2` and `aria-valuetext`, flanked by 44px 5%-step buttons with haptics (`VolumeX` at `0%`) and mouse-wheel throttling.
+- **Keycap Tooltips (`ShortcutTooltip`)**: Desktop-only (`[@media(hover:hover)_and_(pointer:fine)]`) hover- and `focus-visible`-revealed (`group-has-[:focus-visible]:opacity-100`, `aria-hidden="true"`) floating badges using `surface-container-highest/90`, `backdrop-blur-sm`, tactile `border-b-2 border-outline-variant/20` bevel, and `--dynamic-primary` uppercase symbols (`↑`, `↓`, `←`, `→`, `SPACE`, `T`, `M`, `A`, `E`).
+- **Mood Sync Pill & Opt-In Card (`Header`, `AboutModal`)**: Experimental opt-in lives inside `AboutModal` with explicit on-device privacy reassurance and resets off on reload. While active, `Header` displays a rounded-full preview/loading/error pill (`surface-container-high/80`, `backdrop-blur-xl`, `border-outline-variant/15`) with a mirrored 32px circular `<video>` preview.
+- **Soundscape Canvas (`NoiseSection`)**: Full-viewport centered stack with `BackgroundAura` (paused when inactive), display title (`WHITE`/`PINK`/`BROWN`), relaxed description (`max-w-md`), and trailing muted `Frequency Level: {level}` line (`text-xs`, no kicker above heading).
+- **Navigation Dots (`NavDots`)**: Horizontal centered row below header on mobile, vertical right-edge stack on `md:+`, with `aria-current="true"` on the active section and desktop-only `pointer-events-none` labels revealed on hover and `focus-visible`.
+- **Modals (`AboutModal`, `TimerModal`)**: Bottom-sheet on mobile transitioning to centered card on desktop with 300ms ease-out scale/translate entrance, handle bar on mobile (`bg-on-surface/15`), `border-outline-variant/20` ghost borders, and Escape/backdrop dismissal. `AboutModal` includes a compact Keyboard Shortcuts legend and Mood Sync opt-in card; `TimerModal` validates whole integers `1–720` inline before haptic feedback.
 
 ## Do's and Don'ts
 

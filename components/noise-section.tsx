@@ -41,7 +41,7 @@ export const NoiseSection = React.memo(function NoiseSection({
   description,
   bgClass,
   decorative,
-  overlayGradient,
+  overlayGradient = "",
   auraColors = ["bg-white/5", "bg-white/5"],
   isActive = true,
   ref,
@@ -55,12 +55,6 @@ export const NoiseSection = React.memo(function NoiseSection({
       </div>
 
       <div className="relative z-10 px-6 text-center">
-        <p
-          className="mb-4 text-[10px] font-bold tracking-[0.3em] uppercase"
-          style={{ color: "var(--dynamic-primary)" }}
-        >
-          Frequency Level: {level}
-        </p>
         <h2
           className="text-[5rem] leading-none font-extrabold tracking-tighter transition-transform duration-700 md:text-[8rem]"
           style={{
@@ -71,6 +65,9 @@ export const NoiseSection = React.memo(function NoiseSection({
         </h2>
         <p className="mx-auto mt-8 max-w-md text-lg leading-relaxed font-light text-on-surface-variant">
           {description}
+        </p>
+        <p className="mt-4 text-xs font-medium tracking-[0.2em] text-on-surface-variant uppercase">
+          Frequency Level: {level}
         </p>
       </div>
       {decorative}

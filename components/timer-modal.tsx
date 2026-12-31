@@ -12,6 +12,18 @@ interface TimerModalProps {
   activeNoise: string;
 }
 
+function parseMinutes(value: string): number | null {
+  const trimmed = value.trim();
+  if (!/^\d+$/.test(trimmed)) {
+    return null;
+  }
+  const mins = Number.parseInt(trimmed, 10);
+  if (mins < 1 || mins > 720) {
+    return null;
+  }
+  return mins;
+}
+
 export const TimerModal: React.FC<TimerModalProps> = ({
   isOpen,
   onClose,
@@ -20,18 +32,25 @@ export const TimerModal: React.FC<TimerModalProps> = ({
 }) => {
   const haptic = useWebHaptics();
   const [customValue, setCustomValue] = useState("");
+  const [validationError, setValidationError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const { dialogRef, isAnimate, handleClose } = useModal({ isOpen, onClose });
 
+  const parsedMinutes = parseMinutes(customValue);
+  const isValid = parsedMinutes !== null;
+
   const handleSubmit = React.useCallback(() => {
-    void haptic.trigger("medium");
-    const mins = Number.parseInt(customValue, 10);
-    if (!Number.isNaN(mins) && mins > 0) {
-      onSetCustomTimer(mins);
-      setCustomValue("");
-      handleClose();
+    const mins = parseMinutes(customValue);
+    if (mins === null) {
+      setValidationError("Enter a whole number between 1 and 720 minutes.");
+      return;
     }
+    void haptic.trigger("medium");
+    setValidationError(null);
+    onSetCustomTimer(mins);
+    setCustomValue("");
+    handleClose();
   }, [customValue, onSetCustomTimer, handleClose, haptic]);
 
   React.useEffect(() => {
@@ -89,11 +108,11 @@ export const TimerModal: React.FC<TimerModalProps> = ({
                 filter: "drop-shadow(0 0 8px var(--dynamic-glow))",
               }}
             />
-            <h3 id="timer-modal-title" className="text-2xl font-bold tracking-tight">
+            <h2 id="timer-modal-title" className="text-2xl font-bold tracking-tight">
               Custom Timer
-            </h3>
+            </h2>
           </div>
-          <p className="mb-10 text-sm leading-relaxed text-on-surface-variant opacity-70">
+          <p className="mb-10 text-sm leading-relaxed text-on-surface-variant">
             Set a duration for your {activeNoise} soundscape.
           </p>
         </div>
@@ -102,7 +121,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
           <div className="flex flex-col gap-3">
             <label
               htmlFor="duration"
-              className="text-[10px] font-bold tracking-[0.2em] uppercase"
+              className="text-xs font-bold tracking-[0.2em] uppercase"
               style={{ color: "var(--dynamic-primary)" }}
             >
               Duration (Minutes)
@@ -111,24 +130,44 @@ export const TimerModal: React.FC<TimerModalProps> = ({
               id="duration"
               ref={inputRef}
               type="number"
+              min="1"
+              max="720"
+              step="1"
               inputMode="numeric"
               pattern="[0-9]*"
               placeholder="e.g. 45"
               value={customValue}
-              onChange={(e) => setCustomValue(e.target.value)}
+              onChange={(e) => {
+                setCustomValue(e.target.value);
+                if (validationError) {
+                  setValidationError(null);
+                }
+              }}
               onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+              aria-invalid={validationError !== null}
+              aria-describedby={validationError ? "duration-error" : undefined}
               className="rounded-2xl border border-outline-variant/20 bg-surface-container-highest/50 px-6 py-4 text-lg font-medium transition-all outline-none focus:ring-2 focus:ring-inset"
               style={{
                 ["--tw-ring-color" as string]: "var(--dynamic-primary)",
-                borderColor: customValue ? "var(--dynamic-primary)" : undefined,
+                borderColor: validationError
+                  ? "var(--color-error)"
+                  : customValue
+                    ? "var(--dynamic-primary)"
+                    : undefined,
               }}
             />
+            {validationError && (
+              <p id="duration-error" role="alert" className="text-xs font-medium text-error">
+                {validationError}
+              </p>
+            )}
           </div>
 
           <button
             type="button"
             onClick={handleSubmit}
-            className="mb-6 w-full rounded-2xl py-5 font-bold transition-all active:scale-95 sm:mb-0"
+            disabled={!isValid && customValue.trim() === ""}
+            className="mb-6 w-full rounded-2xl py-5 font-bold transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:mb-0"
             style={{
               backgroundColor: "var(--dynamic-primary)",
               color: "var(--dynamic-text)",
