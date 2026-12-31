@@ -37,7 +37,7 @@ function renderKey(keyString: string) {
         return (
           <kbd
             key={i}
-            className="flex min-w-[1.6rem] items-center justify-center rounded-md border-b-2 border-white/10 bg-surface-container-highest/90 px-2 py-1 font-manrope text-[10px] font-extrabold tracking-tight shadow-[0_2px_0_0_rgba(0,0,0,0.2)] ring-1 ring-white/10 backdrop-blur-sm transition-all duration-300"
+            className="flex min-w-[1.6rem] items-center justify-center rounded-md border-b-2 border-outline-variant/20 bg-surface-container-highest/90 px-2 py-1 font-manrope text-[10px] font-extrabold tracking-tight shadow-[0_2px_0_0_rgba(0,0,0,0.2)] ring-1 ring-outline-variant/20 backdrop-blur-sm transition-all duration-300"
             style={{ color: "var(--dynamic-primary)" }}
           >
             {displayKey}
@@ -55,17 +55,20 @@ export function ShortcutTooltip({
   position = "top",
 }: ShortcutTooltipProps) {
   const positionClasses = {
-    top: "-top-11 left-1/2 -translate-x-1/2 group-hover:-translate-y-1",
-    bottom: "-bottom-11 left-1/2 -translate-x-1/2 group-hover:translate-y-1",
-    left: "top-1/2 -left-16 -translate-y-1/2 group-hover:-translate-x-1",
-    right: "top-1/2 -right-16 -translate-y-1/2 group-hover:translate-x-1",
+    top: "-top-11 left-1/2 -translate-x-1/2 group-hover:-translate-y-1 group-focus-within:-translate-y-1",
+    bottom:
+      "-bottom-11 left-1/2 -translate-x-1/2 group-hover:translate-y-1 group-focus-within:translate-y-1",
+    left: "top-1/2 -left-16 -translate-y-1/2 group-hover:-translate-x-1 group-focus-within:-translate-x-1",
+    right:
+      "top-1/2 -right-16 -translate-y-1/2 group-hover:translate-x-1 group-focus-within:translate-x-1",
   };
 
   return (
     <div className={`group relative inline-flex items-center justify-center ${className}`}>
       {children}
       <div
-        className={`pointer-events-none absolute z-[100] flex items-center justify-center px-2.5 py-1.5 whitespace-nowrap opacity-0 transition-all duration-500 ease-out group-hover:opacity-100 ${positionClasses[position]}`}
+        aria-hidden="true"
+        className={`pointer-events-none absolute z-[100] flex items-center justify-center px-2.5 py-1.5 whitespace-nowrap opacity-0 transition-all duration-500 ease-out group-focus-within:opacity-100 group-hover:opacity-100 ${positionClasses[position]}`}
       >
         {renderKey(shortcut)}
       </div>

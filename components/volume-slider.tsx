@@ -22,7 +22,7 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
           <button
             type="button"
             onClick={() => setVolume((v) => Math.max(0, v - 5))}
-            className="text-on-surface transition-colors"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-on-surface transition-colors hover:bg-on-surface/5 active:scale-90"
             aria-label="Decrease volume"
           >
             {volume === 0 ? (
@@ -32,7 +32,19 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
             )}
           </button>
 
-          <div className="relative h-1.5 flex-grow cursor-pointer overflow-hidden rounded-full bg-white/10">
+          <div
+            className="relative flex h-11 flex-grow cursor-pointer items-center rounded-full focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-offset-surface"
+            style={{ ["--tw-ring-color" as string]: "var(--dynamic-primary)" }}
+          >
+            <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-on-surface/15">
+              <div
+                className="absolute top-0 left-0 h-full transition-all duration-75"
+                style={{
+                  width: `${volume}%`,
+                  backgroundColor: "var(--dynamic-primary)",
+                }}
+              ></div>
+            </div>
             <input
               type="range"
               min="0"
@@ -42,22 +54,15 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
                 void haptic.trigger("selection");
                 setVolume(Number.parseInt(e.target.value, 10));
               }}
-              className="absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
+              className="absolute inset-0 z-10 h-full w-full cursor-pointer touch-none opacity-0"
               aria-label="Volume slider"
             />
-            <div
-              className="absolute top-0 left-0 h-full transition-all duration-75"
-              style={{
-                width: `${volume}%`,
-                backgroundColor: "var(--dynamic-primary)",
-              }}
-            ></div>
           </div>
 
           <button
             type="button"
             onClick={() => setVolume((v) => Math.min(100, v + 5))}
-            className="text-on-surface transition-colors"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-on-surface transition-colors hover:bg-on-surface/5 active:scale-90"
             aria-label="Increase volume"
           >
             <Volume2 className="h-4 w-4" />

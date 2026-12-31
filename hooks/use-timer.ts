@@ -6,6 +6,11 @@ export function useTimer(isMounted: boolean, isPlaying: boolean, onStop: () => v
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [activeTimer, setActiveTimer] = useState<string | null>(null);
   const endTimeRef = useRef<number | null>(null);
+  const timeLeftRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    timeLeftRef.current = timeLeft;
+  }, [timeLeft]);
 
   // Load from localStorage
   useEffect(() => {
@@ -76,7 +81,8 @@ export function useTimer(isMounted: boolean, isPlaying: boolean, onStop: () => v
       return;
     }
 
-    if (timeLeft !== null && timeLeft <= 0) {
+    const currentRemaining = timeLeftRef.current;
+    if (currentRemaining !== null && currentRemaining <= 0) {
       setTimeout(() => {
         onStop();
         clearTimer();
@@ -85,8 +91,8 @@ export function useTimer(isMounted: boolean, isPlaying: boolean, onStop: () => v
     }
 
     if (!isPlaying) {
-      if (timeLeft !== null) {
-        localStorage.setItem("ambia_timer_remaining", timeLeft.toString());
+      if (currentRemaining !== null) {
+        localStorage.setItem("ambia_timer_remaining", currentRemaining.toString());
       }
       localStorage.removeItem("ambia_timer_end");
       endTimeRef.current = null;
@@ -95,7 +101,9 @@ export function useTimer(isMounted: boolean, isPlaying: boolean, onStop: () => v
 
     if (!endTimeRef.current) {
       const saved = localStorage.getItem("ambia_timer_end");
-      endTimeRef.current = saved ? Number.parseInt(saved, 10) : Date.now() + (timeLeft || 0) * 1000;
+      endTimeRef.current = saved
+        ? Number.parseInt(saved, 10)
+        : Date.now() + (currentRemaining || 0) * 1000;
       localStorage.setItem("ambia_timer_end", endTimeRef.current.toString());
       localStorage.removeItem("ambia_timer_remaining");
     }
@@ -112,10 +120,10 @@ export function useTimer(isMounted: boolean, isPlaying: boolean, onStop: () => v
         onStop();
         clearTimer();
       }
-    }, 100);
+    }, 500);
 
     return () => clearInterval(timer);
-  }, [isPlaying, isMounted, onStop, isTimerInactive, timeLeft, clearTimer]);
+  }, [isPlaying, isMounted, onStop, isTimerInactive, clearTimer]);
 
   // Sync on visibility change
   useEffect(() => {
