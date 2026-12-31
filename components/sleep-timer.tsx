@@ -35,6 +35,7 @@ export function SleepTimer({
           <span
             className="min-w-[45px] font-mono text-sm font-bold tabular-nums transition-colors duration-500"
             style={{ color: "var(--dynamic-primary)" }}
+            aria-label={`Sleep timer remaining: ${formatTime(timeLeft)}`}
           >
             {formatTime(timeLeft)}
           </span>
@@ -46,18 +47,21 @@ export function SleepTimer({
             key={mins}
             type="button"
             onClick={() => handleTimerSelect(mins === activeTimer?.replace("M", "") ? null : mins)}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border text-[11px] font-bold tracking-tight transition-all active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border text-[10px] font-bold tracking-tight transition-all active:scale-95"
             style={{
               backgroundColor:
                 activeTimer === `${mins}M`
                   ? "var(--dynamic-container)"
                   : "var(--color-surface-variant)",
               borderColor:
-                activeTimer === `${mins}M` ? "transparent" : "var(--color-outline-variant)",
+                activeTimer === `${mins}M`
+                  ? "transparent"
+                  : "color-mix(in srgb, var(--color-outline-variant) 20%, transparent)",
               color:
                 activeTimer === `${mins}M` ? "var(--dynamic-primary)" : "var(--color-on-surface)",
             }}
             aria-label={`${mins} minute sleep timer`}
+            aria-pressed={activeTimer === `${mins}M`}
           >
             {mins}
           </button>
@@ -66,7 +70,7 @@ export function SleepTimer({
           <button
             type="button"
             onClick={() => setIsTimerModalOpen(true)}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-outline-variant bg-surface-variant text-on-surface transition-all hover:bg-surface-variant/80 hover:text-primary active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-outline-variant/20 bg-surface-variant text-on-surface transition-all hover:bg-surface-variant/80 hover:text-primary active:scale-95"
             style={{
               backgroundColor: isCustomTimerActive ? "var(--dynamic-container)" : undefined,
               color: isCustomTimerActive ? "var(--dynamic-primary)" : undefined,
@@ -80,7 +84,7 @@ export function SleepTimer({
           <button
             type="button"
             onClick={() => handleTimerSelect(null)}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-error/20 bg-error/10 text-[11px] font-bold text-error transition-all hover:bg-error/20 active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-error/20 bg-error/10 text-[10px] font-bold text-error transition-all hover:bg-error/20 active:scale-95"
             aria-label="Turn off timer"
           >
             OFF

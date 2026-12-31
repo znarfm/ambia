@@ -1,8 +1,13 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { nets, detectSingleFace, TinyFaceDetectorOptions } from "face-api.js";
-import type { FaceExpressions } from "face-api.js";
+import type { FaceExpressions, nets, detectSingleFace, TinyFaceDetectorOptions } from "face-api.js";
+
+interface FaceApiModule {
+  nets: typeof nets;
+  detectSingleFace: typeof detectSingleFace;
+  TinyFaceDetectorOptions: typeof TinyFaceDetectorOptions;
+}
 
 const EMOTIONS: ReadonlyArray<Exclude<Emotion, null>> = [
   "happy",
@@ -44,14 +49,17 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
   const [stream, setStream] = useState<MediaStream | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const intervalRef = useRef<number | null>(null);
+  const faceApiRef = useRef<FaceApiModule | null>(null);
 
   useEffect(() => {
     let isMounted = true;
 
     const loadModels = async () => {
       try {
-        await nets.tinyFaceDetector.loadFromUri("/models");
-        await nets.faceExpressionNet.loadFromUri("/models");
+        const faceApi = faceApiRef.current ?? (await import("face-api.js"));
+        faceApiRef.current = faceApi;
+        await faceApi.nets.tinyFaceDetector.loadFromUri("/models");
+        await faceApi.nets.faceExpressionNet.loadFromUri("/models");
         if (isMounted) {
           setIsModelLoaded(true);
         }
@@ -119,13 +127,13 @@ export function useEmotion(isEnabled: boolean, onError?: (err: string) => void) 
           void (async () => {
             try {
               const video = videoRef.current;
-              if (!video || cancelled) {
+              const faceApi = faceApiRef.current;
+              if (!video || !faceApi || cancelled) {
                 return;
               }
-              const detections = await detectSingleFace(
-                video,
-                new TinyFaceDetectorOptions(),
-              ).withFaceExpressions();
+              const detections = await faceApi
+                .detectSingleFace(video, new faceApi.TinyFaceDetectorOptions())
+                .withFaceExpressions();
 
               if (cancelled) {
                 return;

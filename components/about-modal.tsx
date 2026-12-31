@@ -30,18 +30,18 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
       }`}
     >
       <div
-        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-t-[2.5rem] border-t border-white/10 bg-surface-container-high p-8 text-on-surface shadow-2xl backdrop-blur-3xl transition-all duration-300 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
+        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-t-[2.5rem] border-t border-outline-variant/20 bg-surface-container-high p-8 text-on-surface shadow-2xl backdrop-blur-3xl transition-all duration-300 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
           isAnimate
             ? "translate-y-0 scale-100 opacity-100"
             : "translate-y-full opacity-0 sm:translate-y-8 sm:scale-95"
         }`}
       >
-        <div className="mx-auto mb-8 h-1.5 w-12 rounded-full bg-white/10 sm:hidden" />
+        <div className="mx-auto mb-8 h-1.5 w-12 rounded-full bg-on-surface/15 sm:hidden" />
 
         <button
           type="button"
           onClick={handleClose}
-          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-white/5 hover:text-on-surface active:scale-90"
+          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
           aria-label="Close modal"
         >
           <X className="h-5 w-5" />
@@ -66,13 +66,15 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-xs font-bold tracking-[0.2em] uppercase opacity-40">
+            <h3 className="text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase">
               Science & Research
             </h3>
             <p className="text-sm leading-relaxed text-on-surface-variant">
               Research shows that red (<span className="font-bold text-primary">Brown</span>ian) and{" "}
-              <span className="font-bold text-pink-600 dark:text-pink-400">pink</span> noise can
-              enhance productivity, executive function, and working memory. While{" "}
+              <span className="font-bold" style={{ color: "var(--noise-pink-text)" }}>
+                pink
+              </span>{" "}
+              noise can enhance productivity, executive function, and working memory. While{" "}
               <span className="font-bold">white</span> noise may improve focus for individuals with
               ADHD, scientific evidence regarding its effectiveness for sleep remains inconsistent
               across different populations. Ambia offers a customizable utility to mask distractions

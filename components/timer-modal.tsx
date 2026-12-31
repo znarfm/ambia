@@ -62,19 +62,19 @@ export const TimerModal: React.FC<TimerModalProps> = ({
       }`}
     >
       <div
-        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-sm overflow-y-auto rounded-t-[2.5rem] border-t border-white/10 bg-surface-container-high p-8 text-on-surface shadow-2xl backdrop-blur-3xl transition-all duration-300 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
+        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-sm overflow-y-auto rounded-t-[2.5rem] border-t border-outline-variant/20 bg-surface-container-high p-8 text-on-surface shadow-2xl backdrop-blur-3xl transition-all duration-300 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
           isAnimate
             ? "translate-y-0 scale-100 opacity-100"
             : "translate-y-full opacity-0 sm:translate-y-8 sm:scale-95"
         }`}
       >
         {/* Mobile Handle */}
-        <div className="mx-auto mb-8 h-1.5 w-12 rounded-full bg-white/10 sm:hidden" />
+        <div className="mx-auto mb-8 h-1.5 w-12 rounded-full bg-on-surface/15 sm:hidden" />
 
         <button
           type="button"
           onClick={handleClose}
-          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-white/5 hover:text-on-surface active:scale-90"
+          className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
           aria-label="Close modal"
         >
           <X className="h-5 w-5" />
@@ -102,7 +102,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
           <div className="flex flex-col gap-3">
             <label
               htmlFor="duration"
-              className="text-[10px] font-bold tracking-[0.2em] uppercase opacity-50"
+              className="text-[10px] font-bold tracking-[0.2em] uppercase"
               style={{ color: "var(--dynamic-primary)" }}
             >
               Duration (Minutes)
@@ -117,7 +117,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
               value={customValue}
               onChange={(e) => setCustomValue(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-              className="rounded-2xl border border-white/5 bg-surface-container-highest/50 px-6 py-4 text-lg font-medium transition-all outline-none focus:ring-2 focus:ring-inset"
+              className="rounded-2xl border border-outline-variant/20 bg-surface-container-highest/50 px-6 py-4 text-lg font-medium transition-all outline-none focus:ring-2 focus:ring-inset"
               style={{
                 ["--tw-ring-color" as string]: "var(--dynamic-primary)",
                 borderColor: customValue ? "var(--dynamic-primary)" : undefined,

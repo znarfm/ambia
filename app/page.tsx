@@ -32,9 +32,9 @@ const TimerModal = dynamic(
 );
 
 const AURA_COLORS = {
-  white: ["bg-white/20", "bg-sky-400/10", "bg-white/10"],
-  pink: ["bg-rose-400/30", "bg-rose-300/15", "bg-rose-500/15"],
-  brown: ["bg-orange-900/30", "bg-orange-950/20", "bg-amber-900/15"],
+  white: ["bg-white/20", "bg-sky-400/10"],
+  pink: ["bg-rose-400/30", "bg-rose-300/15"],
+  brown: ["bg-orange-900/30", "bg-orange-950/20"],
 };
 
 export default function Home() {
@@ -242,6 +242,7 @@ export default function Home() {
           overlayGradient="bg-gradient-to-b from-white/10 to-transparent"
           description="A static, pure wall of sound. Designed to mask sharp environmental interruptions and sharpen focus."
           auraColors={AURA_COLORS.white}
+          isActive={activeNoise === "white"}
         />
         <NoiseSection
           ref={(el) => {
@@ -253,6 +254,7 @@ export default function Home() {
           bgClass="bg-surface-container-low"
           description="Balanced and natural, mimicking the steady rhythm of rainfall or wind through heavy autumn leaves."
           auraColors={AURA_COLORS.pink}
+          isActive={activeNoise === "pink"}
         />
         <NoiseSection
           ref={(el) => {
@@ -264,6 +266,7 @@ export default function Home() {
           bgClass="bg-surface-container-lowest"
           description="A deep, powerful rumble. Mimics the roar of a distant ocean or the low hum of a cavernous space."
           auraColors={AURA_COLORS.brown}
+          isActive={activeNoise === "brown"}
         />
       </main>
 

@@ -57,7 +57,7 @@ export function Header({
       </button>
       <div className="flex items-center gap-2 md:gap-6">
         {isEmotionEnabled && stream && (
-          <div className="flex items-center gap-2 rounded-full border border-white/5 bg-surface-container-high/80 p-1 pr-3 shadow-lg backdrop-blur-xl md:gap-3">
+          <div className="flex items-center gap-2 rounded-full border border-outline-variant/15 bg-surface-container-high/80 p-1 pr-3 shadow-lg backdrop-blur-xl md:gap-3">
             <div className="relative h-8 w-8 overflow-hidden rounded-full bg-surface-container-highest">
               <video
                 ref={videoRef}
@@ -88,7 +88,7 @@ export function Header({
               void haptic.trigger("light");
               setIsAboutModalOpen(true);
             }}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-white/5 hover:text-on-surface active:scale-90"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
             aria-label="About"
           >
             <Info className="h-5 w-5" />
@@ -104,7 +104,7 @@ export function Header({
             className={`flex h-10 w-10 items-center justify-center rounded-full transition-all active:scale-90 ${
               isEmotionEnabled
                 ? ""
-                : "text-on-surface-variant hover:bg-white/5 hover:text-on-surface"
+                : "text-on-surface-variant hover:bg-on-surface/5 hover:text-on-surface"
             }`}
             style={
               isEmotionEnabled
@@ -124,7 +124,7 @@ export function Header({
               void haptic.trigger("light");
               setTheme(resolvedTheme === "dark" ? "light" : "dark");
             }}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-white/5 hover:text-on-surface active:scale-90"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-all hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
             aria-label="Toggle theme"
           >
             {!isMounted ? null : resolvedTheme === "dark" ? (

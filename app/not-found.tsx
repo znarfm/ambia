@@ -17,7 +17,7 @@ export default function NotFound() {
 
       <Link
         href="/"
-        className="flex items-center gap-2 rounded-xl bg-primary px-8 py-4 font-bold text-zinc-950 transition-transform active:scale-95"
+        className="flex items-center gap-2 rounded-xl bg-primary px-8 py-4 font-bold text-on-primary transition-transform active:scale-95"
       >
         <Home className="h-4 w-4" />
         Return Home
