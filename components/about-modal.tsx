@@ -10,27 +10,27 @@ interface AboutModalProps {
 }
 
 export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
-  const { shouldRender, isAnimate, handleClose } = useModal({ isOpen, onClose });
-
-  if (!isOpen && !shouldRender) {
-    return null;
-  }
+  const { dialogRef, isAnimate, handleClose } = useModal({ isOpen, onClose });
 
   return (
-    <div
-      className={`fixed inset-0 z-[100] flex flex-col justify-end overflow-x-hidden overflow-y-auto p-0 transition-all duration-500 sm:justify-center sm:p-6 ${isAnimate ? "visible" : "invisible"}`}
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="about-modal-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        handleClose();
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          handleClose();
+        }
+      }}
+      className={`m-0 h-dvh max-h-none w-full max-w-none flex-col justify-end overflow-x-hidden overflow-y-auto bg-transparent p-0 backdrop:bg-black/60 backdrop:backdrop-blur-md backdrop:transition-opacity backdrop:duration-300 open:flex sm:items-center sm:justify-center sm:p-6 ${
+        isAnimate ? "backdrop:opacity-100" : "backdrop:opacity-0"
+      }`}
     >
       <div
-        className={`fixed inset-0 bg-black/60 backdrop-blur-md transition-opacity duration-500 ${isAnimate ? "opacity-100" : "opacity-0"}`}
-        onClick={handleClose}
-        aria-hidden="true"
-      ></div>
-
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="about-modal-title"
-        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-t-[2.5rem] border-t border-white/10 bg-surface-container-high p-8 shadow-2xl backdrop-blur-3xl transition-all duration-500 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
+        className={`relative mx-auto max-h-[90dvh] w-[92%] max-w-lg overflow-y-auto rounded-t-[2.5rem] border-t border-white/10 bg-surface-container-high p-8 text-on-surface shadow-2xl backdrop-blur-3xl transition-all duration-300 ease-out sm:my-auto sm:rounded-3xl sm:border sm:p-10 ${
           isAnimate
             ? "translate-y-0 scale-100 opacity-100"
             : "translate-y-full opacity-0 sm:translate-y-8 sm:scale-95"
@@ -146,6 +146,6 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           </p>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };

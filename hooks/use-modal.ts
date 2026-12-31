@@ -8,7 +8,7 @@ interface UseModalProps {
 
 export function useModal({ isOpen, onClose }: UseModalProps) {
   const haptic = useWebHaptics();
-  const [shouldRender, setShouldRender] = useState(isOpen);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [isAnimate, setIsAnimate] = useState(false);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -20,8 +20,9 @@ export function useModal({ isOpen, onClose }: UseModalProps) {
     }
     closeTimerRef.current = setTimeout(() => {
       closeTimerRef.current = null;
+      dialogRef.current?.close();
       onClose();
-    }, 500);
+    }, 300);
   }, [onClose, haptic]);
 
   useEffect(() => {
@@ -33,37 +34,33 @@ export function useModal({ isOpen, onClose }: UseModalProps) {
   }, []);
 
   useEffect(() => {
-    if (isOpen) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setShouldRender(true);
-      const timer = setTimeout(() => setIsAnimate(true), 10);
-      return () => clearTimeout(timer);
-    } else {
-      // Defer to avoid cascading render error
-      const frame = requestAnimationFrame(() => setIsAnimate(false));
-      const timer = setTimeout(() => setShouldRender(false), 500);
-      return () => {
-        cancelAnimationFrame(frame);
-        clearTimeout(timer);
-      };
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (!isOpen) {
+    const dialog = dialogRef.current;
+    if (!dialog) {
       return;
     }
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        handleClose();
+
+    if (isOpen) {
+      if (!dialog.open) {
+        dialog.showModal();
       }
+      const frame = requestAnimationFrame(() => setIsAnimate(true));
+      return () => cancelAnimationFrame(frame);
+    }
+
+    const frame = requestAnimationFrame(() => setIsAnimate(false));
+    const timer = setTimeout(() => {
+      if (dialog.open) {
+        dialog.close();
+      }
+    }, 300);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
     };
-    window.addEventListener("keydown", handleEsc);
-    return () => window.removeEventListener("keydown", handleEsc);
-  }, [isOpen, handleClose]);
+  }, [isOpen]);
 
   return {
-    shouldRender,
+    dialogRef,
     isAnimate,
     handleClose,
   };
