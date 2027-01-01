@@ -292,47 +292,48 @@ export default function Home() {
         {isMounted ? `${activeNoise} noise active` : ""}
       </div>
 
-      <NavDots activeNoise={activeNoise} scrollToSection={scrollToSection} />
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <NavDots activeNoise={activeNoise} scrollToSection={scrollToSection} />
 
-      <main className="snap-container flex-grow overflow-y-auto">
-        <NoiseSection
-          ref={(el) => {
-            sectionsRef.current[0] = el;
-          }}
-          id="white"
-          title="WHITE"
-          level="High"
-          bgClass="bg-surface"
-          overlayGradient="bg-gradient-to-b from-white/10 to-transparent"
-          description="A static, pure wall of sound. Designed to mask sharp environmental interruptions and sharpen focus."
-          auraColors={AURA_COLORS.white}
-          isActive={activeNoise === "white"}
-        />
-        <NoiseSection
-          ref={(el) => {
-            sectionsRef.current[1] = el;
-          }}
-          id="pink"
-          title="PINK"
-          level="Mid"
-          bgClass="bg-surface-container-low"
-          description="Balanced and natural, mimicking the steady rhythm of rainfall or wind through heavy autumn leaves."
-          auraColors={AURA_COLORS.pink}
-          isActive={activeNoise === "pink"}
-        />
-        <NoiseSection
-          ref={(el) => {
-            sectionsRef.current[2] = el;
-          }}
-          id="brown"
-          title="BROWN"
-          level="Deep"
-          bgClass="bg-surface-container-lowest"
-          description="A deep, powerful rumble. Mimics the roar of a distant ocean or the low hum of a cavernous space."
-          auraColors={AURA_COLORS.brown}
-          isActive={activeNoise === "brown"}
-        />
-      </main>
+        <main className="snap-container h-full flex-grow overflow-y-auto">
+          <NoiseSection
+            ref={(el) => {
+              sectionsRef.current[0] = el;
+            }}
+            id="white"
+            title="WHITE"
+            level="High"
+            bgClass="bg-surface"
+            description="A static, pure wall of sound. Designed to mask sharp environmental interruptions and sharpen focus."
+            auraColors={AURA_COLORS.white}
+            isActive={activeNoise === "white"}
+          />
+          <NoiseSection
+            ref={(el) => {
+              sectionsRef.current[1] = el;
+            }}
+            id="pink"
+            title="PINK"
+            level="Mid"
+            bgClass="bg-surface-container-low"
+            description="Balanced and natural, mimicking the steady rhythm of rainfall or wind through heavy autumn leaves."
+            auraColors={AURA_COLORS.pink}
+            isActive={activeNoise === "pink"}
+          />
+          <NoiseSection
+            ref={(el) => {
+              sectionsRef.current[2] = el;
+            }}
+            id="brown"
+            title="BROWN"
+            level="Deep"
+            bgClass="bg-surface-container-lowest"
+            description="A deep, powerful rumble. Mimics the roar of a distant ocean or the low hum of a cavernous space."
+            auraColors={AURA_COLORS.brown}
+            isActive={activeNoise === "brown"}
+          />
+        </main>
+      </div>
 
       <Footer
         isPlaying={isPlaying}
