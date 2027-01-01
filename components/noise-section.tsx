@@ -64,9 +64,9 @@ export const NoiseSection = React.memo(function NoiseSection({
         <div className={`absolute inset-0 ${overlayGradient}`}></div>
       </div>
 
-      <div className="relative z-10 px-6 text-center">
+      <div className="relative z-10 px-12 text-center sm:px-14 md:px-6">
         <h2
-          className="text-[5rem] leading-none font-extrabold tracking-tighter md:text-[8rem]"
+          className="text-[clamp(3.25rem,17vw,5rem)] leading-none font-extrabold tracking-tighter md:text-[8rem]"
           style={{
             color: "var(--dynamic-primary)",
           }}

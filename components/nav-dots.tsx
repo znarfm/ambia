@@ -12,7 +12,7 @@ export function NavDots({ activeNoise, scrollToSection }: NavDotsProps) {
   return (
     <nav
       aria-label="Soundscapes"
-      className="fixed top-1/2 right-2 z-40 flex -translate-y-1/2 flex-col items-center justify-center gap-1 md:right-10 md:gap-2"
+      className="absolute top-1/2 right-1 z-40 flex -translate-y-1/2 flex-col items-center justify-center gap-1 md:right-10 md:gap-2"
     >
       {NOISE_TYPES.map((type, idx) => (
         <button
