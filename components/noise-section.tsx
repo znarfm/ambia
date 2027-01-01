@@ -16,16 +16,26 @@ interface NoiseSectionProps {
 const BackgroundAura = React.memo<{ colors: Array<string>; isActive: boolean }>(
   ({ colors, isActive }) => {
     const playState = isActive ? "running" : "paused";
+    const first = colors[0] ?? "rgba(255,255,255,0.08)";
+    const second = colors[1] ?? first;
     return (
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-20 saturate-150 select-none dark:opacity-40">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-40 select-none dark:opacity-60">
         <div className="absolute inset-0 transform-gpu [backface-visibility:hidden]">
           <div
-            className={`absolute -top-[10%] -left-[10%] h-[80%] w-[80%] transform-gpu animate-float-slow rounded-full blur-[30px] md:blur-[50px] ${colors[0]}`}
-            style={{ animationDelay: "0s", animationPlayState: playState }}
+            className="absolute -top-[18%] -left-[18%] h-[95%] w-[95%] transform-gpu animate-float-slow rounded-full"
+            style={{
+              background: `radial-gradient(circle, ${first} 0%, transparent 68%)`,
+              animationDelay: "0s",
+              animationPlayState: playState,
+            }}
           ></div>
           <div
-            className={`absolute -right-[10%] -bottom-[10%] h-[70%] w-[70%] transform-gpu animate-float-slow rounded-full blur-[25px] md:blur-[45px] ${colors[1] || colors[0]}`}
-            style={{ animationDelay: "-5s", animationPlayState: playState }}
+            className="absolute -right-[18%] -bottom-[18%] h-[85%] w-[85%] transform-gpu animate-float-slow rounded-full"
+            style={{
+              background: `radial-gradient(circle, ${second} 0%, transparent 68%)`,
+              animationDelay: "-5s",
+              animationPlayState: playState,
+            }}
           ></div>
         </div>
       </div>
@@ -42,7 +52,7 @@ export const NoiseSection = React.memo(function NoiseSection({
   bgClass,
   decorative,
   overlayGradient = "",
-  auraColors = ["bg-white/5", "bg-white/5"],
+  auraColors = ["rgba(255, 255, 255, 0.08)", "rgba(255, 255, 255, 0.08)"],
   isActive = true,
   ref,
 }: NoiseSectionProps) {

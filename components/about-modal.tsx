@@ -9,6 +9,8 @@ interface AboutModalProps {
   onClose: () => void;
   isEmotionEnabled: boolean;
   onToggleEmotion: () => void;
+  isShortcutsEnabled: boolean;
+  onToggleShortcuts: () => void;
   isLoadingModels?: boolean;
   emotionError?: string | null;
 }
@@ -18,6 +20,8 @@ export const AboutModal: React.FC<AboutModalProps> = ({
   onClose,
   isEmotionEnabled,
   onToggleEmotion,
+  isShortcutsEnabled,
+  onToggleShortcuts,
   isLoadingModels = false,
   emotionError = null,
 }) => {
@@ -146,16 +150,19 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                   onClick={onToggleEmotion}
                   aria-pressed={isEmotionEnabled}
                   aria-label="Toggle Mood Sync"
-                  className="min-h-11 shrink-0 rounded-full border px-5 py-2 text-xs font-bold transition-[color,background-color,border-color,transform] duration-150 active:scale-95"
-                  style={{
-                    backgroundColor: isEmotionEnabled
-                      ? "var(--dynamic-container)"
-                      : "var(--color-surface-variant)",
-                    borderColor: isEmotionEnabled
-                      ? "transparent"
-                      : "color-mix(in srgb, var(--color-outline-variant) 20%, transparent)",
-                    color: isEmotionEnabled ? "var(--dynamic-primary)" : "var(--color-on-surface)",
-                  }}
+                  className={`min-h-11 shrink-0 rounded-full border px-5 py-2 text-xs font-bold transition-[color,background-color,border-color,transform] duration-150 active:scale-95 ${
+                    isEmotionEnabled
+                      ? "border-transparent"
+                      : "border-outline-variant/20 bg-surface-variant text-on-surface"
+                  }`}
+                  style={
+                    isEmotionEnabled
+                      ? {
+                          backgroundColor: "var(--dynamic-container)",
+                          color: "var(--dynamic-primary)",
+                        }
+                      : undefined
+                  }
                 >
                   {isEmotionEnabled ? (isLoadingModels ? "Loading…" : "On") : "Enable"}
                 </button>
@@ -168,9 +175,32 @@ export const AboutModal: React.FC<AboutModalProps> = ({
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase">
-                Keyboard Shortcuts
-              </h3>
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase">
+                  Keyboard Shortcuts
+                </h3>
+                <button
+                  type="button"
+                  onClick={onToggleShortcuts}
+                  aria-pressed={isShortcutsEnabled}
+                  aria-label="Toggle single-key shortcuts"
+                  className={`min-h-11 shrink-0 rounded-full border px-4 py-1 text-xs font-bold transition-[color,background-color,border-color,transform] duration-150 active:scale-95 ${
+                    isShortcutsEnabled
+                      ? "border-transparent"
+                      : "border-outline-variant/20 bg-surface-variant text-on-surface-variant"
+                  }`}
+                  style={
+                    isShortcutsEnabled
+                      ? {
+                          backgroundColor: "var(--dynamic-container)",
+                          color: "var(--dynamic-primary)",
+                        }
+                      : undefined
+                  }
+                >
+                  {isShortcutsEnabled ? "Single-key: On" : "Single-key: Off"}
+                </button>
+              </div>
               <div className="grid grid-cols-2 gap-2 text-xs text-on-surface-variant">
                 {[
                   ["SPACE", "Play / pause"],
@@ -197,7 +227,6 @@ export const AboutModal: React.FC<AboutModalProps> = ({
               className="text-xs font-bold tracking-[0.3em] uppercase transition-colors duration-500"
               style={{
                 color: "var(--dynamic-primary)",
-                opacity: 0.9,
                 textShadow: "0 0 12px var(--dynamic-glow)",
               }}
             >

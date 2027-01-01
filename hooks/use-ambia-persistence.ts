@@ -10,6 +10,8 @@ interface PersistenceProps {
   setVolume: Dispatch<SetStateAction<number>>;
   activeNoise: NoiseType;
   setActiveNoise: Dispatch<SetStateAction<NoiseType>>;
+  shortcutsEnabled: boolean;
+  setShortcutsEnabled: Dispatch<SetStateAction<boolean>>;
   setAudioVolume: (volume: number) => void;
   isMounted: boolean;
   setIsMounted: Dispatch<SetStateAction<boolean>>;
@@ -21,6 +23,8 @@ export function useAmbiaPersistence({
   setVolume,
   activeNoise,
   setActiveNoise,
+  shortcutsEnabled,
+  setShortcutsEnabled,
   setAudioVolume,
   isMounted,
   setIsMounted,
@@ -30,9 +34,13 @@ export function useAmbiaPersistence({
   useEffect(() => {
     const savedVolume = localStorage.getItem("ambia_volume");
     const savedNoise = localStorage.getItem("ambia_noise");
+    const savedShortcuts = localStorage.getItem("ambia_shortcuts_enabled");
     let scrollTimer: ReturnType<typeof setTimeout> | undefined;
 
     setIsMounted(true);
+    if (savedShortcuts === "false") {
+      setShortcutsEnabled(false);
+    }
     if (savedVolume) {
       const parsedVolume = Number.parseInt(savedVolume, 10);
       if (!Number.isNaN(parsedVolume)) {
@@ -57,7 +65,7 @@ export function useAmbiaPersistence({
         clearTimeout(scrollTimer);
       }
     };
-  }, [setVolume, setActiveNoise, setIsMounted, sectionsRef]);
+  }, [setVolume, setActiveNoise, setShortcutsEnabled, setIsMounted, sectionsRef]);
 
   // Save persistence
   useEffect(() => {
@@ -66,6 +74,7 @@ export function useAmbiaPersistence({
     }
     localStorage.setItem("ambia_volume", volume.toString());
     localStorage.setItem("ambia_noise", activeNoise);
+    localStorage.setItem("ambia_shortcuts_enabled", shortcutsEnabled.toString());
     setAudioVolume(volume);
-  }, [volume, activeNoise, isMounted, setAudioVolume]);
+  }, [volume, activeNoise, shortcutsEnabled, isMounted, setAudioVolume]);
 }

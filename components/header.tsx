@@ -51,23 +51,23 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-50 flex flex-shrink-0 flex-wrap items-center justify-between gap-y-2 border-b border-outline-variant/10 bg-surface/80 px-4 py-4 backdrop-blur-md transition-colors duration-500 sm:flex-nowrap sm:px-8 sm:py-5">
-      <button
-        type="button"
-        onClick={() => {
-          void haptic.trigger("medium");
-          setIsAboutModalOpen(true);
-        }}
-        className="group flex items-center gap-3"
-        aria-label="Ambia - About"
-      >
-        <Waves
-          className="h-7 w-7 text-primary transition-colors duration-500"
-          style={{ color: "var(--dynamic-primary)" }}
-        />
-        <h1 className="font-manrope text-xs font-bold tracking-[0.3em] text-on-surface uppercase opacity-80 transition-opacity group-hover:opacity-100">
-          AMBIA
-        </h1>
-      </button>
+      <h1 className="m-0 font-manrope text-xs font-bold tracking-[0.3em] text-on-surface uppercase">
+        <button
+          type="button"
+          onClick={() => {
+            void haptic.trigger("medium");
+            setIsAboutModalOpen(true);
+          }}
+          className="group flex items-center gap-3"
+          aria-label="Ambia - About"
+        >
+          <Waves
+            className="h-7 w-7 text-primary transition-colors duration-500"
+            style={{ color: "var(--dynamic-primary)" }}
+          />
+          <span className="opacity-80 transition-opacity group-hover:opacity-100">AMBIA</span>
+        </button>
+      </h1>
 
       {hasStatusPills && (
         <div className="order-3 flex w-full flex-wrap items-center justify-end gap-2 sm:order-none sm:ml-auto sm:w-auto sm:flex-nowrap sm:pr-2 md:gap-3 md:pr-4">

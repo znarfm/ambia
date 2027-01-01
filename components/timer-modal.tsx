@@ -163,12 +163,11 @@ export const TimerModal: React.FC<TimerModalProps> = ({
               type="button"
               onClick={handleSubmit}
               disabled={!isValid && customValue.trim() === ""}
-              className="mb-6 w-full rounded-2xl py-5 font-bold transition-[transform,opacity] duration-150 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:mb-0"
+              className="mb-6 w-full rounded-2xl pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] font-bold transition-[transform,opacity] duration-150 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:mb-0 sm:py-5"
               style={{
                 backgroundColor: "var(--dynamic-primary)",
                 color: "var(--dynamic-text)",
                 boxShadow: "0 10px 20px -5px var(--dynamic-glow)",
-                paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))",
               }}
             >
               Set Timer

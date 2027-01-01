@@ -13,6 +13,7 @@ interface ShortcutOptions {
   onOpenAbout: () => void;
   onToggleEmotion?: () => void;
   isDisabled?: boolean;
+  isSingleKeyDisabled?: boolean;
 }
 
 export function useKeyboardShortcuts({
@@ -26,6 +27,7 @@ export function useKeyboardShortcuts({
   onOpenAbout,
   onToggleEmotion,
   isDisabled = false,
+  isSingleKeyDisabled = false,
 }: ShortcutOptions) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -78,15 +80,27 @@ export function useKeyboardShortcuts({
           onVolUp();
           break;
         case "m":
+          if (isSingleKeyDisabled) {
+            return;
+          }
           onToggleTheme();
           break;
         case "t":
+          if (isSingleKeyDisabled) {
+            return;
+          }
           onOpenTimer();
           break;
         case "a":
+          if (isSingleKeyDisabled) {
+            return;
+          }
           onOpenAbout();
           break;
         case "e":
+          if (isSingleKeyDisabled) {
+            return;
+          }
           if (onToggleEmotion) {
             onToggleEmotion();
           }
@@ -107,5 +121,6 @@ export function useKeyboardShortcuts({
     onOpenAbout,
     onToggleEmotion,
     isDisabled,
+    isSingleKeyDisabled,
   ]);
 }

@@ -32,9 +32,9 @@ const TimerModal = dynamic(
 );
 
 const AURA_COLORS = {
-  white: ["bg-white/20", "bg-sky-400/10"],
-  pink: ["bg-rose-400/30", "bg-rose-300/15"],
-  brown: ["bg-orange-900/30", "bg-orange-950/20"],
+  white: ["rgba(255, 255, 255, 0.22)", "rgba(56, 189, 248, 0.14)"],
+  pink: ["rgba(251, 113, 133, 0.34)", "rgba(253, 164, 175, 0.2)"],
+  brown: ["rgba(124, 45, 18, 0.36)", "rgba(67, 20, 7, 0.26)"],
 };
 
 export default function Home() {
@@ -45,6 +45,7 @@ export default function Home() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(65);
   const [activeNoise, setActiveNoise] = useState<NoiseType>("white");
+  const [shortcutsEnabled, setShortcutsEnabled] = useState(true);
   const [isEmotionEnabled, setIsEmotionEnabled] = useState(false);
   const [emotionError, setEmotionError] = useState<string | null>(null);
   const [playbackError, setPlaybackError] = useState<string | null>(null);
@@ -98,6 +99,8 @@ export default function Home() {
     setVolume,
     activeNoise,
     setActiveNoise,
+    shortcutsEnabled,
+    setShortcutsEnabled,
     setAudioVolume,
     isMounted,
     setIsMounted,
@@ -149,6 +152,10 @@ export default function Home() {
   const toggleEmotion = useCallback(() => {
     setEmotionError(null);
     setIsEmotionEnabled((prev) => !prev);
+  }, []);
+
+  const toggleShortcuts = useCallback(() => {
+    setShortcutsEnabled((prev) => !prev);
   }, []);
 
   useEmotionNoise({
@@ -228,6 +235,7 @@ export default function Home() {
     onOpenAbout: openAbout,
     onToggleEmotion: toggleEmotion,
     isDisabled: isTimerModalOpen || isAboutModalOpen,
+    isSingleKeyDisabled: !shortcutsEnabled,
   });
 
   const throttledVolumeWheel = useMemo(
@@ -353,6 +361,8 @@ export default function Home() {
         onClose={() => setIsAboutModalOpen(false)}
         isEmotionEnabled={isEmotionEnabled}
         onToggleEmotion={toggleEmotion}
+        isShortcutsEnabled={shortcutsEnabled}
+        onToggleShortcuts={toggleShortcuts}
         isLoadingModels={isLoadingModels}
         emotionError={emotionError}
       />

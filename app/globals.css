@@ -229,22 +229,26 @@
   .noise-pink {
     --dynamic-primary: var(--noise-pink-accent);
     --dynamic-container: rgba(201, 24, 88, 0.1);
+    --dynamic-glow: rgba(201, 24, 88, 0.25);
     --primary: var(--dynamic-primary);
   }
   .dark .noise-pink {
     --dynamic-primary: var(--noise-pink-accent);
     --dynamic-container: rgba(255, 178, 187, 0.2);
+    --dynamic-glow: rgba(255, 178, 187, 0.35);
     --primary: var(--dynamic-primary);
   }
 
   .noise-brown {
     --dynamic-primary: var(--noise-brown-accent);
     --dynamic-container: rgba(116, 91, 48, 0.1);
+    --dynamic-glow: rgba(116, 91, 48, 0.25);
     --primary: var(--dynamic-primary);
   }
   .dark .noise-brown {
     --dynamic-primary: var(--noise-brown-accent);
     --dynamic-container: rgba(227, 194, 142, 0.2);
+    --dynamic-glow: rgba(227, 194, 142, 0.35);
     --primary: var(--dynamic-primary);
   }
 
