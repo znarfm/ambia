@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T07:28:00.000Z",
+  "generatedAt": "2027-01-01T05:02:00.000Z",
   "title": "Design System: Ambia (The Sensory Sanctuary)",
   "extensions": {
     "colorMeta": {
@@ -161,12 +161,12 @@
       {
         "name": "float-slow",
         "value": "15s ease-in-out infinite",
-        "purpose": "Slow organic drift for BackgroundAura blurred circles."
+        "purpose": "Slow organic transform-only drift for BackgroundAura radial gradients."
       },
       {
-        "name": "pulse-slow",
-        "value": "12s ease-in-out infinite",
-        "purpose": "Gentle breathing opacity/scale cycle."
+        "name": "play-breath",
+        "value": "4s ease-in-out infinite",
+        "purpose": "Subtle pulsing halo behind active play button."
       },
       {
         "name": "theme-transition",
@@ -174,9 +174,14 @@
         "purpose": "Smooth color/surface shifts across light/dark and noise sections."
       },
       {
-        "name": "modal-transition",
-        "value": "500ms ease-out",
-        "purpose": "Unhurried scale and vertical reveal for modals and tooltips."
+        "name": "dialog-enter",
+        "value": "380ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Unified entrance curve for dialog panel and synced backdrop blur fade."
+      },
+      {
+        "name": "dialog-exit",
+        "value": "200ms cubic-bezier(0.4, 0, 1, 1)",
+        "purpose": "Faster decisive dismissal for dialog panel and backdrop."
       }
     ],
     "breakpoints": [
@@ -242,7 +247,7 @@
       "Full-viewport vertical scroll-snap canvases for White, Pink, and Brown soundscapes.",
       "Dynamic CSS custom properties (--dynamic-primary, --dynamic-container, --dynamic-glow, --dynamic-text) that re-theme controls and auras per active noise.",
       "Translucent frosted chrome (80% surface + backdrop blur) with barely-there ghost borders.",
-      "Slow, atmospheric transitions (500ms–700ms) and infinite breathing aura animations (12s–15s), paused automatically on off-screen canvases and under prefers-reduced-motion: reduce.",
+      "Slow, atmospheric transitions (500ms–700ms) for theme/section shifts, crisp unified dialog transitions (380ms enter / 200ms exit with backdrop-filter fade), and infinite radial-gradient breathing auras (15s), paused automatically on off-screen canvases and under prefers-reduced-motion: reduce.",
       "Light and dark mode parity with warm charcoal dark surfaces and soft off-white light surfaces."
     ],
     "rules": [
@@ -253,7 +258,7 @@
       },
       {
         "name": "The Dynamic Atmosphere Rule",
-        "body": "Interactive highlights, focus rings, keycap text, and primary play controls must consume --dynamic-primary, --dynamic-container, and --dynamic-glow rather than hardcoded accent colors so every noise section feels cohesive.",
+        "body": "Interactive highlights, focus rings, keycap text, and primary play controls must consume --dynamic-primary, --dynamic-container, and --dynamic-glow rather than hardcoded accent colors so every noise section feels cohesive. --dynamic-glow tints per section for Pink (rgba(201, 24, 88, 0.25) light / rgba(255, 178, 187, 0.35) dark) and Brown (rgba(116, 91, 48, 0.25) light / rgba(227, 194, 142, 0.35) dark).",
         "section": "colors"
       },
       {
@@ -281,6 +286,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "76a87d6f23ae0a3cac152b7d222175ab5dada2419ea65830e8842be68eb80845"
+    "digest": "b2e7c05a127a6a0f31cdaed8eeb8df100f23aa8c90a847888eb2296f932d505f"
   }
 }

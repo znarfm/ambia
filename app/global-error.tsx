@@ -41,7 +41,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-          <h2 style={{ margin: 0, fontSize: "1.5rem", fontWeight: 700 }}>Something went wrong</h2>
+          <h2 style={{ margin: 0, fontSize: "1.875rem", fontWeight: 700 }}>Something went wrong</h2>
           <p
             style={{
               margin: 0,

@@ -152,7 +152,7 @@ Instead of card grids or divider lines, Ambia separates surfaces through subtle 
 - Full-viewport vertical scroll-snap canvases for White, Pink, and Brown soundscapes.
 - Dynamic CSS custom properties (`--dynamic-primary`, `--dynamic-container`, `--dynamic-glow`, `--dynamic-text`) that re-theme controls and auras per active noise.
 - Translucent frosted chrome (80% surface + backdrop blur) with barely-there ghost borders.
-- Slow, atmospheric transitions (500ms–700ms) and infinite breathing aura animations (12s–15s), paused automatically on off-screen canvases and under `prefers-reduced-motion: reduce`.
+- **Slow, atmospheric transitions** (500ms–700ms) for theme/section shifts, crisp unified dialog transitions (380ms enter / 200ms exit with `backdrop-filter` fade), and infinite radial-gradient breathing auras (15s), paused automatically on off-screen canvases and under `prefers-reduced-motion: reduce`.
 - Light and dark mode parity with warm charcoal dark surfaces and soft off-white light surfaces.
 
 ## Colors
@@ -187,16 +187,16 @@ An atmospheric tonal system pairing warm neutral paper-like surfaces with dynami
 
 **The No-Line Rule.** Never divide major sections with 1px opaque borders; separate White, Pink, and Brown canvases purely through tonal background shifts (`bg-surface`, `bg-surface-container-low`, `bg-surface-container-lowest`).
 
-**The Dynamic Atmosphere Rule.** Interactive highlights, focus rings, keycap text, and primary play controls must consume `--dynamic-primary`, `--dynamic-container`, and `--dynamic-glow` rather than hardcoded accent colors so every noise section feels cohesive.
+**The Dynamic Atmosphere Rule.** Interactive highlights, focus rings, keycap text, and primary play controls must consume `--dynamic-primary`, `--dynamic-container`, and `--dynamic-glow` rather than hardcoded accent colors so every noise section feels cohesive. `--dynamic-glow` tints per section for Pink (`rgba(201, 24, 88, 0.25)` light / `rgba(255, 178, 187, 0.35)` dark) and Brown (`rgba(116, 91, 48, 0.25)` light / `rgba(227, 194, 142, 0.35)` dark).
 
 ## Typography
 
-**Display / Body / Label Fonts:** **Manrope** (weights 200–800, loaded via `next/font/google`) for all UI copy, paired with **system monospace** (`tabular-nums`) solely for the active sleep timer readout.
+**Display / Body / Label Fonts:** **Manrope** (weights 300–800, loaded via `next/font/google`) for all UI copy, paired with **system monospace** (`tabular-nums`) solely for the active sleep timer readout.
 
 ### Hierarchy
 
 - **Display (Desktop / Mobile)** (800 weight, 8rem / 5rem, line-height 1, tracking `-0.05em`): Soundscape hero titles (`WHITE`, `PINK`, `BROWN`).
-- **Title** (700 weight, 1.5rem–1.875rem, line-height 1.2, tracking `-0.025em`): Modal headings (`About Ambia`, `Custom Timer`) and error titles (including `app/global-error.tsx` standalone no-Tailwind `1.5rem` fallback).
+- **Title** (700 weight, 1.875rem, line-height 1.2, tracking `-0.025em`): Modal headings (`About Ambia`, `Custom Timer`) and root error title (`app/global-error.tsx`).
 - **Body** (300 weight, 1.125rem, line-height 1.625, max-width 28rem): Soundscape descriptions with generous reading measure.
 - **Body Small** (400 weight, 0.875rem, line-height 1.6): Modal research explanations and helper text.
 - **Label** (700 weight, 0.625rem, all-caps, tracking `0.3em`): Frequency metadata, brand wordmark (`AMBIA`), modal section headers, and shortcut keycaps.
@@ -206,17 +206,17 @@ An atmospheric tonal system pairing warm neutral paper-like surfaces with dynami
 
 Ambia is locked to a full-height flex column (`h-dvh overflow-hidden`) containing three vertical regions:
 
-- **Sticky Header**: `px-4 py-4 sm:px-8 sm:py-5`, housing brand button on the left and `Info` and `Theme` 44px icon buttons on the right; optional Mood Sync status/error pills wrap into a clean sub-row on `< sm`.
+- **Sticky Header**: `px-4 py-4 sm:px-8 sm:py-5`, housing the `<h1>` brand button on the left and `Info` and `Theme` 44px icon buttons on the right; optional Mood Sync status/error pills wrap into a clean sub-row on `< sm`.
 - **Snap Main Canvas**: Full-height vertical scroll-snap container (`snap-y snap-mandatory`) with hidden scrollbars; each `NoiseSection` centers its content with `px-6`.
 - **Sticky Footer Control Bar**: `max-w-screen-2xl`, `px-4 py-6 sm:px-8 md:py-8`, with `safe-area-inset-bottom` padding. Uses a 3-column asymmetric desktop grid (sleep timer left, primary playback center, volume slider right) that reorders on mobile (playback first, volume second, timer third).
-- **Navigation Dots**: Centered horizontal 3-dot row below the header on mobile (`top-[5.5rem] left-1/2 -translate-x-1/2`), switching to a fixed right-edge vertical stack on desktop (`md:top-1/2 md:right-10 md:flex-col`).
+- **Navigation Dots**: In-flow horizontal centered 3-dot row between header and main on mobile (`bg-surface py-1`, never overlapping wrapped status pills), switching to a fixed right-edge vertical stack on desktop (`md:fixed md:top-1/2 md:right-10 md:-translate-y-1/2 md:flex-col md:bg-transparent`).
 
 ## Elevation & Depth
 
 Ambia relies on tonal layering, translucent glass blur, and soft dynamic glows rather than heavy drop shadows.
 
 - **Chrome Layering**: Sticky header uses `bg-surface/80` with `backdrop-blur-md`; sticky footer uses `bg-surface/80` with `backdrop-blur-lg`; modals sit over `bg-black/60 backdrop-blur-md` with `bg-surface-container-high backdrop-blur-3xl`.
-- **Ambient Glows**: Background `BackgroundAura` uses large blurred circles (`blur-[30px]` mobile / `blur-[50px]` desktop) animated with `float-slow` (15s) and `pulse-slow` (12s) at 20% light / 40% dark opacity (no redundant double-scale wrapper). Off-screen sections pause animation via `animation-play-state: paused`, and `@media (prefers-reduced-motion: reduce)` halts ambient motion, switches scroll snapping to `auto`, and makes programmatic `scrollIntoView` respect `auto`.
+- **Ambient Glows**: Background `BackgroundAura` uses soft multi-stop CSS radial gradients (`transparent 68%`) animated purely via transform (`float-slow`, 15s) at 40% light / 60% dark opacity—no animated CSS `blur()` filters. Off-screen sections pause animation via `animation-play-state: paused`, and `@media (prefers-reduced-motion: reduce)` halts ambient motion, switches scroll snapping to `auto`, and makes programmatic `scrollIntoView` respect `auto`.
 - **Play Button Lift**: `0 20px 25px -5px var(--dynamic-glow)` gives the circular play control a colored diffused halo.
 - **Keycap Bevel**: Tooltip `<kbd>` elements use a tactile `border-b-2 border-outline-variant/20` with `0 2px 0 0 rgba(0,0,0,0.2)` and `ring-1 ring-outline-variant/20` to resemble physical keycaps.
 
@@ -241,7 +241,7 @@ Ambia relies on tonal layering, translucent glass blur, and soft dynamic glows r
 - **Mood Sync Pill & Opt-In Card (`Header`, `AboutModal`)**: Experimental opt-in lives inside `AboutModal` with explicit on-device privacy reassurance, a `min-h-11` toggle, and resets off on reload. While active, `Header` displays a rounded-full preview/loading/error pill (`surface-container-high/80`, `backdrop-blur-xl`, `border-outline-variant/15`) with a mirrored 32px circular `<video>` preview (`aria-hidden="true"`) shared with `useEmotion` to avoid duplicate decoding. Error dismiss buttons use 28×28px (`h-7 w-7`) targets.
 - **Soundscape Canvas (`NoiseSection`)**: Full-viewport centered stack with `BackgroundAura` (paused when inactive), display title (`WHITE`/`PINK`/`BROWN`), relaxed description (`max-w-md`), and trailing muted `Frequency Level: {level}` line (`text-xs`, no kicker above heading). Active noise switches are announced via a visually hidden `aria-live="polite"` region.
 - **Navigation Dots (`NavDots`)**: Horizontal centered row below header on mobile, vertical right-edge stack on `md:+`, with 44×44px (`h-11 w-11`) hit targets, `aria-current="true"` on the active section, and desktop-only `pointer-events-none` labels revealed on hover and `focus-visible`.
-- **Modals (`AboutModal`, `TimerModal`)**: Bottom-sheet on mobile transitioning to centered card on desktop with 300ms ease-out scale/translate entrance, handle bar on mobile (`bg-on-surface/15`), 44×44px (`h-11 w-11`) close button, `border-outline-variant/20` ghost borders, and Escape/backdrop dismissal. `AboutModal` uses `--noise-pink-text` and `--noise-brown-text` tokens and includes a compact Keyboard Shortcuts legend and Mood Sync opt-in card; `TimerModal` validates whole integers `1–720` inline before haptic feedback.
+- **Modals (`AboutModal`, `TimerModal`)**: Unified `.dialog-shell` / `.dialog-panel` rules driven by `data-open`. Bottom-sheet on mobile (`translateY(100%)`) transitioning to centered card on desktop (`translateY(18px) scale(0.96)`), entering in `380ms cubic-bezier(0.16, 1, 0.3, 1)` (`260ms` opacity) and exiting in `200ms cubic-bezier(0.4, 0, 1, 1)` (`180ms` opacity). Backdrop transitions both `opacity` and `backdrop-filter` (`0px → 12px`, `360ms` enter / `200ms` exit). Under `prefers-reduced-motion: reduce`, spatial displacement is removed, blur stays static, and opacity fades in `150–160ms`. Includes mobile handle bar (`bg-on-surface/15`), 44×44px (`h-11 w-11`) close button, `border-outline-variant/20` ghost borders, and Escape/backdrop dismissal. `AboutModal` uses `--noise-pink-text` and `--noise-brown-text` tokens, full-opacity footer attribution, Mood Sync opt-in card, and a persistent `Single-key: On/Off` shortcut toggle (`min-h-11`, WCAG 2.1.4); `TimerModal` validates whole integers `1–720` inline and scopes safe-area bottom button padding to mobile (`sm:py-5`).
 
 ## Do's and Don'ts
 
