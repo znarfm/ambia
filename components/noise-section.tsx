@@ -19,20 +19,20 @@ const BackgroundAura = React.memo<{ colors: Array<string>; isActive: boolean }>(
     const first = colors[0] ?? "rgba(255,255,255,0.08)";
     const second = colors[1] ?? first;
     return (
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-40 select-none dark:opacity-60">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-45 select-none dark:opacity-65">
         <div className="absolute inset-0 transform-gpu [backface-visibility:hidden]">
           <div
-            className="absolute -top-[18%] -left-[18%] h-[95%] w-[95%] transform-gpu animate-float-slow rounded-full"
+            className="absolute -top-[28%] -left-[22%] h-[110%] w-[95%] transform-gpu animate-float-slow"
             style={{
-              background: `radial-gradient(circle, ${first} 0%, transparent 68%)`,
+              background: `radial-gradient(ellipse closest-side at 50% 50%, ${first} 0%, transparent 100%)`,
               animationDelay: "0s",
               animationPlayState: playState,
             }}
           ></div>
           <div
-            className="absolute -right-[18%] -bottom-[18%] h-[85%] w-[85%] transform-gpu animate-float-slow rounded-full"
+            className="absolute -right-[22%] -bottom-[28%] h-[105%] w-[90%] transform-gpu animate-float-slow"
             style={{
-              background: `radial-gradient(circle, ${second} 0%, transparent 68%)`,
+              background: `radial-gradient(ellipse closest-side at 50% 50%, ${second} 0%, transparent 100%)`,
               animationDelay: "-5s",
               animationPlayState: playState,
             }}
