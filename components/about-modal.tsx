@@ -26,6 +26,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
   return (
     <dialog
       ref={dialogRef}
+      data-open={isAnimate ? "true" : "false"}
       aria-labelledby="about-modal-title"
       onCancel={(e) => {
         e.preventDefault();
@@ -36,17 +37,9 @@ export const AboutModal: React.FC<AboutModalProps> = ({
           handleClose();
         }
       }}
-      className={`fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col justify-end overflow-hidden bg-transparent p-0 backdrop:bg-black/60 backdrop:backdrop-blur-md backdrop:transition-opacity backdrop:duration-[220ms] open:flex sm:items-center sm:justify-center sm:overflow-y-auto sm:p-6 ${
-        isAnimate ? "backdrop:opacity-100" : "backdrop:opacity-0"
-      }`}
+      className="dialog-shell fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col justify-end overflow-hidden bg-transparent p-0 open:flex sm:items-center sm:justify-center sm:overflow-y-auto sm:p-6"
     >
-      <div
-        className={`relative mx-auto flex max-h-[90dvh] w-[92%] max-w-lg flex-col overflow-hidden rounded-t-[2.5rem] border-t border-outline-variant/20 bg-surface-container-high text-on-surface shadow-2xl backdrop-blur-3xl transition-[transform,opacity] motion-reduce:translate-y-0 motion-reduce:scale-100 sm:my-auto sm:rounded-3xl sm:border ${
-          isAnimate
-            ? "translate-y-0 scale-100 opacity-100 duration-[380ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-            : "translate-y-full opacity-0 duration-[220ms] ease-in sm:translate-y-8 sm:scale-95"
-        }`}
-      >
+      <div className="dialog-panel relative mx-auto flex max-h-[90dvh] w-[92%] max-w-lg flex-col overflow-hidden rounded-t-[2.5rem] border-t border-outline-variant/20 bg-surface-container-high text-on-surface shadow-2xl backdrop-blur-3xl sm:my-auto sm:rounded-3xl sm:border">
         <div className="shrink-0 px-8 pt-6 pb-4 sm:px-10 sm:pt-8 sm:pb-5">
           <div className="mx-auto mb-6 h-1.5 w-12 rounded-full bg-on-surface/15 sm:hidden" />
           <div className="flex items-center justify-between gap-4">

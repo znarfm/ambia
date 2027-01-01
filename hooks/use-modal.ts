@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useWebHaptics } from "web-haptics/react";
 
+const EXIT_DURATION_MS = 220;
+
 interface UseModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -12,26 +14,27 @@ export function useModal({ isOpen, onClose }: UseModalProps) {
   const [isAnimate, setIsAnimate] = useState(false);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
   const handleClose = useCallback(() => {
     void haptic.trigger("light");
     setIsAnimate(false);
-    if (closeTimerRef.current !== null) {
-      clearTimeout(closeTimerRef.current);
-    }
+    clearCloseTimer();
     closeTimerRef.current = setTimeout(() => {
       closeTimerRef.current = null;
       dialogRef.current?.close();
       onClose();
-    }, 240);
-  }, [onClose, haptic]);
+    }, EXIT_DURATION_MS);
+  }, [onClose, haptic, clearCloseTimer]);
 
   useEffect(() => {
-    return () => {
-      if (closeTimerRef.current !== null) {
-        clearTimeout(closeTimerRef.current);
-      }
-    };
-  }, []);
+    return clearCloseTimer;
+  }, [clearCloseTimer]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -40,6 +43,7 @@ export function useModal({ isOpen, onClose }: UseModalProps) {
     }
 
     if (isOpen) {
+      clearCloseTimer();
       if (!dialog.open) {
         dialog.showModal();
       }
@@ -58,12 +62,12 @@ export function useModal({ isOpen, onClose }: UseModalProps) {
       if (dialog.open) {
         dialog.close();
       }
-    }, 240);
+    }, EXIT_DURATION_MS);
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(timer);
     };
-  }, [isOpen]);
+  }, [isOpen, clearCloseTimer]);
 
   return {
     dialogRef,
