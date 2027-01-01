@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useRef } from "react";
+import { Drawer } from "vaul";
 import { X, Timer } from "lucide-react";
 import { useWebHaptics } from "web-haptics/react";
-import { useModal } from "@/hooks/use-modal";
 
 interface TimerModalProps {
   isOpen: boolean;
@@ -35,8 +35,6 @@ export const TimerModal: React.FC<TimerModalProps> = ({
   const [validationError, setValidationError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const { dialogRef, isAnimate, handleClose } = useModal({ isOpen, onClose });
-
   const parsedMinutes = parseMinutes(customValue);
   const isValid = parsedMinutes !== null;
 
@@ -50,12 +48,12 @@ export const TimerModal: React.FC<TimerModalProps> = ({
     setValidationError(null);
     onSetCustomTimer(mins);
     setCustomValue("");
-    handleClose();
-  }, [customValue, onSetCustomTimer, handleClose, haptic]);
+    onClose();
+  }, [customValue, onSetCustomTimer, onClose, haptic]);
 
   React.useEffect(() => {
     if (isOpen) {
-      // Small delay to ensure modal is visible/rendered
+      // Small delay to ensure drawer is visible/rendered
       const timer = setTimeout(() => {
         inputRef.current?.focus();
       }, 100);
@@ -64,117 +62,114 @@ export const TimerModal: React.FC<TimerModalProps> = ({
   }, [isOpen]);
 
   return (
-    <dialog
-      ref={dialogRef}
-      data-open={isAnimate ? "true" : "false"}
-      aria-labelledby="timer-modal-title"
-      onCancel={(e) => {
-        e.preventDefault();
-        handleClose();
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          handleClose();
+    <Drawer.Root
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          void haptic.trigger("light");
+          onClose();
         }
       }}
-      className="dialog-shell fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col justify-end overflow-hidden bg-transparent p-0 open:flex sm:items-center sm:justify-center sm:overflow-y-auto sm:p-6"
     >
-      <div className="dialog-panel relative mx-auto flex max-h-[90dvh] w-[92%] max-w-sm flex-col overflow-hidden rounded-t-[2.5rem] border-t border-outline-variant/20 bg-surface-container-high text-on-surface shadow-2xl backdrop-blur-3xl sm:my-auto sm:rounded-3xl sm:border">
-        <div className="shrink-0 px-8 pt-6 pb-3 sm:px-10 sm:pt-8 sm:pb-4">
-          {/* Mobile Handle */}
-          <div className="mx-auto mb-6 h-1.5 w-12 rounded-full bg-on-surface/15 sm:hidden" />
+      <Drawer.Portal>
+        <Drawer.Overlay className="fixed inset-0 z-50" />
+        <Drawer.Content
+          aria-describedby={undefined}
+          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-[92%] max-w-sm flex-col overflow-hidden rounded-t-[2.5rem] border-t border-outline-variant/20 bg-surface-container-high text-on-surface shadow-2xl backdrop-blur-3xl sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:w-full sm:rounded-3xl sm:border"
+        >
+          <div className="shrink-0 px-8 pt-6 pb-3 sm:px-10 sm:pt-8 sm:pb-4">
+            <Drawer.Handle className="mx-auto mb-6 h-1.5 w-12 rounded-full bg-on-surface/15 sm:hidden" />
 
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex min-w-0 items-center gap-3">
-              <Timer
-                className="h-6 w-6 shrink-0 transition-colors duration-500"
-                style={{
-                  color: "var(--dynamic-primary)",
-                  filter: "drop-shadow(0 0 8px var(--dynamic-glow))",
-                }}
-              />
-              <h2 id="timer-modal-title" className="text-2xl font-bold tracking-tight">
-                Custom Timer
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={handleClose}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
-              aria-label="Close modal"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-
-        <div className="dialog-scroll min-h-0 flex-1 overflow-y-auto px-8 pt-1 pb-8 sm:px-10 sm:pb-10">
-          <p className="mb-10 text-sm leading-relaxed text-on-surface-variant">
-            Set a duration for your {activeNoise} soundscape.
-          </p>
-
-          <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-3">
-              <label
-                htmlFor="duration"
-                className="text-xs font-bold tracking-[0.2em] uppercase"
-                style={{ color: "var(--dynamic-primary)" }}
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex min-w-0 items-center gap-3">
+                <Timer
+                  className="h-6 w-6 shrink-0 transition-colors duration-500"
+                  style={{
+                    color: "var(--dynamic-primary)",
+                    filter: "drop-shadow(0 0 8px var(--dynamic-glow))",
+                  }}
+                />
+                <Drawer.Title className="text-2xl font-bold tracking-tight">
+                  Custom Timer
+                </Drawer.Title>
+              </div>
+              <Drawer.Close
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
+                aria-label="Close modal"
               >
-                Duration (Minutes)
-              </label>
-              <input
-                id="duration"
-                ref={inputRef}
-                type="number"
-                min="1"
-                max="720"
-                step="1"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                placeholder="e.g. 45"
-                value={customValue}
-                onChange={(e) => {
-                  setCustomValue(e.target.value);
-                  if (validationError) {
-                    setValidationError(null);
-                  }
-                }}
-                onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-                aria-invalid={validationError !== null}
-                aria-describedby={validationError ? "duration-error" : undefined}
-                className="rounded-2xl border border-outline-variant/20 bg-surface-container-highest/50 px-6 py-4 text-lg font-medium transition-[border-color,box-shadow] duration-200 outline-none focus:ring-2 focus:ring-inset"
-                style={{
-                  ["--tw-ring-color" as string]: "var(--dynamic-primary)",
-                  borderColor: validationError
-                    ? "var(--color-error)"
-                    : customValue
-                      ? "var(--dynamic-primary)"
-                      : undefined,
-                }}
-              />
-              {validationError && (
-                <p id="duration-error" role="alert" className="text-xs font-medium text-error">
-                  {validationError}
-                </p>
-              )}
+                <X className="h-5 w-5" />
+              </Drawer.Close>
             </div>
-
-            <button
-              type="button"
-              onClick={handleSubmit}
-              disabled={!isValid && customValue.trim() === ""}
-              className="mb-6 w-full rounded-2xl pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] font-bold transition-[transform,opacity] duration-150 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:mb-0 sm:py-5"
-              style={{
-                backgroundColor: "var(--dynamic-primary)",
-                color: "var(--dynamic-text)",
-                boxShadow: "0 10px 20px -5px var(--dynamic-glow)",
-              }}
-            >
-              Set Timer
-            </button>
           </div>
-        </div>
-      </div>
-    </dialog>
+
+          <div className="dialog-scroll min-h-0 flex-1 overflow-y-auto px-8 pt-1 pb-8 sm:px-10 sm:pb-10">
+            <p className="mb-10 text-sm leading-relaxed text-on-surface-variant">
+              Set a duration for your {activeNoise} soundscape.
+            </p>
+
+            <div className="flex flex-col gap-8">
+              <div className="flex flex-col gap-3">
+                <label
+                  htmlFor="duration"
+                  className="text-xs font-bold tracking-[0.2em] uppercase"
+                  style={{ color: "var(--dynamic-primary)" }}
+                >
+                  Duration (Minutes)
+                </label>
+                <input
+                  id="duration"
+                  ref={inputRef}
+                  type="number"
+                  min="1"
+                  max="720"
+                  step="1"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  placeholder="e.g. 45"
+                  value={customValue}
+                  onChange={(e) => {
+                    setCustomValue(e.target.value);
+                    if (validationError) {
+                      setValidationError(null);
+                    }
+                  }}
+                  onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+                  aria-invalid={validationError !== null}
+                  aria-describedby={validationError ? "duration-error" : undefined}
+                  className="rounded-2xl border border-outline-variant/20 bg-surface-container-highest/50 px-6 py-4 text-lg font-medium transition-[border-color,box-shadow] duration-200 outline-none focus:ring-2 focus:ring-inset"
+                  style={{
+                    ["--tw-ring-color" as string]: "var(--dynamic-primary)",
+                    borderColor: validationError
+                      ? "var(--color-error)"
+                      : customValue
+                        ? "var(--dynamic-primary)"
+                        : undefined,
+                  }}
+                />
+                {validationError && (
+                  <p id="duration-error" role="alert" className="text-xs font-medium text-error">
+                    {validationError}
+                  </p>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleSubmit}
+                disabled={!isValid && customValue.trim() === ""}
+                className="mb-6 w-full rounded-2xl pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] font-bold transition-[transform,opacity] duration-150 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:mb-0 sm:py-5"
+                style={{
+                  backgroundColor: "var(--dynamic-primary)",
+                  color: "var(--dynamic-text)",
+                  boxShadow: "0 10px 20px -5px var(--dynamic-glow)",
+                }}
+              >
+                Set Timer
+              </button>
+            </div>
+          </div>
+        </Drawer.Content>
+      </Drawer.Portal>
+    </Drawer.Root>
   );
 };

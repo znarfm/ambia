@@ -2,7 +2,12 @@
 
 import { useState, useEffect, useRef } from "react";
 import type { RefObject } from "react";
-import type { FaceExpressions, nets, detectSingleFace, TinyFaceDetectorOptions } from "face-api.js";
+import type {
+  FaceExpressions,
+  nets,
+  detectSingleFace,
+  TinyFaceDetectorOptions,
+} from "@vladmandic/face-api";
 
 interface FaceApiModule {
   nets: typeof nets;
@@ -73,7 +78,7 @@ export function useEmotion(
     const loadModels = async () => {
       try {
         setIsLoadingModels(true);
-        const faceApi = faceApiRef.current ?? (await import("face-api.js"));
+        const faceApi = faceApiRef.current ?? (await import("@vladmandic/face-api"));
         faceApiRef.current = faceApi;
         await faceApi.nets.tinyFaceDetector.loadFromUri("/models");
         await faceApi.nets.faceExpressionNet.loadFromUri("/models");
