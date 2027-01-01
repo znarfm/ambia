@@ -8,6 +8,7 @@ import {
   ResponsiveDialogClose,
   ResponsiveDialogTitle,
 } from "./responsive-dialog";
+import { ICON_BUTTON_CLASS } from "./icon-button";
 
 interface TimerModalProps {
   isOpen: boolean;
@@ -84,10 +85,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
               Custom Timer
             </ResponsiveDialogTitle>
           </div>
-          <ResponsiveDialogClose
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
-            ariaLabel="Close modal"
-          >
+          <ResponsiveDialogClose className={ICON_BUTTON_CLASS} ariaLabel="Close modal">
             <X className="h-5 w-5" />
           </ResponsiveDialogClose>
         </div>

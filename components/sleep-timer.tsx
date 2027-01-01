@@ -88,19 +88,19 @@ export function SleepTimer({
                 handleTimerSelect(mins === activeTimer?.replace("M", "") ? null : mins);
                 setIsExpanded(false);
               }}
-              className="flex h-11 w-11 items-center justify-center rounded-xl border text-xs font-bold tracking-tight transition-[color,background-color,border-color,transform] duration-150 active:scale-95"
-              style={{
-                backgroundColor:
-                  activeTimer === `${mins}M`
-                    ? "var(--dynamic-container)"
-                    : "var(--color-surface-variant)",
-                borderColor:
-                  activeTimer === `${mins}M`
-                    ? "transparent"
-                    : "color-mix(in srgb, var(--color-outline-variant) 20%, transparent)",
-                color:
-                  activeTimer === `${mins}M` ? "var(--dynamic-primary)" : "var(--color-on-surface)",
-              }}
+              className={`flex h-11 w-11 items-center justify-center rounded-xl border text-xs font-bold tracking-tight transition-[color,background-color,border-color,transform] duration-150 active:scale-95 ${
+                activeTimer === `${mins}M`
+                  ? "border-transparent"
+                  : "border-outline-variant/20 bg-surface-variant text-on-surface"
+              }`}
+              style={
+                activeTimer === `${mins}M`
+                  ? {
+                      backgroundColor: "var(--dynamic-container)",
+                      color: "var(--dynamic-primary)",
+                    }
+                  : undefined
+              }
               aria-label={`${mins} minute sleep timer`}
               aria-pressed={activeTimer === `${mins}M`}
             >

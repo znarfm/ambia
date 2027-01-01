@@ -32,7 +32,7 @@ export function NavDots({ activeNoise, scrollToSection }: NavDotsProps) {
               boxShadow: activeNoise === type ? "0 0 15px var(--dynamic-glow)" : undefined,
             }}
           ></div>
-          <span className="pointer-events-none absolute right-full mr-4 hidden scale-90 rounded-md border border-outline-variant/10 bg-surface px-2 py-1 text-[10px] font-bold text-on-surface opacity-0 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-100 group-hover:delay-150 group-focus-visible:scale-100 group-focus-visible:opacity-100 md:block">
+          <span className="pointer-events-none absolute right-full mr-4 hidden scale-90 rounded-md border border-outline-variant/10 bg-surface px-2 py-1 text-[10px] font-bold text-on-surface opacity-0 transition-[opacity,transform] duration-200 ease-[var(--ease-sanctuary)] group-hover:scale-100 group-hover:opacity-100 group-hover:delay-150 group-focus-visible:scale-100 group-focus-visible:opacity-100 md:block">
             {type.toUpperCase()}
           </span>
         </button>

@@ -68,7 +68,7 @@ export function ShortcutTooltip({
       {children}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute z-[100] hidden items-center justify-center px-2.5 py-1.5 whitespace-nowrap opacity-0 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:delay-150 group-has-[:focus-visible]:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:flex ${positionClasses[position]}`}
+        className={`pointer-events-none absolute z-[100] hidden items-center justify-center px-2.5 py-1.5 whitespace-nowrap opacity-0 transition-[opacity,transform] duration-200 ease-[var(--ease-sanctuary)] group-hover:opacity-100 group-hover:delay-150 group-has-[:focus-visible]:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:flex ${positionClasses[position]}`}
       >
         {renderKey(shortcut)}
       </div>

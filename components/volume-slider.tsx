@@ -2,6 +2,7 @@ import React from "react";
 import { Volume1, Volume2, VolumeX } from "lucide-react";
 import { useWebHaptics } from "web-haptics/react";
 import { ShortcutTooltip } from "./shortcut-tooltip";
+import { IconButton } from "./icon-button";
 
 interface VolumeSliderProps {
   volume: number;
@@ -19,13 +20,12 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
           className="group flex w-full max-w-[240px] items-center gap-2 md:w-56"
           onWheel={handleVolumeWheel}
         >
-          <button
-            type="button"
+          <IconButton
+            tone="surface"
             onClick={() => {
               void haptic.trigger("selection");
               setVolume((v) => Math.max(0, v - 5));
             }}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-on-surface transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 active:scale-90"
             aria-label="Decrease volume"
           >
             {volume === 0 ? (
@@ -33,7 +33,7 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
             ) : (
               <Volume1 className="h-4 w-4" />
             )}
-          </button>
+          </IconButton>
 
           <div
             className="relative flex h-11 flex-grow cursor-pointer items-center rounded-full focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-offset-surface"
@@ -70,17 +70,16 @@ export function VolumeSlider({ volume, setVolume, handleVolumeWheel }: VolumeSli
             />
           </div>
 
-          <button
-            type="button"
+          <IconButton
+            tone="surface"
             onClick={() => {
               void haptic.trigger("selection");
               setVolume((v) => Math.min(100, v + 5));
             }}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-on-surface transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 active:scale-90"
             aria-label="Increase volume"
           >
             <Volume2 className="h-4 w-4" />
-          </button>
+          </IconButton>
         </div>
       </ShortcutTooltip>
     </div>

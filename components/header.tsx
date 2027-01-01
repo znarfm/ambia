@@ -4,7 +4,37 @@ import React, { useEffect, useRef } from "react";
 import { Waves, Info, Sun, Moon, X } from "lucide-react";
 import { useWebHaptics } from "web-haptics/react";
 import { ShortcutTooltip } from "./shortcut-tooltip";
+import { IconButton } from "./icon-button";
 import type { Emotion } from "../hooks/use-emotion";
+
+function ErrorPill({
+  message,
+  dismissLabel,
+  onDismiss,
+}: {
+  message: string;
+  dismissLabel: string;
+  onDismiss?: () => void;
+}) {
+  return (
+    <div
+      role="alert"
+      className="flex max-w-full items-center gap-1.5 rounded-full border border-error/25 bg-error/10 py-1 pr-1 pl-3 text-xs text-error sm:max-w-[16rem]"
+    >
+      <span className="truncate">{message}</span>
+      {onDismiss && (
+        <button
+          type="button"
+          onClick={onDismiss}
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-error/15"
+          aria-label={dismissLabel}
+        >
+          <X className="h-3.5 w-3.5" />
+        </button>
+      )}
+    </div>
+  );
+}
 
 interface HeaderProps {
   resolvedTheme: string | undefined;
@@ -72,41 +102,19 @@ export function Header({
       {hasStatusPills && (
         <div className="order-3 flex w-full flex-wrap items-center justify-end gap-2 sm:order-none sm:ml-auto sm:w-auto sm:flex-nowrap sm:pr-2 md:gap-3 md:pr-4">
           {emotionError && (
-            <div
-              role="alert"
-              className="flex max-w-full items-center gap-1.5 rounded-full border border-error/25 bg-error/10 py-1 pr-1 pl-3 text-xs text-error sm:max-w-[16rem]"
-            >
-              <span className="truncate">{emotionError}</span>
-              {onDismissEmotionError && (
-                <button
-                  type="button"
-                  onClick={onDismissEmotionError}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-error/15"
-                  aria-label="Dismiss Mood Sync error"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
+            <ErrorPill
+              message={emotionError}
+              dismissLabel="Dismiss Mood Sync error"
+              onDismiss={onDismissEmotionError}
+            />
           )}
 
           {playbackError && (
-            <div
-              role="alert"
-              className="flex max-w-full items-center gap-1.5 rounded-full border border-error/25 bg-error/10 py-1 pr-1 pl-3 text-xs text-error sm:max-w-[16rem]"
-            >
-              <span className="truncate">{playbackError}</span>
-              {onDismissPlaybackError && (
-                <button
-                  type="button"
-                  onClick={onDismissPlaybackError}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-error/15"
-                  aria-label="Dismiss playback error"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
+            <ErrorPill
+              message={playbackError}
+              dismissLabel="Dismiss playback error"
+              onDismiss={onDismissPlaybackError}
+            />
           )}
 
           {isEmotionEnabled && !stream && !emotionError && (
@@ -156,26 +164,22 @@ export function Header({
 
       <div className="flex items-center gap-1 md:gap-4">
         <ShortcutTooltip shortcut="A" position="bottom">
-          <button
-            type="button"
+          <IconButton
             onClick={() => {
               void haptic.trigger("light");
               setIsAboutModalOpen(true);
             }}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
             aria-label="About"
           >
             <Info className="h-5 w-5" />
-          </button>
+          </IconButton>
         </ShortcutTooltip>
         <ShortcutTooltip shortcut="M" position="bottom">
-          <button
-            type="button"
+          <IconButton
             onClick={() => {
               void haptic.trigger("light");
               setTheme(resolvedTheme === "dark" ? "light" : "dark");
             }}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
             aria-label={
               !isMounted
                 ? "Toggle theme"
@@ -191,7 +195,7 @@ export function Header({
             ) : (
               <Moon className="h-5 w-5" />
             )}
-          </button>
+          </IconButton>
         </ShortcutTooltip>
       </div>
     </header>

@@ -7,6 +7,25 @@ import {
   ResponsiveDialogClose,
   ResponsiveDialogTitle,
 } from "./responsive-dialog";
+import { ICON_BUTTON_CLASS } from "./icon-button";
+
+const RESEARCH_LINKS = [
+  {
+    href: "https://youtu.be/-rUBgPiQngg?t=335",
+    label: "Types of Noise and Their Names",
+    icon: MonitorPlay,
+  },
+  {
+    href: "https://acoustics.asn.au/conference_proceedings/AAS2024/papers/p76.pdf",
+    label: "The effect of white noise and “coloured” noise on cognition and sleep",
+    icon: BookOpen,
+  },
+  {
+    href: "https://journals.lww.com/nohe/fulltext/2020/22040/spectral_content__colour__of_noise_exposure.3.aspx",
+    label: "Spectral Content (color) of Noise Exposure Affects Work Efficiency",
+    icon: BookOpen,
+  },
+];
 
 interface AboutModalProps {
   isOpen: boolean;
@@ -47,10 +66,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
               About Ambia
             </ResponsiveDialogTitle>
           </div>
-          <ResponsiveDialogClose
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-on-surface-variant transition-[color,background-color,transform] duration-150 hover:bg-on-surface/5 hover:text-on-surface active:scale-90"
-            ariaLabel="Close modal"
-          >
+          <ResponsiveDialogClose className={ICON_BUTTON_CLASS} ariaLabel="Close modal">
             <X className="h-5 w-5" />
           </ResponsiveDialogClose>
         </div>
@@ -81,40 +97,19 @@ export const AboutModal: React.FC<AboutModalProps> = ({
             and stabilize your acoustic environment.
           </p>
           <div className="flex flex-col gap-3">
-            <a
-              href="https://youtu.be/-rUBgPiQngg?t=335"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-colors duration-200 hover:bg-on-surface/10"
-            >
-              <MonitorPlay className="h-3.5 w-3.5 shrink-0" />
-              <span className="flex-grow">Types of Noise and Their Names</span>
-              <ExternalLink className="h-3 w-3 shrink-0 opacity-50" />
-            </a>
-            <a
-              href="https://acoustics.asn.au/conference_proceedings/AAS2024/papers/p76.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-colors duration-200 hover:bg-on-surface/10"
-            >
-              <BookOpen className="h-3.5 w-3.5 shrink-0" />
-              <span className="flex-grow">
-                The effect of white noise and “coloured” noise on cognition and sleep
-              </span>
-              <ExternalLink className="h-3 w-3 shrink-0 opacity-50" />
-            </a>
-            <a
-              href="https://journals.lww.com/nohe/fulltext/2020/22040/spectral_content__colour__of_noise_exposure.3.aspx"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-colors duration-200 hover:bg-on-surface/10"
-            >
-              <BookOpen className="h-3.5 w-3.5 shrink-0" />
-              <span className="flex-grow">
-                Spectral Content (color) of Noise Exposure Affects Work Efficiency
-              </span>
-              <ExternalLink className="h-3 w-3 shrink-0 opacity-50" />
-            </a>
+            {RESEARCH_LINKS.map(({ href, label, icon: Icon }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center gap-2 rounded-full border border-on-surface/5 bg-on-surface/5 px-4 py-3 text-left text-xs font-medium transition-colors duration-200 hover:bg-on-surface/10"
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span className="flex-grow">{label}</span>
+                <ExternalLink className="h-3 w-3 shrink-0 opacity-50" />
+              </a>
+            ))}
           </div>
         </div>
         <div className="space-y-3 rounded-2xl border border-outline-variant/20 bg-surface-container-highest/30 p-4">
